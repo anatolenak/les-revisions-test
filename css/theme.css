@@ -1,0 +1,14 @@
+:root{
+  /* === THÈME : modifie ici couleurs, arrondis et polices === */
+  --g:#58cc02; --gd:#46a302;          /* vert principal et son ombre */
+  --r:#ff4b4b; --b:#1cb0f6; --y:#ffc800;
+  --bg:#f7f9fb; --card:#ffffff; --border:#e5e5e5;
+  --text:#3c3c3c; --muted:#777777;
+  --ok-bg:#e8ffdf; --ok-text:#46a302;
+  --ko-bg:#ffecec; --ko-text:#c62828;
+  --warn-bg:#fff4d6; --warn-text:#8a5a00;
+  --bonus-border:#f5c542; --bonus-bg:#fffbe6;
+  --radius:18px; --radius-s:14px;
+  --font:-apple-system,'Segoe UI',system-ui,Arial,sans-serif;
+  --font-khmer:"Khmer Sangam MN","Noto Sans Khmer","Leelawadee UI","Khmer UI",serif;
+}

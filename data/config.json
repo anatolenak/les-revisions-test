@@ -1,0 +1,110 @@
+{
+ "version": "1.0.0",
+ "name": "Les révisions d'Anatole",
+ "news": "",
+ "storageKey": "quizHistoire6e",
+ "scoring": {
+  "mcq": 10,
+  "typed": 15,
+  "comboFrom": 3,
+  "comboBonus": 5,
+  "perfectPerQuestion": 5,
+  "pointsPerLevel": 100
+ },
+ "sessions": [
+  {
+   "n": 10,
+   "label": "▶ Quiz de 10 questions",
+   "primary": true
+  },
+  {
+   "n": 20,
+   "label": "Quiz de 20 questions"
+  },
+  {
+   "n": 50,
+   "label": "Marathon (50 questions)",
+   "marathon": true
+  }
+ ],
+ "avatars": [
+  "🦊",
+  "🐯",
+  "🦁",
+  "🐼",
+  "🐸",
+  "🦉",
+  "🐲",
+  "🦄",
+  "🚀",
+  "⚽",
+  "🎮",
+  "🏺"
+ ],
+ "defaultRewards": [
+  {
+   "name": "15 min de jeu en plus",
+   "cost": 100
+  },
+  {
+   "name": "Choisir le dessert",
+   "cost": 150
+  },
+  {
+   "name": "Sortie de ton choix",
+   "cost": 500
+  }
+ ],
+ "levels": [
+  {
+   "id": "6e",
+   "icon": "🎒",
+   "name": "6e",
+   "sub": "Histoire",
+   "bonus": false
+  },
+  {
+   "id": "cm1",
+   "icon": "✏️",
+   "name": "CM1",
+   "sub": "Mathématiques",
+   "bonus": false
+  },
+  {
+   "id": "khmer",
+   "icon": "🇰🇭",
+   "name": "Langue khmer",
+   "sub": "Consonnes et voyelles · ភាសាខ្មែរ",
+   "bonus": true
+  }
+ ],
+ "decks": [
+  {
+   "id": "hist",
+   "level": "6e",
+   "icon": "📜",
+   "name": "Histoire",
+   "desc": "Premiers États, premières écritures",
+   "file": "hist.json",
+   "typedHint": "Écris ta réponse, avec les accents"
+  },
+  {
+   "id": "maths",
+   "level": "cm1",
+   "icon": "➗",
+   "name": "Mathématiques",
+   "desc": "Nombres, calcul, fractions, décimaux, grandeurs, géométrie",
+   "file": "maths.json",
+   "typedHint": "Écris ta réponse"
+  },
+  {
+   "id": "khmer",
+   "level": "khmer",
+   "icon": "ក",
+   "name": "Consonnes et voyelles",
+   "desc": "Les lettres de l'alphabet khmer",
+   "file": "khmer.json",
+   "typedHint": "Écris ta réponse"
+  }
+ ]
+}

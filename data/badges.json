@@ -1,0 +1,178 @@
+[
+ {
+  "id": "first",
+  "icon": "🌱",
+  "name": "Premier pas",
+  "desc": "Terminer 1 partie",
+  "rule": {
+   "type": "stat",
+   "field": "sessions",
+   "gte": 1
+  }
+ },
+ {
+  "id": "c10",
+  "icon": "✅",
+  "name": "10 bonnes réponses",
+  "desc": "Cumuler 10 bonnes réponses",
+  "rule": {
+   "type": "stat",
+   "field": "totalCorrect",
+   "gte": 10
+  }
+ },
+ {
+  "id": "c100",
+  "icon": "💯",
+  "name": "Centurion",
+  "desc": "Cumuler 100 bonnes réponses",
+  "rule": {
+   "type": "stat",
+   "field": "totalCorrect",
+   "gte": 100
+  }
+ },
+ {
+  "id": "perfect",
+  "icon": "🏆",
+  "name": "Sans faute",
+  "desc": "Finir une partie sans erreur",
+  "rule": {
+   "type": "stat",
+   "field": "perfect",
+   "gte": 1
+  }
+ },
+ {
+  "id": "combo5",
+  "icon": "⚡",
+  "name": "Combo x5",
+  "desc": "5 bonnes réponses d'affilée",
+  "rule": {
+   "type": "stat",
+   "field": "bestCombo",
+   "gte": 5
+  }
+ },
+ {
+  "id": "combo10",
+  "icon": "🌪️",
+  "name": "Combo x10",
+  "desc": "10 bonnes réponses d'affilée",
+  "rule": {
+   "type": "stat",
+   "field": "bestCombo",
+   "gte": 10
+  }
+ },
+ {
+  "id": "streak3",
+  "icon": "🔥",
+  "name": "3 jours de suite",
+  "desc": "Jouer 3 jours consécutifs",
+  "rule": {
+   "type": "stat",
+   "field": "bestStreak",
+   "gte": 3
+  }
+ },
+ {
+  "id": "streak7",
+  "icon": "🌟",
+  "name": "7 jours de suite",
+  "desc": "Jouer 7 jours consécutifs",
+  "rule": {
+   "type": "stat",
+   "field": "bestStreak",
+   "gte": 7
+  }
+ },
+ {
+  "id": "pts500",
+  "icon": "⭐",
+  "name": "500 points",
+  "desc": "Atteindre 500 points",
+  "rule": {
+   "type": "stat",
+   "field": "points",
+   "gte": 500
+  }
+ },
+ {
+  "id": "pts1000",
+  "icon": "👑",
+  "name": "1000 points",
+  "desc": "Atteindre 1000 points",
+  "rule": {
+   "type": "stat",
+   "field": "points",
+   "gte": 1000
+  }
+ },
+ {
+  "id": "marathon",
+  "icon": "🏃",
+  "name": "Marathonien",
+  "desc": "Finir un marathon de 50 questions",
+  "rule": {
+   "type": "stat",
+   "field": "marathons",
+   "gte": 1
+  }
+ },
+ {
+  "id": "explorer",
+  "icon": "🧭",
+  "name": "Explorateur",
+  "desc": "Réussir 50 questions différentes",
+  "rule": {
+   "type": "distinct",
+   "gte": 50
+  }
+ },
+ {
+  "id": "allround",
+  "icon": "🎒",
+  "name": "Touche-à-tout",
+  "desc": "Jouer en 6e, en CM1 et en khmer",
+  "rule": {
+   "type": "decksPlayed",
+   "decks": [
+    "hist",
+    "maths",
+    "khmer"
+   ]
+  }
+ },
+ {
+  "id": "maths30",
+  "icon": "🧮",
+  "name": "As des maths",
+  "desc": "Réussir 30 questions de maths différentes",
+  "rule": {
+   "type": "distinct",
+   "deck": "maths",
+   "gte": 30
+  }
+ },
+ {
+  "id": "khmer20",
+  "icon": "🇰🇭",
+  "name": "Petit Khmer",
+  "desc": "Réussir 20 questions de khmer différentes",
+  "rule": {
+   "type": "distinct",
+   "deck": "khmer",
+   "gte": 20
+  }
+ },
+ {
+  "id": "master",
+  "icon": "🧠",
+  "name": "Maître d'une matière",
+  "desc": "Réussir toutes les questions d'une matière",
+  "rule": {
+   "type": "deckComplete"
+  }
+ }
+]

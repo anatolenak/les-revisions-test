@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Révisions Anatole">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#1f7a8c">
+<title>Les révisions d'Anatole</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="assets/icons/icon-192.png">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/style.css">
+</head><body>
+<div class="app">
+<div class="toast" id="toast"></div>
+
+<!-- PROFILS -->
+<div id="v-profiles" class="hidden">
+  <img class="hero" src="assets/hero.jpg" alt="Les révisions d'Anatole">
+  <div class="card"><div class="row between"><h1>Qui joue ?</h1><button class="snd" data-action="toggleSound">🔊</button></div>
+  <p class="sub"><span id="nbq"></span> questions disponibles</p><div id="plist"></div>
+  <button class="p full" data-action="showNew">➕ Nouveau profil</button></div>
+  <div class="card"><h2>💾 Sauvegarde des profils</h2><p class="sub">Exporte tes profils dans un fichier pour ne rien perdre (ou les copier sur un autre appareil).</p>
+    <button class="p full" data-action="exportFile">⬇️ Exporter en fichier</button>
+    <button class="s full" data-action="exportCopy">📋 Copier le code de sauvegarde</button>
+    <button class="s full" data-action="pickFile">⬆️ Importer un fichier</button>
+    <input type="file" id="impFile" accept=".json,application/json,text/plain" class="hidden">
+    <button class="s full" data-action="toggleImpBox">📝 Importer en collant le code</button>
+    <div id="impBox" class="hidden" style="margin-top:10px"><textarea id="impText" placeholder="Colle ici le code de sauvegarde"></textarea><button class="p full" data-action="importPasted">Importer</button></div>
+    <p class="sub small">À l'import, les profils du fichier sont ajoutés. Si un profil existe déjà, la version avec le plus de points est conservée.</p>
+  </div>
+</div>
+
+<div id="v-new" class="hidden"><div class="card"><h1>Nouveau profil</h1>
+  <input type="text" id="newName" placeholder="Prénom" maxlength="20">
+  <div class="avs" id="avs"></div>
+  <div class="row"><button class="p" data-action="createProfile">Créer</button><button class="s" data-action="goProfiles">Annuler</button></div></div></div>
+
+<!-- MENU PRINCIPAL -->
+<div id="v-home" class="hidden">
+  <img class="hero" src="assets/hero.jpg" alt="Les révisions d'Anatole">
+  <div class="card">
+    <div class="row between"><div class="row"><span class="av" id="hAv"></span><div><h1 id="hName" class="flat"></h1><div class="sub flat" id="hLvl"></div></div></div>
+    <div class="row"><button class="snd" data-action="toggleSound">🔊</button><button class="s" data-action="goProfiles">Changer</button></div></div>
+    <div class="lvl"><div id="hBar"></div></div>
+    <div class="stats">
+      <div class="stat"><b id="hPts">0</b><small>⭐ points</small></div>
+      <div class="stat"><b id="hStreak">0</b><small>🔥 jours de suite</small></div>
+      <div class="stat"><b id="hBal">0</b><small>🎁 solde</small></div>
+    </div>
+    <p class="sub flat" id="hDay"></p>
+  </div>
+  <div class="card"><h2>🎯 Choisis ton niveau</h2><div id="lvlist"></div>
+    <div class="row"><button class="s grow" data-action="showBadges">🏅 Badges</button><button class="s grow" data-action="showRewards">🎁 Récompenses</button></div></div>
+  <div class="card"><h2>📈 Dernières parties</h2><div id="hHist"></div></div>
+</div>
+
+<!-- NIVEAU -->
+<div id="v-level" class="hidden">
+  <div class="card"><div class="row between"><h1 id="lvTitle"></h1><button class="s" data-action="goHome">⬅ Menu</button></div>
+  <p class="sub" id="lvSub"></p><div id="deckList"></div></div>
+</div>
+
+<!-- QUIZ -->
+<div id="v-quiz" class="hidden">
+  <div class="top"><span class="x" data-action="quitQuiz">✕</span><div class="bar"><div class="fill" id="fill"></div></div><div class="count" id="count"></div><button class="snd" data-action="toggleSound">🔊</button></div>
+  <div class="card"><div><span class="pts" id="qPts">⭐ 0</span><span class="tag" id="qTag"></span></div>
+    <h1 id="question"></h1><div class="glyph hidden" id="glyph"></div><p class="sub" id="combo"></p>
+    <div id="mcq"></div>
+    <div id="txt"><input type="text" class="answer" id="answer" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Ta réponse…"></div>
+    <div class="fb" id="fb"></div>
+    <div class="row end"><button class="s" id="skip">Passer</button><button class="p" id="check">Valider</button><button class="p hidden" id="next">Continuer</button></div>
+  </div>
+</div>
+
+<div id="v-end" class="hidden"><div class="card center"><div class="bigemoji" id="eEmoji"></div><h1 id="eTitle"></h1>
+  <p class="score" id="eScore"></p><p id="ePts"></p><div id="eNew"></div>
+  <button class="p full" data-action="goLevelBack">Continuer</button></div></div>
+
+<div id="v-badges" class="hidden"><div class="card"><h1>🏅 Badges</h1><p class="sub" id="bSub"></p><div class="badges" id="bList"></div>
+  <button class="s full" data-action="goHome">Retour</button></div></div>
+
+<div id="v-rewards" class="hidden"><div class="card"><h1>🎁 Récompenses</h1><p class="sub" id="rBal"></p><div id="rList"></div></div>
+  <div class="card"><h2>⚙️ Espace parent</h2><p class="sub">Ajouter une récompense</p>
+    <input type="text" id="rName" placeholder="Ex : 30 min de jeu vidéo" maxlength="50" class="mb">
+    <input type="number" id="rCost" placeholder="Coût en points (ex : 200)" min="10">
+    <div class="row"><button class="p" data-action="addReward">Ajouter</button></div>
+    <h2 class="mt">Historique des échanges</h2><div id="rHist" class="sub"></div>
+    <button class="s full" data-action="exportFile">💾 Exporter les profils</button>
+    <button class="d full" data-action="resetProfile">Réinitialiser ce profil</button>
+    <button class="d full" data-action="deleteProfile">Supprimer ce profil</button>
+    <button class="s full" data-action="goHome">Retour</button></div></div>
+
+<footer class="foot" id="foot"></footer>
+</div>
+<script type="module" src="js/main.js"></script>
+</body></html>

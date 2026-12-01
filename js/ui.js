@@ -1,6 +1,7 @@
 // Interface : affichage des écrans et gestion des actions (délégation d'événements via data-action).
 // Navigation : Accueil → Section (Niveau scolaire / Langue) → Niveau → Matière (catégories) → Quiz / Tableau de bord
 // Types de questions : m (choix multiple) · t (saisie) · w (tracé au doigt, auto-évaluation)
+// Avatar « professeur » : réagit aux réponses (planche d'expressions assets/prof-sheet.png, réglable dans config.json → avatar)
 import { app, deckQs, catQs } from './config.js';
 import * as store from './store.js';
 import { DB, me, save, today, dayDiff } from './store.js';
@@ -24,6 +25,61 @@ const questionsOfLevel = id => decksOfLevel(id).flatMap(d => deckQs(d.id));
 const questionsOfSection = s => s.levels.flatMap(questionsOfLevel);
 const progressTxt = (p, qs) => done(p, qs) + ' / ' + qs.length + ' questions réussies';
 const noTrace = qs => qs.filter(q => q.t !== 'w');   // les exercices de tracé ne sont proposés que dans leur catégorie
+
+/* ---------- avatar « professeur » ---------- */
+// La planche (grille cols × rows) contient les expressions ; states = [colonne, ligne] de chaque humeur (à partir de 0).
+const AVATAR_DEFAULT = {
+  enabled: true, sheet: 'assets/prof-sheet.png', cols: 3, rows: 2, zoom: 1.08, height: 104, shiftY: 0,
+  states: { think: [0, 0], good: [1, 0], great: [2, 0], bad: [0, 1], sad: [1, 1], wow: [2, 1] }
+};
+const SAY = {
+  think: ['Hmm… réfléchis bien.', 'Voyons voir… 🤨', 'Je te regarde…', 'Attention au piège !'],
+  good: ['Bravo !', 'Bien joué !', 'Exact !', 'Parfait !'],
+  great: ['Fantastique !', 'Quelle série ! 🔥', 'Tu es en feu !'],
+  bad: ['Oups !', 'Pas tout à fait…', 'Aïe ! Lis la correction.'],
+  sad: ['Presque…', 'On y retourne !', 'Pas grave, on réessaie.'],
+  wow: ['Oh !', 'Incroyable !', 'Un nouveau badge !']
+};
+let AV = { ok: false, refs: {}, last: {}, cfg: AVATAR_DEFAULT };
+function mkAvatarBox(id, parent) {
+  if (!parent) return;
+  const box = document.createElement('div'); box.id = id; box.className = 'prof-box hidden';
+  const img = document.createElement('div'); img.className = 'prof-img';
+  const msg = document.createElement('div'); msg.className = 'prof-msg';
+  box.appendChild(img); box.appendChild(msg);
+  parent.insertBefore(box, parent.firstChild);
+  AV.refs[id] = { box, img, msg };
+}
+function paintAvatar(id) {
+  const r = AV.refs[id], l = AV.last[id]; if (!r || !l || !AV.ok) return;
+  const a = AV.cfg, [c, row] = a.states[l.state] || a.states.think;
+  const cw = AV.nw / a.cols, ch = AV.nh / a.rows, H = a.height, sc = H * a.zoom / ch, W = Math.round(cw * H / ch);
+  r.box.classList.remove('hidden');
+  Object.assign(r.img.style, {
+    width: W + 'px', height: H + 'px', backgroundImage: 'url("' + a.sheet + '")',
+    backgroundSize: (AV.nw * sc) + 'px ' + (AV.nh * sc) + 'px',
+    backgroundPosition: (W / 2 - (c + .5) * cw * sc) + 'px ' + (H / 2 - (row + .5) * ch * sc + (a.shiftY || 0)) + 'px'
+  });
+  r.img.classList.remove('pop'); void r.img.offsetWidth; r.img.classList.add('pop');
+  r.msg.textContent = l.msg || '';
+}
+function say(id, state, msg) {
+  const pool = SAY[state] || [];
+  AV.last[id] = { state, msg: msg != null ? msg : pool[Math.floor(Math.random() * pool.length)] };
+  paintAvatar(id);
+}
+function avatarInit() {
+  AV = { ok: false, refs: {}, last: {}, cfg: { ...AVATAR_DEFAULT, ...(app.cfg.avatar || {}) } };
+  AV.cfg.states = { ...AVATAR_DEFAULT.states, ...((app.cfg.avatar || {}).states || {}) };
+  mkAvatarBox('profQuiz', document.querySelector('#v-quiz .card'));
+  mkAvatarBox('profEnd', document.querySelector('#v-end .card'));
+  if (AV.cfg.enabled === false || typeof Image === 'undefined') return;
+  const im = new Image();   // tant que l'image n'est pas chargée (ou absente), l'avatar reste caché et l'appli fonctionne normalement
+  im.onload = () => { AV.nw = im.naturalWidth; AV.nh = im.naturalHeight; AV.ok = true; Object.keys(AV.refs).forEach(paintAvatar); };
+  im.onerror = () => { AV.ok = false; };
+  im.src = AV.cfg.sheet;
+}
+const reactAnswer = (good, combo) => say('profQuiz', good ? (combo >= 3 ? 'great' : 'good') : 'bad');
 
 /* ---------- utilitaires d'écran ---------- */
 function show(id) {
@@ -179,6 +235,7 @@ function render() {
   $('qPts').textContent = '⭐ ' + S.pts + '  ';
   $('qTag').textContent = dk.icon + ' ' + dk.name + (cat ? ' · ' + cat.name : '') + ' · ' + typeLabel(q.t);
   $('combo').textContent = S.combo >= 2 ? '🔥 Combo x' + S.combo : (q.t === 'm' ? 'Choisis la bonne réponse' : q.t === 'w' ? 'Trace avec ton doigt' : (dk.typedHint || 'Écris ta réponse'));
+  say('profQuiz', 'think');
   const g = $('glyph');
   if (q.big && q.t !== 'w') { g.textContent = q.big; g.classList.remove('hidden'); } else g.classList.add('hidden');
   $('fb').style.display = 'none'; $('next').classList.add('hidden');
@@ -221,7 +278,7 @@ function choose(b) {
   const q = curQ(), good = b.dataset.ok === '1';
   document.querySelectorAll('.choice').forEach(x => { x.disabled = true; if (x.dataset.ok === '1') x.classList.add('ok'); });
   if (!good) b.classList.add('ko');
-  stat(q, good); const m = award(q, good);
+  stat(q, good); const m = award(q, good); reactAnswer(good, S.combo);
   showFb(good ? 'good' : 'bad', (good ? m : '❌ Pas tout à fait. Bonne réponse : <strong class="' + (q.kh ? 'kh' : '') + '">' + esc(q.c[0]) + '</strong>') + '<div class="why">' + esc(q.why) + '</div>');
 }
 function check() {
@@ -231,6 +288,7 @@ function check() {
   const r = judge(i.value, q.a); S.answered = true; i.disabled = true;
   const good = r === 'ok'; i.className = 'answer ' + (good ? 'correct' : 'wrong');
   stat(q, good); const m = award(q, good, r);
+  if (r === 'accent') say('profQuiz', 'sad', 'Presque ! Surveille les accents.'); else reactAnswer(good, S.combo);
   const why = '<div class="why">' + esc(q.why) + '</div>';
   if (good) showFb('good', m + why);
   else if (r === 'accent') showFb('warn', '⚠️ Presque ! Attention aux accents : écris <strong>' + esc(q.show) + '</strong>' + why);
@@ -238,7 +296,7 @@ function check() {
 }
 function skip() {
   if (S.answered) return; S.answered = true;
-  const q = curQ(); S.combo = 0; stat(q, false);
+  const q = curQ(); S.combo = 0; stat(q, false); say('profQuiz', 'sad');
   $('answer').disabled = true; $('answer').className = 'answer wrong'; audio.snd('ko');
   showFb('bad', '⏭️ Question passée. Réponse attendue : <strong>' + esc(q.show || q.c[0]) + '</strong><div class="why">' + esc(q.why) + '</div>');
 }
@@ -284,6 +342,7 @@ function traceDone(ok) {
   if (ok && !T.strokes.length) return toast('Trace d\'abord le caractère ✍️');
   S.answered = true; const q = curQ();
   stat(q, ok); const m = award(q, ok);
+  if (ok) reactAnswer(true, S.combo); else say('profQuiz', 'sad');
   T.guide = true; paintTrace(); $('traceBtns').classList.add('hidden');
   showFb(ok ? 'good' : 'bad', (ok ? m : '🔁 On le refera plus tard. Modèle : <strong class="kh">' + esc(q.big) + '</strong>') + '<div class="why">' + esc(q.why) + '</div>');
 }
@@ -306,6 +365,8 @@ function finish() {
   $('eScore').textContent = 'Score : ' + S.score + ' / ' + S.n;
   $('ePts').innerHTML = '⭐ +' + total + ' points' + (bonus ? ' (dont +' + bonus + ' bonus sans faute)' : '') + '<br>🔥 Série : ' + p.streak + ' jour' + (p.streak > 1 ? 's' : '');
   $('eNew').innerHTML = gained.map(b => '<p>🎉 Nouveau badge : <b>' + b.icon + ' ' + esc(b.name) + '</b></p>').join('');
+  if (gained.length) say('profEnd', 'wow', 'Un nouveau badge !');
+  else say('profEnd', r === 1 ? 'great' : r >= .7 ? 'good' : r >= .5 ? 'wow' : 'sad', r === 1 ? 'Sans faute, bravo !' : r >= .7 ? 'Très bien joué !' : r >= .5 ? 'Pas mal, on continue !' : 'On recommence, tu vas y arriver !');
   show('v-end'); audio.snd('win'); if (gained.length) setTimeout(() => audio.snd('badge'), 900);
 }
 
@@ -394,9 +455,15 @@ const actions = {
 };
 
 export function init() {
-  const st = document.createElement('style');   // style de la zone de tracé (évite de toucher à style.css)
-  st.textContent = '.trace canvas{display:block;width:100%;max-width:320px;aspect-ratio:1/1;margin:8px auto;border:2px dashed #cfd8dc;border-radius:16px;background:#fff;touch-action:none}.trace .row.center{justify-content:center}.center{text-align:center}';
+  const st = document.createElement('style');   // styles du tracé et de l'avatar (évite de toucher à style.css)
+  st.textContent = '.trace canvas{display:block;width:100%;max-width:320px;aspect-ratio:1/1;margin:8px auto;border:2px dashed #cfd8dc;border-radius:16px;background:#fff;touch-action:none}.trace .row.center{justify-content:center}.center{text-align:center}' +
+    '.prof-box{display:flex;align-items:center;gap:12px;margin-bottom:12px}.prof-box.hidden{display:none}' +
+    '.prof-img{flex:none;border-radius:16px;border:2px solid #e5e5e5;background-color:#fff;background-repeat:no-repeat;overflow:hidden}' +
+    '.prof-img.pop{animation:profpop .35s ease-out}@keyframes profpop{0%{transform:scale(.85)}60%{transform:scale(1.1)}100%{transform:scale(1)}}' +
+    '.prof-msg{position:relative;background:#f3f6f9;border-radius:14px;padding:10px 14px;font-weight:700;font-size:15px;color:#444}' +
+    '.prof-msg:empty{display:none}.prof-msg:before{content:"";position:absolute;left:-7px;top:50%;margin-top:-7px;border:7px solid transparent;border-left:0;border-right-color:#f3f6f9}';
   (document.head || document.body).appendChild(st);
+  avatarInit();
   document.addEventListener('click', e => {
     const el = e.target.closest('[data-action]');
     if (el && actions[el.dataset.action] && !el.disabled) actions[el.dataset.action](el);

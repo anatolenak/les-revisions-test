@@ -1,0 +1,16 @@
+Mise à jour 1.1.3 : avatar « professeur à lunettes »
+
+Fichiers à remplacer sur GitHub (mêmes chemins) :
+  js/ui.js
+  sw.js
+  data/config.json
+
+Fichiers à ajouter :
+  avatar-test.html           (page de vérification, à la racine)
+  assets/prof-sheet.png      (la planche d'expressions : c'est l'image générée dans la conversation,
+                              à enregistrer puis déposer dans le dossier assets avec CE nom exact)
+
+Tout le reste (index.html, css, données, autres fichiers js…) ne change pas : pas besoin de le renvoyer.
+
+Vérification : ouvre https://VOTRE-ADRESSE/avatar-test.html pour contrôler le découpage.
+Sans prof-sheet.png, l'application fonctionne normalement : l'avatar reste simplement caché.

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test de l'avatar</title>
+<style>
+body{font-family:-apple-system,Segoe UI,Arial,sans-serif;margin:16px;background:#f7f9fb;color:#333}
+h1{font-size:20px}code{background:#eee;padding:2px 5px;border-radius:5px}
+.grid{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}
+.cell{text-align:center;font-size:13px}
+.img{border:2px solid #ccc;border-radius:16px;background-color:#fff;background-repeat:no-repeat;margin-bottom:4px}
+.full img{max-width:100%;border:1px solid #ccc;border-radius:8px}
+input{width:60px;padding:6px;font-size:16px}
+</style></head><body>
+<h1>🔍 Test de la planche de l'avatar</h1>
+<p>Cette page découpe <code>assets/prof-sheet.png</code> comme le fait l'application. Chaque vignette porte ses coordonnées <b>[colonne, ligne]</b> (on compte à partir de 0).</p>
+<p>Colonnes : <input id="cols" type="number" min="1" max="8"> Lignes : <input id="rows" type="number" min="1" max="8"> Zoom : <input id="zoom" type="number" step="0.02" min="0.6" max="2"></p>
+<div class="grid" id="grid"></div>
+<p id="msg"></p>
+<p>Reporte ensuite les bons nombres dans <code>data/config.json</code> (bloc <code>avatar</code> : <code>cols</code>, <code>rows</code>, <code>zoom</code>, et pour chaque humeur <code>states</code> : [colonne, ligne]).<br>
+Humeurs : <b>think</b> = suspicieux, <b>good</b> = content, <b>great</b> = très content, <b>bad</b> = grimace (mauvaise réponse), <b>sad</b> = déçu, <b>wow</b> = surpris.</p>
+<div class="full"><p>La planche entière :</p><img id="full" alt=""></div>
+<script>
+(async () => {
+  const cfg = await (await fetch('data/config.json', { cache: 'no-cache' })).json();
+  const a = Object.assign({ sheet: 'assets/prof-sheet.png', cols: 3, rows: 2, zoom: 1.08, height: 104 }, cfg.avatar || {});
+  const q = new URLSearchParams(location.search);
+  const cols = document.getElementById('cols'), rows = document.getElementById('rows'), zoom = document.getElementById('zoom');
+  cols.value = q.get('cols') || a.cols; rows.value = q.get('rows') || a.rows; zoom.value = q.get('zoom') || a.zoom;
+  document.getElementById('full').src = a.sheet;
+  const im = new Image();
+  im.onerror = () => { document.getElementById('msg').textContent = "❌ Image introuvable : " + a.sheet + " (à déposer dans le dossier assets)."; };
+  im.onload = () => {
+    function draw() {
+      const C = +cols.value, R = +rows.value, Z = +zoom.value, H = a.height;
+      const cw = im.naturalWidth / C, ch = im.naturalHeight / R, sc = H * Z / ch, W = Math.round(cw * H / ch);
+      const g = document.getElementById('grid'); g.innerHTML = '';
+      for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) {
+        const d = document.createElement('div'); d.className = 'cell';
+        d.innerHTML = '<div class="img" style="width:' + W + 'px;height:' + H + 'px;background-image:url(\'' + a.sheet + '\');background-size:' + (im.naturalWidth * sc) + 'px ' + (im.naturalHeight * sc) + 'px;background-position:' + (W / 2 - (c + .5) * cw * sc) + 'px ' + (H / 2 - (r + .5) * ch * sc) + 'px"></div>[' + c + ', ' + r + ']';
+        g.appendChild(d);
+      }
+    }
+    [cols, rows, zoom].forEach(i => i.addEventListener('input', draw)); draw();
+  };
+  im.src = a.sheet;
+})();
+</script></body></html>

@@ -1,0 +1,237 @@
+{
+ "version": "1.1.2",
+ "name": "Les révisions d'Anatole",
+ "news": "Khmer : prononciations de l'école khmère de Paris et exercices d'écriture (tracer au doigt) !",
+ "storageKey": "quizHistoire6e",
+ "scoring": {
+  "mcq": 10,
+  "typed": 15,
+  "comboFrom": 3,
+  "comboBonus": 5,
+  "perfectPerQuestion": 5,
+  "pointsPerLevel": 100
+ },
+ "sessions": [
+  {
+   "n": 10,
+   "label": "▶ Quiz de 10 questions",
+   "primary": true
+  },
+  {
+   "n": 20,
+   "label": "Quiz de 20 questions"
+  },
+  {
+   "n": 50,
+   "label": "Marathon (50 questions)",
+   "marathon": true
+  }
+ ],
+ "categorySize": 10,
+ "avatars": [
+  "🦊",
+  "🐯",
+  "🦁",
+  "🐼",
+  "🐸",
+  "🦉",
+  "🐲",
+  "🦄",
+  "🚀",
+  "⚽",
+  "🎮",
+  "🏺"
+ ],
+ "defaultRewards": [
+  {
+   "name": "15 min de jeu en plus",
+   "cost": 100
+  },
+  {
+   "name": "Choisir le dessert",
+   "cost": 150
+  },
+  {
+   "name": "Sortie de ton choix",
+   "cost": 500
+  }
+ ],
+ "sections": [
+  {
+   "id": "school",
+   "icon": "🎒",
+   "name": "Niveau scolaire",
+   "sub": "6e et CM1",
+   "levels": [
+    "6e",
+    "cm1"
+   ]
+  },
+  {
+   "id": "lang",
+   "icon": "🌏",
+   "name": "Langue",
+   "sub": "Le khmer : lettres, voyelles et chiffres",
+   "levels": [
+    "khmer"
+   ]
+  }
+ ],
+ "levels": [
+  {
+   "id": "6e",
+   "icon": "🎒",
+   "name": "6e",
+   "sub": "Histoire"
+  },
+  {
+   "id": "cm1",
+   "icon": "✏️",
+   "name": "CM1",
+   "sub": "Mathématiques"
+  },
+  {
+   "id": "khmer",
+   "icon": "🇰🇭",
+   "name": "Langue khmer",
+   "sub": "ភាសាខ្មែរ"
+  }
+ ],
+ "decks": [
+  {
+   "id": "hist",
+   "level": "6e",
+   "icon": "📜",
+   "name": "Histoire",
+   "theme": "Premiers États, premières écritures",
+   "desc": "Ur, l'Égypte, les pyramides et les premières écritures",
+   "files": [
+    "hist.json"
+   ],
+   "typedHint": "Écris ta réponse, avec les accents",
+   "categories": [
+    {
+     "id": "mesopotamie",
+     "icon": "🏛️",
+     "name": "Ur et la Mésopotamie"
+    },
+    {
+     "id": "etendard",
+     "icon": "🎺",
+     "name": "L'Étendard d'Ur"
+    },
+    {
+     "id": "egypte",
+     "icon": "👑",
+     "name": "L'Égypte et le pharaon"
+    },
+    {
+     "id": "gizeh",
+     "icon": "🔺",
+     "name": "Gizeh et les pyramides"
+    },
+    {
+     "id": "ecritures",
+     "icon": "✍️",
+     "name": "Les premières écritures"
+    },
+    {
+     "id": "vocab",
+     "icon": "📘",
+     "name": "Vocabulaire et repères"
+    }
+   ]
+  },
+  {
+   "id": "maths",
+   "level": "cm1",
+   "icon": "➗",
+   "name": "Mathématiques",
+   "desc": "Nombres, calcul, fractions, décimaux, grandeurs, géométrie",
+   "files": [
+    "maths.json",
+    "maths-2.json"
+   ],
+   "typedHint": "Écris ta réponse",
+   "categories": [
+    {
+     "id": "numeration",
+     "icon": "🔢",
+     "name": "Nombres et numération"
+    },
+    {
+     "id": "calcul",
+     "icon": "➕",
+     "name": "Calcul"
+    },
+    {
+     "id": "fractions",
+     "icon": "🍕",
+     "name": "Fractions"
+    },
+    {
+     "id": "decimaux",
+     "icon": "🔟",
+     "name": "Nombres décimaux"
+    },
+    {
+     "id": "grandeurs",
+     "icon": "📏",
+     "name": "Grandeurs et mesures"
+    },
+    {
+     "id": "geometrie",
+     "icon": "📐",
+     "name": "Géométrie"
+    },
+    {
+     "id": "problemes",
+     "icon": "🧩",
+     "name": "Problèmes"
+    }
+   ]
+  },
+  {
+   "id": "khmer",
+   "level": "khmer",
+   "icon": "ក",
+   "name": "Alphabet et chiffres",
+   "desc": "Consonnes, voyelles, chiffres, écriture au doigt et règles",
+   "files": [
+    "khmer.json",
+    "khmer-2.json",
+    "khmer-chiffres.json",
+    "khmer-trace.json"
+   ],
+   "dashboard": "khmer.json",
+   "typedHint": "Écris simplement, sans accents (ex : kha)",
+   "categories": [
+    {
+     "id": "consonnes",
+     "icon": "🔤",
+     "name": "Consonnes"
+    },
+    {
+     "id": "voyelles",
+     "icon": "🅰️",
+     "name": "Voyelles"
+    },
+    {
+     "id": "chiffres",
+     "icon": "🔢",
+     "name": "Chiffres"
+    },
+    {
+     "id": "trace",
+     "icon": "✍️",
+     "name": "Écriture : tracer au doigt"
+    },
+    {
+     "id": "ecriture",
+     "icon": "📜",
+     "name": "L'écriture khmère"
+    }
+   ]
+  }
+ ]
+}

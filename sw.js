@@ -1,7 +1,7 @@
 // Service worker : fonctionnement hors ligne + mises à jour automatiques.
 // Stratégie « réseau d'abord » : en ligne, le téléphone récupère toujours la dernière version ;
 // hors connexion, il utilise la copie en cache. Mettre VERSION à jour à chaque publication (nettoie les anciens caches).
-const VERSION = '1.1.0';
+const VERSION = '1.1.2';
 const CACHE = 'anatole-' + VERSION;
 const CORE = [
   './', 'index.html', 'manifest.webmanifest',

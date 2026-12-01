@@ -1,0 +1,20 @@
+Correctif 1.1.2 : à déposer PAR-DESSUS la version 1.1.0 (mêmes noms de fichiers, mêmes dossiers).
+
+Fichiers à remplacer :
+  sw.js
+  js/ui.js
+  tools/validate.py
+  data/config.json
+  data/ids.lock.json
+  data/dashboards/khmer.json
+  data/decks/khmer.json
+  data/decks/khmer-2.json
+  data/decks/khmer-chiffres.json
+
+Fichier à ajouter :
+  data/decks/khmer-trace.json
+
+Ne PAS toucher : index.html, css/, assets/, manifest.webmanifest, data/badges.json,
+data/decks/hist.json, maths.json, maths-2.json, les autres fichiers js/.
+
+Ensuite : python tools/validate.py  (doit afficher « 490 questions … OK »).

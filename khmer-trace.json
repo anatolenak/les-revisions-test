@@ -1,0 +1,515 @@
+[
+ {
+  "id": "kt001",
+  "t": "w",
+  "cat": "trace",
+  "skill": "ក",
+  "q": "Trace cette consonne : kâ:",
+  "big": "ក",
+  "why": "ក se lit « kâ: » (série légère (â))."
+ },
+ {
+  "id": "kt002",
+  "t": "w",
+  "cat": "trace",
+  "skill": "ខ",
+  "q": "Trace cette consonne : kʰâ:",
+  "big": "ខ",
+  "why": "ខ se lit « kʰâ: » (série légère (â))."
+ },
+ {
+  "id": "kt003",
+  "t": "w",
+  "cat": "trace",
+  "skill": "គ",
+  "q": "Trace cette consonne : kò:",
+  "big": "គ",
+  "why": "គ se lit « kò: » (série lourde (ô))."
+ },
+ {
+  "id": "kt004",
+  "t": "w",
+  "cat": "trace",
+  "skill": "ឃ",
+  "q": "Trace cette consonne : kʰò:",
+  "big": "ឃ",
+  "why": "ឃ se lit « kʰò: » (série lourde (ô))."
+ },
+ {
+  "id": "kt005",
+  "t": "w",
+  "cat": "trace",
+  "skill": "ង",
+  "q": "Trace cette consonne : nᶢò:",
+  "big": "ង",
+  "why": "ង se lit « nᶢò: » (série lourde (ô))."
+ },
+ {
+  "id": "kt006",
+  "t": "w",
+  "cat": "trace",
+  "skill": "ច",
+  "q": "Trace cette consonne : tyâ:",
+  "big": "ច",
+  "why": "ច se lit « tyâ: » (série légère (â))."
+ },
+ {
+  "id": "kt007",
+  "t": "w",
+  "cat": "trace",
+  "skill": "ឆ",
+  "q": "Trace cette consonne : tchʰâ:",
+  "big": "ឆ",
+  "why": "ឆ se lit « tchʰâ: » (série légère (â))."
+ },
+ {
+  "id": "kt008",
+  "t": "w",
+  "cat": "trace",
+  "skill": "ជ",
+  "q": "Trace cette consonne : tyò:",
+  "big": "ជ",
+  "why": "ជ se lit « tyò: » (série lourde (ô))."
+ },
+ {
+  "id": "kt009",
+  "t": "w",
+  "cat": "trace",
+  "skill": "ឈ",
+  "q": "Trace cette consonne : tchʰò:",
+  "big": "ឈ",
+  "why": "ឈ se lit « tchʰò: » (série lourde (ô))."
+ },
+ {
+  "id": "kt010",
+  "t": "w",
+  "cat": "trace",
+  "skill": "ញ",
+  "q": "Trace cette consonne : ñò:",
+  "big": "ញ",
+  "why": "ញ se lit « ñò: » (série lourde (ô))."
+ },
+ {
+  "id": "kt011",
+  "t": "w",
+  "cat": "trace",
+  "skill": "ដ",
+  "q": "Trace cette consonne : dâ:",
+  "big": "ដ",
+  "why": "ដ se lit « dâ: » (série légère (â))."
+ },
+ {
+  "id": "kt012",
+  "t": "w",
+  "cat": "trace",
+  "skill": "ឋ",
+  "q": "Trace cette consonne : tʰâ:",
+  "big": "ឋ",
+  "why": "ឋ se lit « tʰâ: » (série légère (â))."
+ },
+ {
+  "id": "kt013",
+  "t": "w",
+  "cat": "trace",
+  "skill": "ឌ",
+  "q": "Trace cette consonne : dò:",
+  "big": "ឌ",
+  "why": "ឌ se lit « dò: » (série lourde (ô))."
+ },
+ {
+  "id": "kt014",
+  "t": "w",
+  "cat": "trace",
+  "skill": "ឍ",
+  "q": "Trace cette consonne : tʰò:",
+  "big": "ឍ",
+  "why": "ឍ se lit « tʰò: » (série lourde (ô))."
+ },
+ {
+  "id": "kt015",
+  "t": "w",
+  "cat": "trace",
+  "skill": "ណ",
+  "q": "Trace cette consonne : nâ:",
+  "big": "ណ",
+  "why": "ណ se lit « nâ: » (série légère (â))."
+ },
+ {
+  "id": "kt016",
+  "t": "w",
+  "cat": "trace",
+  "skill": "ត",
+  "q": "Trace cette consonne : tâ:",
+  "big": "ត",
+  "why": "ត se lit « tâ: » (série légère (â))."
+ },
+ {
+  "id": "kt017",
+  "t": "w",
+  "cat": "trace",
+  "skill": "ថ",
+  "q": "Trace cette consonne : tʰâ:",
+  "big": "ថ",
+  "why": "ថ se lit « tʰâ: » (série légère (â))."
+ },
+ {
+  "id": "kt018",
+  "t": "w",
+  "cat": "trace",
+  "skill": "ទ",
+  "q": "Trace cette consonne : tò:",
+  "big": "ទ",
+  "why": "ទ se lit « tò: » (série lourde (ô))."
+ },
+ {
+  "id": "kt019",
+  "t": "w",
+  "cat": "trace",
+  "skill": "ធ",
+  "q": "Trace cette consonne : tʰò:",
+  "big": "ធ",
+  "why": "ធ se lit « tʰò: » (série lourde (ô))."
+ },
+ {
+  "id": "kt020",
+  "t": "w",
+  "cat": "trace",
+  "skill": "ន",
+  "q": "Trace cette consonne : nò:",
+  "big": "ន",
+  "why": "ន se lit « nò: » (série lourde (ô))."
+ },
+ {
+  "id": "kt021",
+  "t": "w",
+  "cat": "trace",
+  "skill": "ប",
+  "q": "Trace cette consonne : bâ:",
+  "big": "ប",
+  "why": "ប se lit « bâ: » (série légère (â))."
+ },
+ {
+  "id": "kt022",
+  "t": "w",
+  "cat": "trace",
+  "skill": "ផ",
+  "q": "Trace cette consonne : pʰâ:",
+  "big": "ផ",
+  "why": "ផ se lit « pʰâ: » (série légère (â))."
+ },
+ {
+  "id": "kt023",
+  "t": "w",
+  "cat": "trace",
+  "skill": "ព",
+  "q": "Trace cette consonne : pò:",
+  "big": "ព",
+  "why": "ព se lit « pò: » (série lourde (ô))."
+ },
+ {
+  "id": "kt024",
+  "t": "w",
+  "cat": "trace",
+  "skill": "ភ",
+  "q": "Trace cette consonne : pʰò:",
+  "big": "ភ",
+  "why": "ភ se lit « pʰò: » (série lourde (ô))."
+ },
+ {
+  "id": "kt025",
+  "t": "w",
+  "cat": "trace",
+  "skill": "ម",
+  "q": "Trace cette consonne : mò:",
+  "big": "ម",
+  "why": "ម se lit « mò: » (série lourde (ô))."
+ },
+ {
+  "id": "kt026",
+  "t": "w",
+  "cat": "trace",
+  "skill": "យ",
+  "q": "Trace cette consonne : yò:",
+  "big": "យ",
+  "why": "យ se lit « yò: » (série lourde (ô))."
+ },
+ {
+  "id": "kt027",
+  "t": "w",
+  "cat": "trace",
+  "skill": "រ",
+  "q": "Trace cette consonne : rò:",
+  "big": "រ",
+  "why": "រ se lit « rò: » (série lourde (ô))."
+ },
+ {
+  "id": "kt028",
+  "t": "w",
+  "cat": "trace",
+  "skill": "ល",
+  "q": "Trace cette consonne : lò:",
+  "big": "ល",
+  "why": "ល se lit « lò: » (série lourde (ô))."
+ },
+ {
+  "id": "kt029",
+  "t": "w",
+  "cat": "trace",
+  "skill": "វ",
+  "q": "Trace cette consonne : vò:",
+  "big": "វ",
+  "why": "វ se lit « vò: » (série lourde (ô))."
+ },
+ {
+  "id": "kt030",
+  "t": "w",
+  "cat": "trace",
+  "skill": "ស",
+  "q": "Trace cette consonne : sâ:",
+  "big": "ស",
+  "why": "ស se lit « sâ: » (série légère (â))."
+ },
+ {
+  "id": "kt031",
+  "t": "w",
+  "cat": "trace",
+  "skill": "ហ",
+  "q": "Trace cette consonne : Hâ:",
+  "big": "ហ",
+  "why": "ហ se lit « Hâ: » (série légère (â))."
+ },
+ {
+  "id": "kt032",
+  "t": "w",
+  "cat": "trace",
+  "skill": "ឡ",
+  "q": "Trace cette consonne : lâ:",
+  "big": "ឡ",
+  "why": "ឡ se lit « lâ: » (série légère (â))."
+ },
+ {
+  "id": "kt033",
+  "t": "w",
+  "cat": "trace",
+  "skill": "អ",
+  "q": "Trace cette consonne : â:",
+  "big": "អ",
+  "why": "អ se lit « â: » (série légère (â))."
+ },
+ {
+  "id": "kt034",
+  "t": "w",
+  "cat": "trace",
+  "skill": "អា",
+  "q": "Trace cette voyelle (avec la consonne អ) : a",
+  "big": "អា",
+  "why": "អា se lit « a »."
+ },
+ {
+  "id": "kt035",
+  "t": "w",
+  "cat": "trace",
+  "skill": "អី",
+  "q": "Trace cette voyelle (avec la consonne អ) : ei",
+  "big": "អី",
+  "why": "អី se lit « ei »."
+ },
+ {
+  "id": "kt036",
+  "t": "w",
+  "cat": "trace",
+  "skill": "អឹ",
+  "q": "Trace cette voyelle (avec la consonne អ) : oe",
+  "big": "អឹ",
+  "why": "អឹ se lit « oe »."
+ },
+ {
+  "id": "kt037",
+  "t": "w",
+  "cat": "trace",
+  "skill": "អឺ",
+  "q": "Trace cette voyelle (avec la consonne អ) : eu",
+  "big": "អឺ",
+  "why": "អឺ se lit « eu »."
+ },
+ {
+  "id": "kt038",
+  "t": "w",
+  "cat": "trace",
+  "skill": "អុ",
+  "q": "Trace cette voyelle (avec la consonne អ) : o",
+  "big": "អុ",
+  "why": "អុ se lit « o »."
+ },
+ {
+  "id": "kt039",
+  "t": "w",
+  "cat": "trace",
+  "skill": "អូ",
+  "q": "Trace cette voyelle (avec la consonne អ) : ou",
+  "big": "អូ",
+  "why": "អូ se lit « ou »."
+ },
+ {
+  "id": "kt040",
+  "t": "w",
+  "cat": "trace",
+  "skill": "អួ",
+  "q": "Trace cette voyelle (avec la consonne អ) : uo",
+  "big": "អួ",
+  "why": "អួ se lit « uo »."
+ },
+ {
+  "id": "kt041",
+  "t": "w",
+  "cat": "trace",
+  "skill": "អើ",
+  "q": "Trace cette voyelle (avec la consonne អ) : aeu",
+  "big": "អើ",
+  "why": "អើ se lit « aeu »."
+ },
+ {
+  "id": "kt042",
+  "t": "w",
+  "cat": "trace",
+  "skill": "អឿ",
+  "q": "Trace cette voyelle (avec la consonne អ) : oea",
+  "big": "អឿ",
+  "why": "អឿ se lit « oea »."
+ },
+ {
+  "id": "kt043",
+  "t": "w",
+  "cat": "trace",
+  "skill": "អៀ",
+  "q": "Trace cette voyelle (avec la consonne អ) : ie",
+  "big": "អៀ",
+  "why": "អៀ se lit « ie »."
+ },
+ {
+  "id": "kt044",
+  "t": "w",
+  "cat": "trace",
+  "skill": "អែ",
+  "q": "Trace cette voyelle (avec la consonne អ) : ae",
+  "big": "អែ",
+  "why": "អែ se lit « ae »."
+ },
+ {
+  "id": "kt045",
+  "t": "w",
+  "cat": "trace",
+  "skill": "អៃ",
+  "q": "Trace cette voyelle (avec la consonne អ) : ai",
+  "big": "អៃ",
+  "why": "អៃ se lit « ai »."
+ },
+ {
+  "id": "kt046",
+  "t": "w",
+  "cat": "trace",
+  "skill": "អោ",
+  "q": "Trace cette voyelle (avec la consonne អ) : ao",
+  "big": "អោ",
+  "why": "អោ se lit « ao »."
+ },
+ {
+  "id": "kt047",
+  "t": "w",
+  "cat": "trace",
+  "skill": "អៅ",
+  "q": "Trace cette voyelle (avec la consonne អ) : au",
+  "big": "អៅ",
+  "why": "អៅ se lit « au »."
+ },
+ {
+  "id": "kt048",
+  "t": "w",
+  "cat": "trace",
+  "skill": "០",
+  "q": "Trace le chiffre 0 : sô:n",
+  "big": "០",
+  "why": "០ est le chiffre 0 (sô:n)."
+ },
+ {
+  "id": "kt049",
+  "t": "w",
+  "cat": "trace",
+  "skill": "១",
+  "q": "Trace le chiffre 1 : mou:œy",
+  "big": "១",
+  "why": "១ est le chiffre 1 (mou:œy)."
+ },
+ {
+  "id": "kt050",
+  "t": "w",
+  "cat": "trace",
+  "skill": "២",
+  "q": "Trace le chiffre 2 : pi:",
+  "big": "២",
+  "why": "២ est le chiffre 2 (pi:)."
+ },
+ {
+  "id": "kt051",
+  "t": "w",
+  "cat": "trace",
+  "skill": "៣",
+  "q": "Trace le chiffre 3 : bèy",
+  "big": "៣",
+  "why": "៣ est le chiffre 3 (bèy)."
+ },
+ {
+  "id": "kt052",
+  "t": "w",
+  "cat": "trace",
+  "skill": "៤",
+  "q": "Trace le chiffre 4 : bou:œn",
+  "big": "៤",
+  "why": "៤ est le chiffre 4 (bou:œn)."
+ },
+ {
+  "id": "kt053",
+  "t": "w",
+  "cat": "trace",
+  "skill": "៥",
+  "q": "Trace le chiffre 5 : pram",
+  "big": "៥",
+  "why": "៥ est le chiffre 5 (pram)."
+ },
+ {
+  "id": "kt054",
+  "t": "w",
+  "cat": "trace",
+  "skill": "៦",
+  "q": "Trace le chiffre 6 : pram mou:œy",
+  "big": "៦",
+  "why": "៦ est le chiffre 6 (pram mou:œy)."
+ },
+ {
+  "id": "kt055",
+  "t": "w",
+  "cat": "trace",
+  "skill": "៧",
+  "q": "Trace le chiffre 7 : pram pi:",
+  "big": "៧",
+  "why": "៧ est le chiffre 7 (pram pi:)."
+ },
+ {
+  "id": "kt056",
+  "t": "w",
+  "cat": "trace",
+  "skill": "៨",
+  "q": "Trace le chiffre 8 : pram bèy",
+  "big": "៨",
+  "why": "៨ est le chiffre 8 (pram bèy)."
+ },
+ {
+  "id": "kt057",
+  "t": "w",
+  "cat": "trace",
+  "skill": "៩",
+  "q": "Trace le chiffre 9 : pram bou:œn",
+  "big": "៩",
+  "why": "៩ est le chiffre 9 (pram bou:œn)."
+ }
+]

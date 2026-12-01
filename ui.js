@@ -1,0 +1,416 @@
+// Interface : affichage des écrans et gestion des actions (délégation d'événements via data-action).
+// Navigation : Accueil → Section (Niveau scolaire / Langue) → Niveau → Matière (catégories) → Quiz / Tableau de bord
+// Types de questions : m (choix multiple) · t (saisie) · w (tracé au doigt, auto-évaluation)
+import { app, deckQs, catQs } from './config.js';
+import * as store from './store.js';
+import { DB, me, save, today, dayDiff } from './store.js';
+import { judge, pick, shuffle, gain } from './engine.js';
+import { checkNew, distinct } from './badges.js';
+import { MASTERY, skillsOf, skillStats, masteryLevel, groupLevels } from './mastery.js';
+import * as audio from './audio.js';
+
+const $ = id => document.getElementById(id);
+const esc = s => { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; };
+const lvl = p => store.level(p, app.cfg.scoring.pointsPerLevel);
+const ctx = { section: null, level: null, deck: null };
+let S = null, selAv = null;
+
+const deckOf = id => app.cfg.decks.find(d => d.id === id);
+const levelOf = id => app.cfg.levels.find(l => l.id === id);
+const sectionOf = id => app.cfg.sections.find(s => s.id === id);
+const done = (p, qs) => qs.filter(q => ((p.st[q.id] || {}).ok || 0) >= 1).length;
+const decksOfLevel = id => app.cfg.decks.filter(d => d.level === id);
+const questionsOfLevel = id => decksOfLevel(id).flatMap(d => deckQs(d.id));
+const questionsOfSection = s => s.levels.flatMap(questionsOfLevel);
+const progressTxt = (p, qs) => done(p, qs) + ' / ' + qs.length + ' questions réussies';
+const noTrace = qs => qs.filter(q => q.t !== 'w');   // les exercices de tracé ne sont proposés que dans leur catégorie
+
+/* ---------- utilitaires d'écran ---------- */
+function show(id) {
+  document.querySelectorAll('.app>div[id^=v-]').forEach(e => e.classList.add('hidden'));
+  $(id).classList.remove('hidden');
+  window.scrollTo(0, 0);
+}
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 2800); }
+export { toast };
+function updSnd() { document.querySelectorAll('.snd').forEach(b => b.textContent = audio.isOn() ? '🔊' : '🔇'); }
+const card = (action, attrs, icon, title, sub, alt) =>
+  `<button class="lvcard${alt ? ' alt' : ''}" data-action="${action}" ${attrs}><span class="ic">${icon}</span><span><b>${title}</b><small>${sub}</small></span></button>`;
+
+/* ---------- profils ---------- */
+function goProfiles() {
+  DB.current = null; save();
+  $('nbq').textContent = app.questions.length;
+  const l = $('plist');
+  l.innerHTML = DB.profiles.length ? '' : '<p class="sub">Aucun profil pour l\'instant. Crée le premier !</p>';
+  DB.profiles.forEach(p => {
+    l.insertAdjacentHTML('beforeend',
+      `<button class="prof" data-action="pickProfile" data-id="${esc(p.id)}"><span class="av">${p.avatar}</span><span>${esc(p.name)}<br><small>Niveau ${lvl(p)} · ${p.points} pts</small></span></button>`);
+  });
+  updSnd(); show('v-profiles');
+}
+function renderAvs() {
+  $('avs').innerHTML = app.cfg.avatars.map(e => `<span class="${e === selAv ? 'sel' : ''}" data-action="pickAvatar" data-arg="${e}">${e}</span>`).join('');
+}
+function createProfile() {
+  const n = $('newName').value.trim();
+  if (!n) return toast('Écris un prénom');
+  audio.unlock();
+  store.newProfile(n, selAv, app.cfg.defaultRewards);
+  audio.snd('ok'); goHome();
+}
+
+/* ---------- menu de départ : sections ---------- */
+function goHome() {
+  const p = me(); if (!p) return goProfiles();
+  ctx.section = ctx.level = ctx.deck = null;
+  $('hAv').textContent = p.avatar; $('hName').textContent = p.name; $('hLvl').textContent = 'Niveau ' + lvl(p);
+  $('hBar').style.width = (p.points % app.cfg.scoring.pointsPerLevel) + '%';
+  $('hPts').textContent = p.points; $('hBal').textContent = p.points - p.spent;
+  let st = p.streak; if (p.lastDay && dayDiff(p.lastDay, today()) > 1) st = 0;
+  $('hStreak').textContent = st;
+  $('hDay').textContent = p.lastDay === today() ? '✅ Tu as déjà joué aujourd\'hui, bravo !' : 'Joue aujourd\'hui pour garder ta série 🔥';
+  $('seclist').innerHTML = app.cfg.sections.map((s, i) =>
+    card('showSection', `data-arg="${s.id}"`, s.icon, esc(s.name), esc(s.sub) + '<br>' + progressTxt(p, questionsOfSection(s)), i > 0)).join('');
+  const h = $('hHist');
+  h.innerHTML = p.history.length ? '' : '<p class="sub">Pas encore de partie.</p>';
+  p.history.slice(-5).reverse().forEach(x => {
+    const dk = deckOf(x.deck || 'hist');
+    h.insertAdjacentHTML('beforeend', `<div class="rw"><span>${x.date} · ${dk ? dk.icon + ' ' + esc(dk.name) : ''} · ${x.score}/${x.total}</span><b>+${x.pts} pts</b></div>`);
+  });
+  updSnd(); show('v-home');
+}
+
+/* ---------- section → niveaux ---------- */
+function showSection(id) {
+  const p = me(), s = sectionOf(id); ctx.section = id; ctx.level = ctx.deck = null;
+  $('secTitle').textContent = s.icon + ' ' + s.name;
+  $('secSub').textContent = s.sub;
+  $('levelList').innerHTML = s.levels.map(lid => {
+    const lv = levelOf(lid);
+    return card('showLevel', `data-arg="${lid}"`, lv.icon, esc(lv.name), esc(lv.sub) + '<br>' + progressTxt(p, questionsOfLevel(lid)), s.id !== 'school');
+  }).join('');
+  show('v-section');
+}
+const goSectionBack = () => ctx.section ? showSection(ctx.section) : goHome();
+
+/* ---------- niveau → matières ---------- */
+function showLevel(id) {
+  const p = me(), lv = levelOf(id); ctx.level = id; ctx.deck = null;
+  if (!ctx.section) { const s = app.cfg.sections.find(x => x.levels.includes(id)); ctx.section = s ? s.id : null; }
+  $('lvTitle').textContent = lv.icon + ' ' + lv.name;
+  $('lvSub').textContent = 'Choisis une matière.';
+  $('deckList').innerHTML = decksOfLevel(id).map(d =>
+    card('showDeck', `data-arg="${d.id}"`, d.icon, esc(d.name) + (d.theme ? ' · ' + esc(d.theme) : ''), esc(d.desc || '') + '<br>' + progressTxt(p, deckQs(d.id)))).join('');
+  show('v-level');
+}
+const goLevelBack = () => ctx.level ? showLevel(ctx.level) : goHome();
+
+/* ---------- matière → catégories ---------- */
+function showDeck(id) {
+  const p = me(), d = deckOf(id); ctx.deck = id;
+  if (!ctx.level) ctx.level = d.level;
+  const qs = deckQs(id), dn = done(p, qs);
+  $('dkTitle').textContent = d.icon + ' ' + d.name;
+  $('dkSub').textContent = d.theme ? 'Thème : ' + d.theme : (d.desc || '');
+  $('dkBar').style.width = (qs.length ? Math.round(dn / qs.length * 100) : 0) + '%';
+  $('dkProg').textContent = progressTxt(p, qs);
+  $('dkDash').innerHTML = d.dashboard ? `<button class="p full" data-action="showDash" data-arg="${d.id}">📊 Tableau de bord</button>` : '';
+  $('dkSessions').innerHTML = app.cfg.sessions.map(s =>
+    `<button class="${s.primary ? 'p' : 's'} full" data-action="startQuiz" data-deck="${d.id}" data-n="${s.n}">${esc(s.label)}</button>`).join('');
+  const cats = d.categories || [];
+  $('catList').innerHTML = cats.map(c => {
+    const cq = catQs(id, c.id), cd = done(p, cq);
+    return `<div class="catcard"><b>${c.icon} ${esc(c.name)}</b><div class="prog"><div style="width:${cq.length ? Math.round(cd / cq.length * 100) : 0}%"></div></div><small class="sub flat">${cd} / ${cq.length} questions réussies</small>` +
+      `<div class="row"><button class="p" data-action="startQuiz" data-deck="${d.id}" data-cat="${c.id}" data-n="${app.cfg.categorySize}">▶ Jouer</button></div></div>`;
+  }).join('') || '<p class="sub">Pas de catégories pour cette matière.</p>';
+  show('v-deck');
+}
+const goDeckBack = () => ctx.deck ? showDeck(ctx.deck) : goHome();
+
+/* ---------- tableau de bord ---------- */
+function showDash(deckId) {
+  const p = me(), dash = app.dashboards[deckId]; ctx.deck = deckId;
+  $('dTitle').textContent = '📊 ' + (dash.title || 'Tableau de bord');
+  const all = dash.groups.flatMap(g => groupLevels(p, deckId, g));
+  $('dSub').textContent = all.filter(x => x.level === 4).length + ' / ' + all.length + ' éléments maîtrisés';
+  $('dLegend').innerHTML = MASTERY.map(m => `<span><i class="mst${m.k}"></i>${m.label}</span>`).join('');
+  $('dGroups').innerHTML = dash.groups.map(g => {
+    const items = groupLevels(p, deckId, g);
+    return `<div class="dgroup"><h2>${esc(g.title)} <small>${items.filter(x => x.level === 4).length} / ${items.length} maîtrisés</small></h2><div class="cells">` +
+      items.map(it => `<button class="cell mst${it.level}" data-action="practiceSkill" data-deck="${deckId}" data-skill="${esc(it.g)}"><span class="g">${esc(it.g)}</span><span class="l">${esc(it.l || '')}</span></button>`).join('') + '</div></div>';
+  }).join('');
+  show('v-dash');
+}
+
+/* ---------- quiz ---------- */
+function startPool(deckId, pool, n, cat) {
+  audio.unlock(); audio.snd('click');
+  const qs = pick(pool, me().st, n);
+  S = { deck: deckId, cat: cat || null, req: n, qs, n: qs.length, pos: 0, score: 0, pts: 0, combo: 0, best: 0, answered: false };
+  show('v-quiz'); render();
+}
+function startQuiz(deckId, n, catId) {
+  startPool(deckId, catId ? catQs(deckId, catId) : noTrace(deckQs(deckId)), n, catId);
+}
+function startWeak() {
+  const p = me(), deckId = ctx.deck, dash = app.dashboards[deckId];
+  const st = skillStats(p, deckId), weak = new Set();
+  dash.groups.forEach(g => g.items.forEach(it => { if (masteryLevel(st[it.g]) < 3) weak.add(it.g); }));
+  const pool = noTrace(deckQs(deckId)).filter(q => skillsOf(q).some(s => weak.has(s)));
+  if (pool.length < 3) return toast('Bravo, tout est déjà bien maîtrisé ! 🎉');
+  startPool(deckId, pool, 10, null);
+}
+function practiceSkill(deckId, skill) {
+  const pool = deckQs(deckId).filter(q => skillsOf(q).includes(skill));
+  if (!pool.length) return toast('Pas encore de question sur cet élément');
+  startPool(deckId, pool, Math.min(10, pool.length), null);
+}
+function quitQuiz() { if (confirm('Quitter ? La partie ne sera pas comptée.')) goDeckBack(); }
+const curQ = () => S.qs[S.pos];
+const typeLabel = t => t === 'm' ? 'Choix multiple' : t === 'w' ? 'À tracer' : 'À écrire';
+
+function render() {
+  S.answered = false;
+  const q = curQ(), dk = deckOf(q.deck), cat = (dk.categories || []).find(c => c.id === S.cat);
+  $('question').textContent = q.q;
+  $('fill').style.width = (S.pos / S.n * 100) + '%';
+  $('count').textContent = (S.pos + 1) + ' / ' + S.n;
+  $('qPts').textContent = '⭐ ' + S.pts + '  ';
+  $('qTag').textContent = dk.icon + ' ' + dk.name + (cat ? ' · ' + cat.name : '') + ' · ' + typeLabel(q.t);
+  $('combo').textContent = S.combo >= 2 ? '🔥 Combo x' + S.combo : (q.t === 'm' ? 'Choisis la bonne réponse' : q.t === 'w' ? 'Trace avec ton doigt' : (dk.typedHint || 'Écris ta réponse'));
+  const g = $('glyph');
+  if (q.big && q.t !== 'w') { g.textContent = q.big; g.classList.remove('hidden'); } else g.classList.add('hidden');
+  $('fb').style.display = 'none'; $('next').classList.add('hidden');
+  const mc = $('mcq'); mc.innerHTML = '';
+  if (q.t === 'm') {
+    $('txt').classList.add('hidden'); $('check').classList.add('hidden'); $('skip').classList.add('hidden');
+    shuffle(q.c.map((c, i) => ({ c, ok: i === 0 }))).forEach(o => {
+      const b = document.createElement('button');
+      b.className = 'choice' + (q.kh ? ' kh' : ''); b.textContent = o.c;
+      b.dataset.ok = o.ok ? '1' : '0'; b.dataset.action = 'choose';
+      mc.appendChild(b);
+    });
+  } else if (q.t === 'w') {
+    renderTrace(q);
+  } else {
+    $('txt').classList.remove('hidden');
+    const i = $('answer'); i.value = ''; i.disabled = false; i.className = 'answer';
+    $('check').classList.remove('hidden'); $('skip').classList.remove('hidden');
+    setTimeout(() => i.focus(), 50);
+  }
+}
+function stat(q, ok) { const s = me().st[q.id] || (me().st[q.id] = { ok: 0, ko: 0 }); ok ? s.ok++ : s.ko++; }
+function award(q, good, kind) {
+  let msg = '';
+  if (good) {
+    S.score++; S.combo++; S.best = Math.max(S.best, S.combo);
+    const g = gain(app.cfg.scoring, q, S.combo); S.pts += g.total;
+    msg = '✅ Bravo ! +' + g.total + ' points' + (g.bonus ? ' (combo 🔥)' : '');
+    audio.snd(g.bonus ? 'combo' : 'ok');
+  } else { S.combo = 0; audio.snd(kind === 'accent' ? 'warn' : 'ko'); }
+  $('qPts').textContent = '⭐ ' + S.pts + '  ';
+  return msg;
+}
+function showFb(cls, html) {
+  const f = $('fb'); f.className = 'fb ' + cls; f.style.display = 'block'; f.innerHTML = html;
+  $('check').classList.add('hidden'); $('skip').classList.add('hidden'); $('next').classList.remove('hidden'); $('next').focus();
+}
+function choose(b) {
+  if (S.answered) return; S.answered = true;
+  const q = curQ(), good = b.dataset.ok === '1';
+  document.querySelectorAll('.choice').forEach(x => { x.disabled = true; if (x.dataset.ok === '1') x.classList.add('ok'); });
+  if (!good) b.classList.add('ko');
+  stat(q, good); const m = award(q, good);
+  showFb(good ? 'good' : 'bad', (good ? m : '❌ Pas tout à fait. Bonne réponse : <strong class="' + (q.kh ? 'kh' : '') + '">' + esc(q.c[0]) + '</strong>') + '<div class="why">' + esc(q.why) + '</div>');
+}
+function check() {
+  if (S.answered) return;
+  const q = curQ(), i = $('answer');
+  if (!i.value.trim()) return i.focus();
+  const r = judge(i.value, q.a); S.answered = true; i.disabled = true;
+  const good = r === 'ok'; i.className = 'answer ' + (good ? 'correct' : 'wrong');
+  stat(q, good); const m = award(q, good, r);
+  const why = '<div class="why">' + esc(q.why) + '</div>';
+  if (good) showFb('good', m + why);
+  else if (r === 'accent') showFb('warn', '⚠️ Presque ! Attention aux accents : écris <strong>' + esc(q.show) + '</strong>' + why);
+  else showFb('bad', '❌ Pas tout à fait. Réponse attendue : <strong>' + esc(q.show) + '</strong>' + why);
+}
+function skip() {
+  if (S.answered) return; S.answered = true;
+  const q = curQ(); S.combo = 0; stat(q, false);
+  $('answer').disabled = true; $('answer').className = 'answer wrong'; audio.snd('ko');
+  showFb('bad', '⏭️ Question passée. Réponse attendue : <strong>' + esc(q.show || q.c[0]) + '</strong><div class="why">' + esc(q.why) + '</div>');
+}
+function next() { audio.snd('click'); S.pos++; S.pos >= S.n ? finish() : render(); }
+
+/* ---------- exercice de tracé (type « w ») ---------- */
+const KH_FONT = '"Khmer Sangam MN","Noto Sans Khmer","Leelawadee UI","Khmer UI",serif';
+let T = null;
+function renderTrace(q) {
+  $('txt').classList.add('hidden'); $('check').classList.add('hidden'); $('skip').classList.add('hidden');
+  const wrap = document.createElement('div'); wrap.className = 'trace';
+  wrap.innerHTML = '<canvas id="tc" width="320" height="320"></canvas>' +
+    '<div class="row center"><button class="s" data-action="traceClear">🧽 Effacer</button><button class="s" data-action="traceGuide">👁 Modèle</button></div>' +
+    '<p class="sub small center">Trace avec ton doigt, puis dis honnêtement si c\'est réussi.</p>' +
+    '<div class="row" id="traceBtns"><button class="p grow" data-action="traceOk">✅ Je l\'ai réussi</button><button class="s grow" data-action="traceKo">🔁 À revoir</button></div>';
+  $('mcq').appendChild(wrap);
+  const cv = $('tc');
+  T = { q, guide: true, strokes: [], cur: null, cv, c: cv.getContext('2d') };
+  const pt = e => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * cv.width / r.width, y: (e.clientY - r.top) * cv.height / r.height }; };
+  cv.addEventListener('pointerdown', e => { if (S.answered) return; e.preventDefault(); if (cv.setPointerCapture) cv.setPointerCapture(e.pointerId); T.cur = [pt(e)]; T.strokes.push(T.cur); paintTrace(); });
+  cv.addEventListener('pointermove', e => { if (!T.cur) return; e.preventDefault(); T.cur.push(pt(e)); paintTrace(); });
+  const end = () => { T.cur = null; };
+  cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+  paintTrace();
+}
+function paintTrace() {
+  const { c, q, strokes, guide } = T, W = 320;
+  c.clearRect(0, 0, W, W); c.fillStyle = '#ffffff'; c.fillRect(0, 0, W, W);
+  c.strokeStyle = '#e3eaee'; c.lineWidth = 1; c.beginPath();
+  c.moveTo(W / 2, 8); c.lineTo(W / 2, W - 8); c.moveTo(8, W / 2); c.lineTo(W - 8, W / 2); c.stroke();
+  if (guide) {
+    c.font = (q.big.length > 1 ? 150 : 220) + 'px ' + KH_FONT; c.fillStyle = 'rgba(0,0,0,0.13)';
+    c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(q.big, W / 2, W / 2 + 10);
+  }
+  c.strokeStyle = '#1f7a8c'; c.fillStyle = '#1f7a8c'; c.lineWidth = 10; c.lineCap = 'round'; c.lineJoin = 'round';
+  strokes.forEach(s => {
+    if (s.length === 1) { c.beginPath(); c.arc(s[0].x, s[0].y, 5, 0, 7); c.fill(); return; }
+    c.beginPath(); s.forEach((p, i) => i ? c.lineTo(p.x, p.y) : c.moveTo(p.x, p.y)); c.stroke();
+  });
+}
+function traceDone(ok) {
+  if (S.answered) return;
+  if (ok && !T.strokes.length) return toast('Trace d\'abord le caractère ✍️');
+  S.answered = true; const q = curQ();
+  stat(q, ok); const m = award(q, ok);
+  T.guide = true; paintTrace(); $('traceBtns').classList.add('hidden');
+  showFb(ok ? 'good' : 'bad', (ok ? m : '🔁 On le refera plus tard. Modèle : <strong class="kh">' + esc(q.big) + '</strong>') + '<div class="why">' + esc(q.why) + '</div>');
+}
+
+function finish() {
+  const p = me(), t = today(), sc = app.cfg.scoring;
+  let bonus = 0;
+  if (S.score === S.n) { bonus = sc.perfectPerQuestion * S.n; p.perfect++; }
+  const total = S.pts + bonus;
+  p.points += total; p.sessions++; p.totalCorrect += S.score; p.bestCombo = Math.max(p.bestCombo, S.best);
+  const marathon = app.cfg.sessions.find(s => s.marathon);
+  if (marathon && S.req >= marathon.n) p.marathons++;
+  if (p.lastDay !== t) { p.streak = (p.lastDay && dayDiff(p.lastDay, t) === 1) ? p.streak + 1 : 1; p.lastDay = t; }
+  p.bestStreak = Math.max(p.bestStreak, p.streak);
+  p.history.push({ date: t, score: S.score, total: S.n, pts: total, deck: S.deck, cat: S.cat });
+  const gained = checkNew(p); save();
+  const r = S.score / S.n;
+  $('eEmoji').textContent = r === 1 ? '🏆' : r >= .7 ? '👏' : r >= .5 ? '💪' : '📚';
+  $('eTitle').textContent = r === 1 ? 'Sans faute !' : r >= .7 ? 'Bien joué !' : r >= .5 ? 'Pas mal !' : 'Continue, tu progresses !';
+  $('eScore').textContent = 'Score : ' + S.score + ' / ' + S.n;
+  $('ePts').innerHTML = '⭐ +' + total + ' points' + (bonus ? ' (dont +' + bonus + ' bonus sans faute)' : '') + '<br>🔥 Série : ' + p.streak + ' jour' + (p.streak > 1 ? 's' : '');
+  $('eNew').innerHTML = gained.map(b => '<p>🎉 Nouveau badge : <b>' + b.icon + ' ' + esc(b.name) + '</b></p>').join('');
+  show('v-end'); audio.snd('win'); if (gained.length) setTimeout(() => audio.snd('badge'), 900);
+}
+
+/* ---------- badges ---------- */
+function showBadges() {
+  const p = me();
+  $('bSub').textContent = p.badges.length + ' / ' + app.badges.length + ' débloqués';
+  $('bList').innerHTML = app.badges.map(b => `<div class="badge${p.badges.includes(b.id) ? ' on' : ''}"><div class="ic">${b.icon}</div><b>${esc(b.name)}</b><small>${esc(b.desc)}</small></div>`).join('');
+  show('v-badges');
+}
+
+/* ---------- récompenses ---------- */
+function showRewards() {
+  const p = me(), bal = p.points - p.spent;
+  $('rBal').textContent = 'Ton solde : ' + bal + ' points (tes points totaux et ton niveau ne baissent pas).';
+  p.rewards.sort((a, b) => a.cost - b.cost);
+  $('rList').innerHTML = p.rewards.map(r => `<div class="rw"><span>🎁 ${esc(r.name)}<br><small>${r.cost} points</small></span><div class="row"><button class="p" data-action="claim" data-id="${esc(r.id)}" ${bal < r.cost ? 'disabled' : ''}>Échanger</button><button class="s" data-action="delReward" data-id="${esc(r.id)}">🗑</button></div></div>`).join('');
+  $('rHist').innerHTML = p.claimed.length ? p.claimed.slice().reverse().map(c => c.date + ' · ' + esc(c.name) + ' (−' + c.cost + ')').join('<br>') : 'Aucun échange pour l\'instant.';
+  show('v-rewards');
+}
+function claim(id) {
+  const p = me(), r = p.rewards.find(x => x.id === id);
+  if (!r || p.points - p.spent < r.cost) return;
+  if (!confirm('Échanger ' + r.cost + ' points contre « ' + r.name + ' » ?')) return;
+  p.spent += r.cost; p.claimed.push({ name: r.name, cost: r.cost, date: today() }); save();
+  audio.snd('coin'); toast('🎉 Récompense obtenue : ' + r.name); showRewards();
+}
+function addReward() {
+  const p = me(), n = $('rName').value.trim(), c = parseInt($('rCost').value, 10);
+  if (!n || !c || c < 10) return toast('Nom et coût (≥ 10) requis');
+  p.rewards.push({ id: 'r' + Date.now(), name: n, cost: c });
+  $('rName').value = ''; $('rCost').value = ''; save(); showRewards();
+}
+
+/* ---------- sauvegarde ---------- */
+async function exportFile() {
+  const txt = store.payload(), name = 'revisions-anatole-profils-' + today() + '.json';
+  try {
+    const f = new File([txt], name, { type: 'application/json' });
+    if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: 'Sauvegarde ' + app.cfg.name }); return toast('Sauvegarde partagée ✅'); }
+  } catch (e) { if (e && e.name === 'AbortError') return; }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([txt], { type: 'application/json' })); a.download = name;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  toast('Fichier de sauvegarde créé ✅');
+}
+async function exportCopy() {
+  const txt = store.payload();
+  try { await navigator.clipboard.writeText(txt); toast('Code copié ✅ (colle-le dans une note)'); }
+  catch (e) { $('impBox').classList.remove('hidden'); $('impText').value = txt; toast('Copie manuelle : sélectionne le texte ci-dessous'); }
+}
+function importText(t) {
+  const r = store.parseImport(t);
+  if (r.error) return toast(r.error + ' ❌');
+  if (!confirm('Importer ' + r.profiles.length + ' profil(s) ?')) return;
+  const m = store.mergeProfiles(r.profiles);
+  toast('Import terminé : ' + m.add + ' ajouté(s), ' + m.upd + ' mis à jour ✅');
+  $('impText').value = ''; $('impBox').classList.add('hidden'); goProfiles();
+}
+
+/* ---------- actions (data-action) ---------- */
+const actions = {
+  toggleSound: () => { audio.toggle(); updSnd(); },
+  goProfiles, goHome, goLevelBack, goSectionBack, goDeckBack, showBadges, showRewards, quitQuiz, createProfile, addReward, exportFile, exportCopy, startWeak,
+  showNew: () => { $('newName').value = ''; selAv = app.cfg.avatars[0]; renderAvs(); show('v-new'); },
+  pickAvatar: el => { selAv = el.dataset.arg; renderAvs(); },
+  pickProfile: el => { audio.unlock(); audio.snd('click'); DB.current = el.dataset.id; save(); goHome(); },
+  showSection: el => { audio.unlock(); audio.snd('click'); showSection(el.dataset.arg); },
+  showLevel: el => { audio.snd('click'); showLevel(el.dataset.arg); },
+  showDeck: el => { audio.snd('click'); showDeck(el.dataset.arg); },
+  showDash: el => { audio.snd('click'); showDash(el.dataset.arg); },
+  practiceSkill: el => practiceSkill(el.dataset.deck, el.dataset.skill),
+  startQuiz: el => startQuiz(el.dataset.deck, +el.dataset.n, el.dataset.cat || null),
+  choose: el => choose(el),
+  traceClear: () => { if (T && !S.answered) { T.strokes = []; paintTrace(); } },
+  traceGuide: () => { if (T && !S.answered) { T.guide = !T.guide; paintTrace(); } },
+  traceOk: () => traceDone(true),
+  traceKo: () => traceDone(false),
+  claim: el => claim(el.dataset.id),
+  delReward: el => { const p = me(); p.rewards = p.rewards.filter(z => z.id !== el.dataset.id); save(); showRewards(); },
+  pickFile: () => $('impFile').click(),
+  toggleImpBox: () => $('impBox').classList.toggle('hidden'),
+  importPasted: () => importText($('impText').value),
+  resetProfile: () => { if (confirm('Remettre ce profil à zéro (points, badges, historique) ?')) { store.resetProfile(me()); goHome(); } },
+  deleteProfile: () => { if (confirm('Supprimer définitivement ce profil ?')) { store.deleteProfile(DB.current); goProfiles(); } }
+};
+
+export function init() {
+  const st = document.createElement('style');   // style de la zone de tracé (évite de toucher à style.css)
+  st.textContent = '.trace canvas{display:block;width:100%;max-width:320px;aspect-ratio:1/1;margin:8px auto;border:2px dashed #cfd8dc;border-radius:16px;background:#fff;touch-action:none}.trace .row.center{justify-content:center}.center{text-align:center}';
+  (document.head || document.body).appendChild(st);
+  document.addEventListener('click', e => {
+    const el = e.target.closest('[data-action]');
+    if (el && actions[el.dataset.action] && !el.disabled) actions[el.dataset.action](el);
+  });
+  $('check').onclick = check; $('skip').onclick = skip; $('next').onclick = next;
+  $('answer').addEventListener('keydown', e => { if (e.key === 'Enter') S.answered ? next() : check(); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && S && S.answered && !$('v-quiz').classList.contains('hidden') && document.activeElement !== $('answer')) next();
+  });
+  $('impFile').addEventListener('change', e => {
+    const f = e.target.files[0]; if (!f) return;
+    const r = new FileReader(); r.onload = () => importText(r.result); r.readAsText(f); e.target.value = '';
+  });
+  $('foot').textContent = app.cfg.name + ' · v' + app.cfg.version;
+  updSnd();
+  if (DB.current && me()) goHome(); else goProfiles();
+}

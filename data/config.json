@@ -1,7 +1,6 @@
 {
- "version": "1.1.0",
+ "version": "1.1.1",
  "name": "Les révisions d'Anatole",
- "news": "Nouveau menu (Niveau scolaire / Langue), catégories de maths et tableau de bord du khmer !",
  "storageKey": "quizHistoire6e",
  "scoring": {
   "mcq": 10,
@@ -99,108 +98,13 @@
  ],
  "decks": [
   {
-   "id": "hist",
-   "level": "6e",
-   "icon": "📜",
-   "name": "Histoire",
-   "theme": "Premiers États, premières écritures",
-   "desc": "Ur, l'Égypte, les pyramides et les premières écritures",
-   "files": [
-    "hist.json"
-   ],
-   "typedHint": "Écris ta réponse, avec les accents",
-   "categories": [
-    {
-     "id": "mesopotamie",
-     "icon": "🏛️",
-     "name": "Ur et la Mésopotamie"
-    },
-    {
-     "id": "etendard",
-     "icon": "🎺",
-     "name": "L'Étendard d'Ur"
-    },
-    {
-     "id": "egypte",
-     "icon": "👑",
-     "name": "L'Égypte et le pharaon"
-    },
-    {
-     "id": "gizeh",
-     "icon": "🔺",
-     "name": "Gizeh et les pyramides"
-    },
-    {
-     "id": "ecritures",
-     "icon": "✍️",
-     "name": "Les premières écritures"
-    },
-    {
-     "id": "vocab",
-     "icon": "📘",
-     "name": "Vocabulaire et repères"
-    }
-   ]
-  },
-  {
-   "id": "maths",
-   "level": "cm1",
-   "icon": "➗",
-   "name": "Mathématiques",
-   "desc": "Nombres, calcul, fractions, décimaux, grandeurs, géométrie",
-   "files": [
-    "maths.json",
-    "maths-2.json"
-   ],
-   "typedHint": "Écris ta réponse",
-   "categories": [
-    {
-     "id": "numeration",
-     "icon": "🔢",
-     "name": "Nombres et numération"
-    },
-    {
-     "id": "calcul",
-     "icon": "➕",
-     "name": "Calcul"
-    },
-    {
-     "id": "fractions",
-     "icon": "🍕",
-     "name": "Fractions"
-    },
-    {
-     "id": "decimaux",
-     "icon": "🔟",
-     "name": "Nombres décimaux"
-    },
-    {
-     "id": "grandeurs",
-     "icon": "📏",
-     "name": "Grandeurs et mesures"
-    },
-    {
-     "id": "geometrie",
-     "icon": "📐",
-     "name": "Géométrie"
-    },
-    {
-     "id": "problemes",
-     "icon": "🧩",
-     "name": "Problèmes"
-    }
-   ]
-  },
-  {
    "id": "khmer",
    "level": "khmer",
    "icon": "ក",
    "name": "Alphabet et chiffres",
    "desc": "Consonnes, voyelles, chiffres et règles de l'écriture",
    "files": [
-    "khmer.json",
-    "khmer-2.json",
-    "khmer-chiffres.json"
+    "khmer.json"
    ],
    "dashboard": "khmer.json",
    "typedHint": "Écris ta réponse",
@@ -219,11 +123,6 @@
      "id": "chiffres",
      "icon": "🔢",
      "name": "Chiffres"
-    },
-    {
-     "id": "ecriture",
-     "icon": "📜",
-     "name": "L'écriture khmère"
     }
    ]
   }

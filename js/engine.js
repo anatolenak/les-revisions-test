@@ -28,7 +28,7 @@ export function judge(value, accepted) {
   return L.some(a => strip(a) === us) ? 'accent' : 'ko';
 }
 
-// Tire n questions d'une matière en favorisant celles ratées / peu réussies.
+// Tire n questions parmi `questions` en favorisant celles ratées / peu réussies.
 export function pick(questions, stats, n) {
   const pool = questions.map(q => {
     const s = stats[q.id] || { ok: 0, ko: 0 };
@@ -38,7 +38,7 @@ export function pick(questions, stats, n) {
   return shuffle(pool.slice(0, n).map(x => x.q));
 }
 
-// Points gagnés pour une bonne réponse (combo = série en cours AVANT cette réponse + 1).
+// Points gagnés pour une bonne réponse (combo = série en cours, cette réponse incluse).
 export function gain(scoring, q, combo) {
   const base = q.t === 't' ? scoring.typed : scoring.mcq;
   const bonus = combo >= scoring.comboFrom ? scoring.comboBonus : 0;

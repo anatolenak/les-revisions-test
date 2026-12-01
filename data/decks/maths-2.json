@@ -1,0 +1,757 @@
+[
+ {
+  "id": "m071",
+  "t": "t",
+  "cat": "numeration",
+  "q": "Combien y a-t-il de centaines dans 3 700 ? (nombre seulement)",
+  "a": [
+   "37"
+  ],
+  "show": "37",
+  "why": "3 700 = 37 × 100."
+ },
+ {
+  "id": "m072",
+  "t": "m",
+  "cat": "numeration",
+  "q": "Quel nombre s’écrit « 8 unités de mille, 4 centaines et 6 unités » ?",
+  "c": [
+   "8 406",
+   "846",
+   "8 460",
+   "80 406"
+  ],
+  "why": "8 000 + 400 + 6 = 8 406."
+ },
+ {
+  "id": "m073",
+  "t": "t",
+  "cat": "numeration",
+  "q": "Quel nombre vient juste après 459 999 ? (nombre seulement)",
+  "a": [
+   "460000"
+  ],
+  "show": "460 000",
+  "why": "459 999 + 1 = 460 000."
+ },
+ {
+  "id": "m074",
+  "t": "m",
+  "cat": "numeration",
+  "q": "Compare : 45 872 … 45 782",
+  "c": [
+   "45 872 > 45 782",
+   "45 872 < 45 782",
+   "45 872 = 45 782",
+   "On ne peut pas savoir"
+  ],
+  "why": "Les centaines : 8 est plus grand que 7."
+ },
+ {
+  "id": "m075",
+  "t": "t",
+  "cat": "numeration",
+  "q": "Arrondis 7 450 à la centaine la plus proche. (nombre seulement)",
+  "a": [
+   "7500"
+  ],
+  "show": "7 500",
+  "why": "50 : on arrondit à la centaine supérieure."
+ },
+ {
+  "id": "m076",
+  "t": "m",
+  "cat": "numeration",
+  "q": "Quel nombre est impair ?",
+  "c": [
+   "6 135",
+   "6 134",
+   "6 130",
+   "6 136"
+  ],
+  "why": "Un nombre impair se termine par 1, 3, 5, 7 ou 9."
+ },
+ {
+  "id": "m077",
+  "t": "t",
+  "cat": "numeration",
+  "q": "Combien de zéros y a-t-il dans 100 000 ? (nombre seulement)",
+  "a": [
+   "5"
+  ],
+  "show": "5",
+  "why": "100 000 s’écrit avec 5 zéros."
+ },
+ {
+  "id": "m078",
+  "t": "t",
+  "cat": "numeration",
+  "q": "Quel est le chiffre des dizaines de mille dans 273 904 ? (chiffre seulement)",
+  "a": [
+   "7"
+  ],
+  "show": "7",
+  "why": "273 904 : 2 centaines de mille, 7 dizaines de mille."
+ },
+ {
+  "id": "m079",
+  "t": "t",
+  "cat": "calcul",
+  "q": "Calcule : 36 482 + 25 739 (nombre seulement)",
+  "a": [
+   "62221"
+  ],
+  "show": "62 221",
+  "why": "36 482 + 25 739 = 62 221."
+ },
+ {
+  "id": "m080",
+  "t": "t",
+  "cat": "calcul",
+  "q": "Calcule : 5 204 − 1 876 (nombre seulement)",
+  "a": [
+   "3328"
+  ],
+  "show": "3 328",
+  "why": "5 204 − 1 876 = 3 328."
+ },
+ {
+  "id": "m081",
+  "t": "t",
+  "cat": "calcul",
+  "q": "Calcule : 328 × 4 (nombre seulement)",
+  "a": [
+   "1312"
+  ],
+  "show": "1 312",
+  "why": "328 × 4 = 1 312."
+ },
+ {
+  "id": "m082",
+  "t": "m",
+  "cat": "calcul",
+  "q": "Calcule : 56 × 25",
+  "c": [
+   "1 400",
+   "1 425",
+   "1 300",
+   "1 650"
+  ],
+  "why": "56 × 25 = 1 400."
+ },
+ {
+  "id": "m083",
+  "t": "t",
+  "cat": "calcul",
+  "q": "Combien font 84 divisé par 7 ? (nombre seulement)",
+  "a": [
+   "12"
+  ],
+  "show": "12",
+  "why": "7 × 12 = 84."
+ },
+ {
+  "id": "m084",
+  "t": "m",
+  "cat": "calcul",
+  "q": "Quel est le quotient et le reste de la division de 53 par 6 ?",
+  "c": [
+   "Quotient 8, reste 5",
+   "Quotient 9, reste 1",
+   "Quotient 8, reste 6",
+   "Quotient 7, reste 11"
+  ],
+  "why": "53 = 6 × 8 + 5."
+ },
+ {
+  "id": "m085",
+  "t": "m",
+  "cat": "calcul",
+  "q": "Combien font 9 × 7 ?",
+  "c": [
+   "63",
+   "56",
+   "72",
+   "54"
+  ],
+  "why": "9 × 7 = 63."
+ },
+ {
+  "id": "m086",
+  "t": "t",
+  "cat": "calcul",
+  "q": "Combien font 15 + 28 ? (nombre seulement)",
+  "a": [
+   "43"
+  ],
+  "show": "43",
+  "why": "15 + 28 = 43."
+ },
+ {
+  "id": "m087",
+  "t": "t",
+  "cat": "calcul",
+  "q": "Combien font 100 − 37 ? (nombre seulement)",
+  "a": [
+   "63"
+  ],
+  "show": "63",
+  "why": "100 − 37 = 63."
+ },
+ {
+  "id": "m088",
+  "t": "t",
+  "cat": "calcul",
+  "q": "Quelle est la moitié de 86 ? (nombre seulement)",
+  "a": [
+   "43"
+  ],
+  "show": "43",
+  "why": "86 ÷ 2 = 43."
+ },
+ {
+  "id": "m089",
+  "t": "t",
+  "cat": "calcul",
+  "q": "Quel est le triple de 14 ? (nombre seulement)",
+  "a": [
+   "42"
+  ],
+  "show": "42",
+  "why": "14 × 3 = 42."
+ },
+ {
+  "id": "m090",
+  "t": "t",
+  "cat": "calcul",
+  "q": "Combien font 250 × 4 ? (nombre seulement)",
+  "a": [
+   "1000"
+  ],
+  "show": "1 000",
+  "why": "250 × 4 = 1 000."
+ },
+ {
+  "id": "m091",
+  "t": "m",
+  "cat": "calcul",
+  "q": "Lequel de ces nombres est un multiple de 6 ?",
+  "c": [
+   "54",
+   "56",
+   "58",
+   "62"
+  ],
+  "why": "6 × 9 = 54."
+ },
+ {
+  "id": "m092",
+  "t": "t",
+  "cat": "calcul",
+  "q": "Combien font 6 × 9 ? (nombre seulement)",
+  "a": [
+   "54"
+  ],
+  "show": "54",
+  "why": "6 × 9 = 54."
+ },
+ {
+  "id": "m093",
+  "t": "m",
+  "cat": "fractions",
+  "q": "Combien font 3/8 + 2/8 ?",
+  "c": [
+   "5/8",
+   "5/16",
+   "6/8",
+   "1/8"
+  ],
+  "why": "Même dénominateur : on additionne les numérateurs, 3 + 2 = 5."
+ },
+ {
+  "id": "m094",
+  "t": "m",
+  "cat": "fractions",
+  "q": "Une tarte est partagée en 3 parts égales. Une part représente…",
+  "c": [
+   "1/3",
+   "3/1",
+   "1/2",
+   "3/3"
+  ],
+  "why": "1 part sur 3 : 1/3."
+ },
+ {
+  "id": "m095",
+  "t": "t",
+  "cat": "fractions",
+  "q": "Combien font 1/2 de 18 ? (nombre seulement)",
+  "a": [
+   "9"
+  ],
+  "show": "9",
+  "why": "18 ÷ 2 = 9."
+ },
+ {
+  "id": "m096",
+  "t": "t",
+  "cat": "fractions",
+  "q": "Combien font 3/4 de 20 ? (nombre seulement)",
+  "a": [
+   "15"
+  ],
+  "show": "15",
+  "why": "1/4 de 20 = 5, donc 3/4 de 20 = 15."
+ },
+ {
+  "id": "m097",
+  "t": "m",
+  "cat": "fractions",
+  "q": "Quelle fraction est la plus petite ?",
+  "c": [
+   "1/10",
+   "1/2",
+   "1/5",
+   "1/4"
+  ],
+  "why": "Plus le dénominateur est grand, plus la part est petite."
+ },
+ {
+  "id": "m098",
+  "t": "t",
+  "cat": "fractions",
+  "q": "Combien y a-t-il de quarts dans 1 entier ? (nombre seulement)",
+  "a": [
+   "4"
+  ],
+  "show": "4",
+  "why": "1 = 4/4."
+ },
+ {
+  "id": "m099",
+  "t": "t",
+  "cat": "decimaux",
+  "q": "Quel est le chiffre des unités dans 45,67 ? (chiffre seulement)",
+  "a": [
+   "5"
+  ],
+  "show": "5",
+  "why": "Le chiffre avant la virgule est celui des unités."
+ },
+ {
+  "id": "m100",
+  "t": "m",
+  "cat": "decimaux",
+  "q": "Quel rangement est dans l’ordre croissant ?",
+  "c": [
+   "2,05 < 2,15 < 2,5",
+   "2,5 < 2,15 < 2,05",
+   "2,15 < 2,05 < 2,5",
+   "2,05 < 2,5 < 2,15"
+  ],
+  "why": "2,05 < 2,15 < 2,50 : on compare les dixièmes puis les centièmes."
+ },
+ {
+  "id": "m101",
+  "t": "t",
+  "cat": "decimaux",
+  "q": "Calcule : 3,4 + 2,6 (nombre seulement)",
+  "a": [
+   "6"
+  ],
+  "show": "6",
+  "why": "3,4 + 2,6 = 6."
+ },
+ {
+  "id": "m102",
+  "t": "t",
+  "cat": "decimaux",
+  "q": "Calcule : 5,5 − 2,3 (nombre seulement)",
+  "a": [
+   "3,2"
+  ],
+  "show": "3,2",
+  "why": "5,5 − 2,3 = 3,2."
+ },
+ {
+  "id": "m103",
+  "t": "t",
+  "cat": "decimaux",
+  "q": "Calcule : 1,75 + 0,25 (nombre seulement)",
+  "a": [
+   "2"
+  ],
+  "show": "2",
+  "why": "1,75 + 0,25 = 2."
+ },
+ {
+  "id": "m104",
+  "t": "m",
+  "cat": "decimaux",
+  "q": "Quel nombre est égal à 3 + 4/10 ?",
+  "c": [
+   "3,4",
+   "3,04",
+   "34",
+   "7,10"
+  ],
+  "why": "4/10 = 0,4, donc 3 + 0,4 = 3,4."
+ },
+ {
+  "id": "m105",
+  "t": "t",
+  "cat": "decimaux",
+  "q": "Arrondis 6,8 à l’unité la plus proche. (nombre seulement)",
+  "a": [
+   "7"
+  ],
+  "show": "7",
+  "why": "6,8 est plus proche de 7 que de 6."
+ },
+ {
+  "id": "m106",
+  "t": "t",
+  "cat": "decimaux",
+  "q": "Combien font 0,1 + 0,9 ? (nombre seulement)",
+  "a": [
+   "1"
+  ],
+  "show": "1",
+  "why": "9 dixièmes + 1 dixième = 1 entier."
+ },
+ {
+  "id": "m107",
+  "t": "t",
+  "cat": "grandeurs",
+  "q": "2 kg = … g (nombre seulement)",
+  "a": [
+   "2000"
+  ],
+  "show": "2 000",
+  "why": "1 kg = 1 000 g."
+ },
+ {
+  "id": "m108",
+  "t": "t",
+  "cat": "grandeurs",
+  "q": "5 km = … m (nombre seulement)",
+  "a": [
+   "5000"
+  ],
+  "show": "5 000",
+  "why": "1 km = 1 000 m."
+ },
+ {
+  "id": "m109",
+  "t": "t",
+  "cat": "grandeurs",
+  "q": "250 cm = … m (nombre seulement)",
+  "a": [
+   "2,5"
+  ],
+  "show": "2,5",
+  "why": "100 cm = 1 m, donc 250 cm = 2,5 m."
+ },
+ {
+  "id": "m110",
+  "t": "t",
+  "cat": "grandeurs",
+  "q": "3 L = … cL (nombre seulement)",
+  "a": [
+   "300"
+  ],
+  "show": "300",
+  "why": "1 L = 100 cL."
+ },
+ {
+  "id": "m111",
+  "t": "t",
+  "cat": "grandeurs",
+  "q": "1 minute = … secondes (nombre seulement)",
+  "a": [
+   "60"
+  ],
+  "show": "60",
+  "why": "1 minute = 60 secondes."
+ },
+ {
+  "id": "m112",
+  "t": "t",
+  "cat": "grandeurs",
+  "q": "1 jour = … heures (nombre seulement)",
+  "a": [
+   "24"
+  ],
+  "show": "24",
+  "why": "Un jour dure 24 heures."
+ },
+ {
+  "id": "m113",
+  "t": "t",
+  "cat": "grandeurs",
+  "q": "Une demi-heure = … minutes (nombre seulement)",
+  "a": [
+   "30"
+  ],
+  "show": "30",
+  "why": "60 ÷ 2 = 30."
+ },
+ {
+  "id": "m114",
+  "t": "m",
+  "cat": "grandeurs",
+  "q": "Quelle masse est la plus grande ?",
+  "c": [
+   "1 kg",
+   "900 g",
+   "950 g",
+   "99 g"
+  ],
+  "why": "1 kg = 1 000 g."
+ },
+ {
+  "id": "m115",
+  "t": "m",
+  "cat": "grandeurs",
+  "q": "Un trajet commence à 8 h 15 et dure 50 minutes. À quelle heure arrive-t-on ?",
+  "c": [
+   "9 h 05",
+   "8 h 65",
+   "9 h 15",
+   "8 h 55"
+  ],
+  "why": "8 h 15 + 45 min = 9 h, puis + 5 min = 9 h 05."
+ },
+ {
+  "id": "m116",
+  "t": "m",
+  "cat": "grandeurs",
+  "q": "Quelle unité utilise-t-on pour mesurer la longueur d’une salle de classe ?",
+  "c": [
+   "Le mètre",
+   "Le gramme",
+   "Le litre",
+   "La seconde"
+  ],
+  "why": "Les longueurs se mesurent en mètres."
+ },
+ {
+  "id": "m117",
+  "t": "t",
+  "cat": "geometrie",
+  "q": "Comment appelle-t-on le segment qui joint deux points d’un cercle en passant par son centre ?",
+  "a": [
+   "diamètre"
+  ],
+  "show": "diamètre",
+  "why": "Le diamètre passe par le centre du cercle."
+ },
+ {
+  "id": "m118",
+  "t": "t",
+  "cat": "geometrie",
+  "q": "Le diamètre d’un cercle mesure 10 cm. Combien mesure son rayon ? (nombre seulement, en cm)",
+  "a": [
+   "5"
+  ],
+  "show": "5",
+  "why": "Le rayon est la moitié du diamètre."
+ },
+ {
+  "id": "m119",
+  "t": "t",
+  "cat": "geometrie",
+  "q": "Combien de côtés a un pentagone ? (nombre seulement)",
+  "a": [
+   "5"
+  ],
+  "show": "5",
+  "why": "Penta = cinq."
+ },
+ {
+  "id": "m120",
+  "t": "m",
+  "cat": "geometrie",
+  "q": "Quel quadrilatère a 4 côtés égaux et 4 angles droits ?",
+  "c": [
+   "Le carré",
+   "Le rectangle",
+   "Le losange",
+   "Le trapèze"
+  ],
+  "why": "Un carré a 4 côtés égaux et 4 angles droits."
+ },
+ {
+  "id": "m121",
+  "t": "t",
+  "cat": "geometrie",
+  "q": "Combien de faces a un cube ? (nombre seulement)",
+  "a": [
+   "6"
+  ],
+  "show": "6",
+  "why": "Un cube a 6 faces carrées."
+ },
+ {
+  "id": "m122",
+  "t": "t",
+  "cat": "geometrie",
+  "q": "Combien d’arêtes a un cube ? (nombre seulement)",
+  "a": [
+   "12"
+  ],
+  "show": "12",
+  "why": "Un cube a 12 arêtes."
+ },
+ {
+  "id": "m123",
+  "t": "t",
+  "cat": "geometrie",
+  "q": "Combien de sommets a un cube ? (nombre seulement)",
+  "a": [
+   "8"
+  ],
+  "show": "8",
+  "why": "Un cube a 8 sommets."
+ },
+ {
+  "id": "m124",
+  "t": "m",
+  "cat": "geometrie",
+  "q": "Combien d’axes de symétrie a un carré ?",
+  "c": [
+   "4",
+   "1",
+   "2",
+   "8"
+  ],
+  "why": "Un carré a 4 axes de symétrie."
+ },
+ {
+  "id": "m125",
+  "t": "t",
+  "cat": "geometrie",
+  "q": "Un segment mesure 10 cm. À quelle distance de chaque bout se trouve son milieu ? (nombre seulement, en cm)",
+  "a": [
+   "5"
+  ],
+  "show": "5",
+  "why": "Le milieu partage le segment en deux parties égales."
+ },
+ {
+  "id": "m126",
+  "t": "t",
+  "cat": "geometrie",
+  "q": "Quel est le périmètre d’un triangle de côtés 3 cm, 4 cm et 5 cm ? (nombre seulement, en cm)",
+  "a": [
+   "12"
+  ],
+  "show": "12",
+  "why": "3 + 4 + 5 = 12 cm."
+ },
+ {
+  "id": "m127",
+  "t": "m",
+  "cat": "geometrie",
+  "q": "Un angle plus petit qu’un angle droit est un angle…",
+  "c": [
+   "Aigu",
+   "Obtus",
+   "Plat",
+   "Rentrant"
+  ],
+  "why": "Aigu : plus petit qu’un angle droit."
+ },
+ {
+  "id": "m128",
+  "t": "m",
+  "cat": "geometrie",
+  "q": "Un angle plus grand qu’un angle droit (mais plus petit qu’un angle plat) est un angle…",
+  "c": [
+   "Obtus",
+   "Aigu",
+   "Droit",
+   "Nul"
+  ],
+  "why": "Obtus : entre l’angle droit et l’angle plat."
+ },
+ {
+  "id": "m129",
+  "t": "t",
+  "cat": "problemes",
+  "q": "Une boulangerie fait 125 baguettes par jour. Combien en fait-elle en 6 jours ? (nombre seulement)",
+  "a": [
+   "750"
+  ],
+  "show": "750",
+  "why": "125 × 6 = 750."
+ },
+ {
+  "id": "m130",
+  "t": "t",
+  "cat": "problemes",
+  "q": "Un livre a 240 pages. Léo lit 35 pages par jour pendant 4 jours. Combien lui en reste-t-il à lire ? (nombre seulement)",
+  "a": [
+   "100"
+  ],
+  "show": "100",
+  "why": "35 × 4 = 140, puis 240 − 140 = 100."
+ },
+ {
+  "id": "m131",
+  "t": "t",
+  "cat": "problemes",
+  "q": "Maman achète 3 kg de pommes à 2 € le kilo et paie avec un billet de 10 €. Combien d’euros lui rend-on ? (nombre seulement)",
+  "a": [
+   "4"
+  ],
+  "show": "4",
+  "why": "3 × 2 = 6, puis 10 − 6 = 4."
+ },
+ {
+  "id": "m132",
+  "t": "t",
+  "cat": "problemes",
+  "q": "Dans une classe de 27 élèves, 9 sont absents. Combien y a-t-il d’élèves présents ? (nombre seulement)",
+  "a": [
+   "18"
+  ],
+  "show": "18",
+  "why": "27 − 9 = 18."
+ },
+ {
+  "id": "m133",
+  "t": "t",
+  "cat": "problemes",
+  "q": "Combien faut-il de pièces de 2 € pour faire 50 € ? (nombre seulement)",
+  "a": [
+   "25"
+  ],
+  "show": "25",
+  "why": "50 ÷ 2 = 25."
+ },
+ {
+  "id": "m134",
+  "t": "t",
+  "cat": "problemes",
+  "q": "Un jardin rectangulaire mesure 12 m de long et 8 m de large. Quelle est la longueur de clôture pour en faire le tour ? (nombre seulement, en m)",
+  "a": [
+   "40"
+  ],
+  "show": "40",
+  "why": "(12 + 8) × 2 = 40 m."
+ },
+ {
+  "id": "m135",
+  "t": "m",
+  "cat": "problemes",
+  "q": "Un bus part à 7 h 40 et arrive à 8 h 25. Combien de temps dure le trajet ?",
+  "c": [
+   "45 min",
+   "55 min",
+   "1 h 05",
+   "35 min"
+  ],
+  "why": "De 7 h 40 à 8 h 00 : 20 min, puis jusqu’à 8 h 25 : 25 min, soit 45 min."
+ }
+]

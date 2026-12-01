@@ -174,5 +174,63 @@
   "rule": {
    "type": "deckComplete"
   }
+ },
+ {
+  "id": "kh_c10",
+  "icon": "🔤",
+  "name": "10 consonnes maîtrisées",
+  "desc": "Maîtriser 10 consonnes khmères",
+  "rule": {
+   "type": "mastered",
+   "deck": "khmer",
+   "groups": [
+    "consonnes1",
+    "consonnes2"
+   ],
+   "gte": 10
+  }
+ },
+ {
+  "id": "kh_c33",
+  "icon": "🥇",
+  "name": "Toutes les consonnes",
+  "desc": "Maîtriser les 33 consonnes khmères",
+  "rule": {
+   "type": "mastered",
+   "deck": "khmer",
+   "groups": [
+    "consonnes1",
+    "consonnes2"
+   ],
+   "gte": 33
+  }
+ },
+ {
+  "id": "kh_v14",
+  "icon": "🅰️",
+  "name": "Toutes les voyelles",
+  "desc": "Maîtriser les 14 voyelles du tableau",
+  "rule": {
+   "type": "mastered",
+   "deck": "khmer",
+   "groups": [
+    "voyelles"
+   ],
+   "gte": 14
+  }
+ },
+ {
+  "id": "kh_d10",
+  "icon": "🔢",
+  "name": "Chiffres khmers",
+  "desc": "Maîtriser les 10 chiffres khmers",
+  "rule": {
+   "type": "mastered",
+   "deck": "khmer",
+   "groups": [
+    "chiffres"
+   ],
+   "gte": 10
+  }
  }
 ]

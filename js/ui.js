@@ -1,15 +1,27 @@
 // Interface : affichage des écrans et gestion des actions (délégation d'événements via data-action).
-import { app, deckQs } from './config.js';
+// Navigation : Accueil → Section (Niveau scolaire / Langue) → Niveau → Matière (catégories) → Quiz / Tableau de bord
+import { app, deckQs, catQs } from './config.js';
 import * as store from './store.js';
 import { DB, me, save, today, dayDiff } from './store.js';
 import { judge, pick, shuffle, gain } from './engine.js';
 import { checkNew, distinct } from './badges.js';
+import { MASTERY, skillsOf, skillStats, masteryLevel, groupLevels } from './mastery.js';
 import * as audio from './audio.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; };
 const lvl = p => store.level(p, app.cfg.scoring.pointsPerLevel);
-let S = null, curLevel = null, selAv = null;
+const ctx = { section: null, level: null, deck: null };
+let S = null, selAv = null;
+
+const deckOf = id => app.cfg.decks.find(d => d.id === id);
+const levelOf = id => app.cfg.levels.find(l => l.id === id);
+const sectionOf = id => app.cfg.sections.find(s => s.id === id);
+const done = (p, qs) => qs.filter(q => ((p.st[q.id] || {}).ok || 0) >= 1).length;
+const decksOfLevel = id => app.cfg.decks.filter(d => d.level === id);
+const questionsOfLevel = id => decksOfLevel(id).flatMap(d => deckQs(d.id));
+const questionsOfSection = s => s.levels.flatMap(questionsOfLevel);
+const progressTxt = (p, qs) => done(p, qs) + ' / ' + qs.length + ' questions réussies';
 
 /* ---------- utilitaires d'écran ---------- */
 function show(id) {
@@ -20,6 +32,8 @@ function show(id) {
 function toast(msg) { const t = $('toast'); t.textContent = msg; t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 2800); }
 export { toast };
 function updSnd() { document.querySelectorAll('.snd').forEach(b => b.textContent = audio.isOn() ? '🔊' : '🔇'); }
+const card = (action, attrs, icon, title, sub, alt) =>
+  `<button class="lvcard${alt ? ' alt' : ''}" data-action="${action}" ${attrs}><span class="ic">${icon}</span><span><b>${title}</b><small>${sub}</small></span></button>`;
 
 /* ---------- profils ---------- */
 function goProfiles() {
@@ -44,61 +58,123 @@ function createProfile() {
   audio.snd('ok'); goHome();
 }
 
-/* ---------- menu principal & niveaux ---------- */
+/* ---------- menu de départ : sections ---------- */
 function goHome() {
   const p = me(); if (!p) return goProfiles();
-  curLevel = null;
+  ctx.section = ctx.level = ctx.deck = null;
   $('hAv').textContent = p.avatar; $('hName').textContent = p.name; $('hLvl').textContent = 'Niveau ' + lvl(p);
   $('hBar').style.width = (p.points % app.cfg.scoring.pointsPerLevel) + '%';
   $('hPts').textContent = p.points; $('hBal').textContent = p.points - p.spent;
   let st = p.streak; if (p.lastDay && dayDiff(p.lastDay, today()) > 1) st = 0;
   $('hStreak').textContent = st;
   $('hDay').textContent = p.lastDay === today() ? '✅ Tu as déjà joué aujourd\'hui, bravo !' : 'Joue aujourd\'hui pour garder ta série 🔥';
-  $('lvlist').innerHTML = app.cfg.levels.map(lv => {
-    const ds = app.cfg.decks.filter(d => d.level === lv.id);
-    const tot = ds.reduce((a, d) => a + deckQs(d.id).length, 0), dn = ds.reduce((a, d) => a + distinct(p, d.id), 0);
-    return `<button class="lvcard${lv.bonus ? ' bonus' : ''}" data-action="showLevel" data-arg="${lv.id}"><span class="ic">${lv.icon}</span><span><b>${esc(lv.name)}${lv.bonus ? '<span class="ribbon">BONUS</span>' : ''}</b><small>${esc(lv.sub)}<br>${dn} / ${tot} questions réussies</small></span></button>`;
-  }).join('');
+  $('seclist').innerHTML = app.cfg.sections.map((s, i) =>
+    card('showSection', `data-arg="${s.id}"`, s.icon, esc(s.name), esc(s.sub) + '<br>' + progressTxt(p, questionsOfSection(s)), i > 0)).join('');
   const h = $('hHist');
   h.innerHTML = p.history.length ? '' : '<p class="sub">Pas encore de partie.</p>';
   p.history.slice(-5).reverse().forEach(x => {
-    const dk = app.cfg.decks.find(d => d.id === (x.deck || 'hist'));
+    const dk = deckOf(x.deck || 'hist');
     h.insertAdjacentHTML('beforeend', `<div class="rw"><span>${x.date} · ${dk ? dk.icon + ' ' + esc(dk.name) : ''} · ${x.score}/${x.total}</span><b>+${x.pts} pts</b></div>`);
   });
   updSnd(); show('v-home');
 }
-function showLevel(id) {
-  const p = me(); curLevel = id;
-  const lv = app.cfg.levels.find(l => l.id === id);
-  $('lvTitle').textContent = lv.icon + ' ' + lv.name;
-  $('lvSub').textContent = lv.bonus ? 'Niveau bonus : pour le plaisir d\'apprendre !' : 'Choisis une matière puis le nombre de questions.';
-  $('deckList').innerHTML = app.cfg.decks.filter(d => d.level === id).map(d => {
-    const n = deckQs(d.id).length, dn = distinct(p, d.id);
-    const btns = app.cfg.sessions.map(s => `<button class="${s.primary ? 'p' : 's'} full" data-action="startQuiz" data-deck="${d.id}" data-n="${s.n}">${esc(s.label)}</button>`).join('');
-    return `<div class="deck"><h2>${d.icon} ${esc(d.name)}</h2><p class="sub flat">${esc(d.desc)}</p><div class="prog"><div style="width:${n ? Math.round(dn / n * 100) : 0}%"></div></div><small class="sub">${dn} / ${n} questions réussies</small>${btns}</div>`;
+
+/* ---------- section → niveaux ---------- */
+function showSection(id) {
+  const p = me(), s = sectionOf(id); ctx.section = id; ctx.level = ctx.deck = null;
+  $('secTitle').textContent = s.icon + ' ' + s.name;
+  $('secSub').textContent = s.sub;
+  $('levelList').innerHTML = s.levels.map(lid => {
+    const lv = levelOf(lid);
+    return card('showLevel', `data-arg="${lid}"`, lv.icon, esc(lv.name), esc(lv.sub) + '<br>' + progressTxt(p, questionsOfLevel(lid)), s.id !== 'school');
   }).join('');
+  show('v-section');
+}
+const goSectionBack = () => ctx.section ? showSection(ctx.section) : goHome();
+
+/* ---------- niveau → matières ---------- */
+function showLevel(id) {
+  const p = me(), lv = levelOf(id); ctx.level = id; ctx.deck = null;
+  if (!ctx.section) { const s = app.cfg.sections.find(x => x.levels.includes(id)); ctx.section = s ? s.id : null; }
+  $('lvTitle').textContent = lv.icon + ' ' + lv.name;
+  $('lvSub').textContent = 'Choisis une matière.';
+  $('deckList').innerHTML = decksOfLevel(id).map(d =>
+    card('showDeck', `data-arg="${d.id}"`, d.icon, esc(d.name) + (d.theme ? ' · ' + esc(d.theme) : ''), esc(d.desc || '') + '<br>' + progressTxt(p, deckQs(d.id)))).join('');
   show('v-level');
 }
-const goLevelBack = () => curLevel ? showLevel(curLevel) : goHome();
+const goLevelBack = () => ctx.level ? showLevel(ctx.level) : goHome();
+
+/* ---------- matière → catégories ---------- */
+function showDeck(id) {
+  const p = me(), d = deckOf(id); ctx.deck = id;
+  if (!ctx.level) ctx.level = d.level;
+  const qs = deckQs(id), dn = done(p, qs);
+  $('dkTitle').textContent = d.icon + ' ' + d.name;
+  $('dkSub').textContent = d.theme ? 'Thème : ' + d.theme : (d.desc || '');
+  $('dkBar').style.width = (qs.length ? Math.round(dn / qs.length * 100) : 0) + '%';
+  $('dkProg').textContent = progressTxt(p, qs);
+  $('dkDash').innerHTML = d.dashboard ? `<button class="p full" data-action="showDash" data-arg="${d.id}">📊 Tableau de bord</button>` : '';
+  $('dkSessions').innerHTML = app.cfg.sessions.map(s =>
+    `<button class="${s.primary ? 'p' : 's'} full" data-action="startQuiz" data-deck="${d.id}" data-n="${s.n}">${esc(s.label)}</button>`).join('');
+  const cats = d.categories || [];
+  $('catList').innerHTML = cats.map(c => {
+    const cq = catQs(id, c.id), cd = done(p, cq);
+    return `<div class="catcard"><b>${c.icon} ${esc(c.name)}</b><div class="prog"><div style="width:${cq.length ? Math.round(cd / cq.length * 100) : 0}%"></div></div><small class="sub flat">${cd} / ${cq.length} questions réussies</small>` +
+      `<div class="row"><button class="p" data-action="startQuiz" data-deck="${d.id}" data-cat="${c.id}" data-n="${app.cfg.categorySize}">▶ Jouer</button></div></div>`;
+  }).join('') || '<p class="sub">Pas de catégories pour cette matière.</p>';
+  show('v-deck');
+}
+const goDeckBack = () => ctx.deck ? showDeck(ctx.deck) : goHome();
+
+/* ---------- tableau de bord ---------- */
+function showDash(deckId) {
+  const p = me(), d = deckOf(deckId), dash = app.dashboards[deckId]; ctx.deck = deckId;
+  $('dTitle').textContent = '📊 ' + (dash.title || 'Tableau de bord');
+  const all = dash.groups.flatMap(g => groupLevels(p, deckId, g));
+  $('dSub').textContent = all.filter(x => x.level === 4).length + ' / ' + all.length + ' éléments maîtrisés';
+  $('dLegend').innerHTML = MASTERY.map(m => `<span><i class="mst${m.k}"></i>${m.label}</span>`).join('');
+  $('dGroups').innerHTML = dash.groups.map(g => {
+    const items = groupLevels(p, deckId, g);
+    return `<div class="dgroup"><h2>${esc(g.title)} <small>${items.filter(x => x.level === 4).length} / ${items.length} maîtrisés</small></h2><div class="cells">` +
+      items.map(it => `<button class="cell mst${it.level}" data-action="practiceSkill" data-deck="${deckId}" data-skill="${esc(it.g)}"><span class="g">${esc(it.g)}</span><span class="l">${esc(it.l || '')}</span></button>`).join('') + '</div></div>';
+  }).join('');
+  show('v-dash');
+}
 
 /* ---------- quiz ---------- */
-function startQuiz(deckId, n) {
+function startPool(deckId, pool, n, cat) {
   audio.unlock(); audio.snd('click');
-  const qs = pick(deckQs(deckId), me().st, n);
-  S = { deck: deckId, req: n, qs, n: qs.length, pos: 0, score: 0, pts: 0, combo: 0, best: 0, answered: false };
+  const qs = pick(pool, me().st, n);
+  S = { deck: deckId, cat: cat || null, req: n, qs, n: qs.length, pos: 0, score: 0, pts: 0, combo: 0, best: 0, answered: false };
   show('v-quiz'); render();
 }
-function quitQuiz() { if (confirm('Quitter ? La partie ne sera pas comptée.')) goLevelBack(); }
+function startQuiz(deckId, n, catId) {
+  startPool(deckId, catId ? catQs(deckId, catId) : deckQs(deckId), n, catId);
+}
+function startWeak() {
+  const p = me(), deckId = ctx.deck, dash = app.dashboards[deckId];
+  const st = skillStats(p, deckId), weak = new Set();
+  dash.groups.forEach(g => g.items.forEach(it => { if (masteryLevel(st[it.g]) < 3) weak.add(it.g); }));
+  const pool = deckQs(deckId).filter(q => skillsOf(q).some(s => weak.has(s)));
+  if (pool.length < 3) return toast('Bravo, tout est déjà bien maîtrisé ! 🎉');
+  startPool(deckId, pool, 10, null);
+}
+function practiceSkill(deckId, skill) {
+  const pool = deckQs(deckId).filter(q => skillsOf(q).includes(skill));
+  if (!pool.length) return toast('Pas encore de question sur cet élément');
+  startPool(deckId, pool, Math.min(10, pool.length), null);
+}
+function quitQuiz() { if (confirm('Quitter ? La partie ne sera pas comptée.')) goDeckBack(); }
 const curQ = () => S.qs[S.pos];
 
 function render() {
   S.answered = false;
-  const q = curQ(), dk = app.cfg.decks.find(d => d.id === q.deck);
+  const q = curQ(), dk = deckOf(q.deck), cat = (dk.categories || []).find(c => c.id === S.cat);
   $('question').textContent = q.q;
   $('fill').style.width = (S.pos / S.n * 100) + '%';
   $('count').textContent = (S.pos + 1) + ' / ' + S.n;
   $('qPts').textContent = '⭐ ' + S.pts + '  ';
-  $('qTag').textContent = dk.icon + ' ' + dk.name + ' · ' + (q.t === 'm' ? 'Choix multiple' : 'À écrire');
+  $('qTag').textContent = dk.icon + ' ' + dk.name + (cat ? ' · ' + cat.name : '') + ' · ' + (q.t === 'm' ? 'Choix multiple' : 'À écrire');
   $('combo').textContent = S.combo >= 2 ? '🔥 Combo x' + S.combo : (q.t === 'm' ? 'Choisis la bonne réponse' : (dk.typedHint || 'Écris ta réponse'));
   const g = $('glyph');
   if (q.big) { g.textContent = q.big; g.classList.remove('hidden'); } else g.classList.add('hidden');
@@ -173,7 +249,7 @@ function finish() {
   if (marathon && S.req >= marathon.n) p.marathons++;
   if (p.lastDay !== t) { p.streak = (p.lastDay && dayDiff(p.lastDay, t) === 1) ? p.streak + 1 : 1; p.lastDay = t; }
   p.bestStreak = Math.max(p.bestStreak, p.streak);
-  p.history.push({ date: t, score: S.score, total: S.n, pts: total, deck: S.deck });
+  p.history.push({ date: t, score: S.score, total: S.n, pts: total, deck: S.deck, cat: S.cat });
   const gained = checkNew(p); save();
   const r = S.score / S.n;
   $('eEmoji').textContent = r === 1 ? '🏆' : r >= .7 ? '👏' : r >= .5 ? '💪' : '📚';
@@ -244,12 +320,16 @@ function importText(t) {
 /* ---------- actions (data-action) ---------- */
 const actions = {
   toggleSound: () => { audio.toggle(); updSnd(); },
-  goProfiles, goHome, goLevelBack, showBadges, showRewards, quitQuiz, createProfile, addReward, exportFile, exportCopy,
+  goProfiles, goHome, goLevelBack, goSectionBack, goDeckBack, showBadges, showRewards, quitQuiz, createProfile, addReward, exportFile, exportCopy, startWeak,
   showNew: () => { $('newName').value = ''; selAv = app.cfg.avatars[0]; renderAvs(); show('v-new'); },
   pickAvatar: el => { selAv = el.dataset.arg; renderAvs(); },
   pickProfile: el => { audio.unlock(); audio.snd('click'); DB.current = el.dataset.id; save(); goHome(); },
-  showLevel: el => { audio.unlock(); audio.snd('click'); showLevel(el.dataset.arg); },
-  startQuiz: el => startQuiz(el.dataset.deck, +el.dataset.n),
+  showSection: el => { audio.unlock(); audio.snd('click'); showSection(el.dataset.arg); },
+  showLevel: el => { audio.snd('click'); showLevel(el.dataset.arg); },
+  showDeck: el => { audio.snd('click'); showDeck(el.dataset.arg); },
+  showDash: el => { audio.snd('click'); showDash(el.dataset.arg); },
+  practiceSkill: el => practiceSkill(el.dataset.deck, el.dataset.skill),
+  startQuiz: el => startQuiz(el.dataset.deck, +el.dataset.n, el.dataset.cat || null),
   choose: el => choose(el),
   claim: el => claim(el.dataset.id),
   delReward: el => { const p = me(); p.rewards = p.rewards.filter(z => z.id !== el.dataset.id); save(); showRewards(); },

@@ -11,4 +11,6 @@
   --radius:18px; --radius-s:14px;
   --font:-apple-system,'Segoe UI',system-ui,Arial,sans-serif;
   --font-khmer:"Khmer Sangam MN","Noto Sans Khmer","Leelawadee UI","Khmer UI",serif;
+  /* Tableau de bord : niveaux de maîtrise */
+  --m0:#eceff1; --m1:#ff8a80; --m2:#ffcc80; --m3:#c5e1a5; --m4:#7bd34b;
 }

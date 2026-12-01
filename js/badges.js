@@ -1,6 +1,7 @@
 // Évaluation des badges à partir de règles déclaratives (data/badges.json).
-// Types de règles : stat | distinct | decksPlayed | deckComplete
+// Types de règles : stat | distinct | decksPlayed | deckComplete | mastered
 import { app, deckQs } from './config.js';
+import { masteredCount } from './mastery.js';
 
 export const distinct = (p, deck) =>
   (deck ? deckQs(deck) : app.questions).filter(q => ((p.st[q.id] || {}).ok || 0) >= 1).length;
@@ -15,6 +16,7 @@ export function isEarned(p, badge) {
       const ids = r.deck ? [r.deck] : app.cfg.decks.map(d => d.id);
       return ids.some(id => deckQs(id).length > 0 && distinct(p, id) >= deckQs(id).length);
     }
+    case 'mastered': return masteredCount(p, r.deck, r.groups) >= r.gte;
     default: return false;
   }
 }

@@ -2,6 +2,7 @@
  {
   "id": "q001",
   "t": "m",
+  "cat": "mesopotamie",
   "q": "Quel fleuve borde la cité d’Ur ?",
   "c": [
    "L’Euphrate",
@@ -14,6 +15,7 @@
  {
   "id": "q002",
   "t": "m",
+  "cat": "mesopotamie",
   "q": "Qui dirige la cité d’Ur ?",
   "c": [
    "Un roi",
@@ -26,6 +28,7 @@
  {
   "id": "q003",
   "t": "t",
+  "cat": "mesopotamie",
   "q": "Comment appelle-t-on un petit État indépendant organisé autour d’une cité, comme Ur ?",
   "a": [
    "cité-état",
@@ -39,6 +42,7 @@
  {
   "id": "q004",
   "t": "t",
+  "cat": "mesopotamie",
   "q": "Quel est le nom du dieu principal de la cité d’Ur ?",
   "a": [
    "nanna"
@@ -49,6 +53,7 @@
  {
   "id": "q005",
   "t": "m",
+  "cat": "mesopotamie",
   "q": "À quel dieu le roi d’Ur fait-il une offrande sur la stèle d’Ur-Nammu ?",
   "c": [
    "À Nanna",
@@ -61,6 +66,7 @@
  {
   "id": "q006",
   "t": "m",
+  "cat": "mesopotamie",
   "q": "Quels insignes de la royauté le dieu Nanna remet-il au roi ?",
   "c": [
    "Une corde et un bâton",
@@ -73,6 +79,7 @@
  {
   "id": "q007",
   "t": "t",
+  "cat": "mesopotamie",
   "q": "Comment s’appelle la tour à étages au sommet de laquelle on rend un culte au dieu principal d’une cité ?",
   "a": [
    "ziggurat",
@@ -84,6 +91,7 @@
  {
   "id": "q008",
   "t": "t",
+  "cat": "mesopotamie",
   "q": "Comment appelle-t-on la croyance en plusieurs dieux ?",
   "a": [
    "polythéisme"
@@ -94,6 +102,7 @@
  {
   "id": "q009",
   "t": "m",
+  "cat": "mesopotamie",
   "q": "Que construit-on pour le dieu principal de chaque cité mésopotamienne ?",
   "c": [
    "Un temple et une ziggurat",
@@ -106,6 +115,7 @@
  {
   "id": "q010",
   "t": "m",
+  "cat": "mesopotamie",
   "q": "Le roi mésopotamien est considéré comme…",
   "c": [
    "Le représentant sur Terre du dieu principal",
@@ -118,6 +128,7 @@
  {
   "id": "q011",
   "t": "t",
+  "cat": "mesopotamie",
   "q": "Quels sont les deux fleuves de la Mésopotamie ? Réponds avec « et ».",
   "a": [
    "tigre et euphrate",
@@ -129,6 +140,7 @@
  {
   "id": "q012",
   "t": "t",
+  "cat": "mesopotamie",
   "q": "Comment s’appelle le fleuve de l’Égypte ?",
   "a": [
    "nil"
@@ -139,6 +151,7 @@
  {
   "id": "q013",
   "t": "m",
+  "cat": "mesopotamie",
   "q": "Pourquoi les premiers États se sont-ils installés le long des grands fleuves ?",
   "c": [
    "Eau pour l’agriculture et voies de communication",
@@ -151,6 +164,7 @@
  {
   "id": "q014",
   "t": "m",
+  "cat": "mesopotamie",
   "q": "Pourquoi le rempart circulaire de la cité de Mari était-il construit ?",
   "c": [
    "Pour protéger la ville des inondations",
@@ -163,6 +177,7 @@
  {
   "id": "q015",
   "t": "m",
+  "cat": "mesopotamie",
   "q": "Dans quel matériau est la poignée du poignard retrouvé dans les tombes royales d’Ur ?",
   "c": [
    "Le lapis-lazuli",
@@ -175,6 +190,7 @@
  {
   "id": "q016",
   "t": "t",
+  "cat": "mesopotamie",
   "q": "Comment s’appelle la pierre précieuse bleue utilisée à Ur ?",
   "a": [
    "lapis-lazuli",
@@ -186,6 +202,7 @@
  {
   "id": "q017",
   "t": "t",
+  "cat": "mesopotamie",
   "q": "Quel roi d’Ur, de 2094 à 2047 av. J.-C., a promulgué un recueil de lois ?",
   "a": [
    "shulgi"
@@ -196,6 +213,7 @@
  {
   "id": "q018",
   "t": "m",
+  "cat": "mesopotamie",
   "q": "Que risque celui qui détient arbitrairement quelqu’un d’autre ?",
   "c": [
    "La détention et 15 sicles d’argent",
@@ -208,6 +226,7 @@
  {
   "id": "q019",
   "t": "m",
+  "cat": "mesopotamie",
   "q": "Un sicle d’argent représente environ…",
   "c": [
    "8 grammes",
@@ -220,6 +239,7 @@
  {
   "id": "q020",
   "t": "t",
+  "cat": "mesopotamie",
   "q": "Quelle est la cité mésopotamienne qui a livré l’« Étendard » et les tombes royales ?",
   "a": [
    "ur"
@@ -230,6 +250,7 @@
  {
   "id": "q021",
   "t": "t",
+  "cat": "mesopotamie",
   "q": "Quel roi d’Ur a fait ériger une stèle vers 2100 av. J.-C. ?",
   "a": [
    "ur-nammu",
@@ -241,6 +262,7 @@
  {
   "id": "q022",
   "t": "m",
+  "cat": "mesopotamie",
   "q": "Quelle cité fait le roi qui porte un panier de briques pour un temple (plaque de Lagash) ?",
   "c": [
    "Lagash",
@@ -253,6 +275,7 @@
  {
   "id": "q023",
   "t": "m",
+  "cat": "mesopotamie",
   "q": "Que porte le roi de Lagash sur la plaque vers 2500 av. J.-C. ?",
   "c": [
    "Un panier de briques",
@@ -265,6 +288,7 @@
  {
   "id": "q024",
   "t": "m",
+  "cat": "mesopotamie",
   "q": "Dans quel matériau est sculptée la statue du roi Gudea de Lagash ?",
   "c": [
    "Dans le diorite, une roche très dure",
@@ -277,6 +301,7 @@
  {
   "id": "q025",
   "t": "t",
+  "cat": "mesopotamie",
   "q": "À quel dieu de sa ville le roi Gudea adresse-t-il une prière sur son vêtement ?",
   "a": [
    "ningishzida"
@@ -287,6 +312,7 @@
  {
   "id": "q026",
   "t": "m",
+  "cat": "mesopotamie",
   "q": "Selon le texte légendaire, que fait le dieu Enki pour la Mésopotamie ?",
   "c": [
    "Il rassemble les eaux et amène le Tigre et l’Euphrate",
@@ -299,6 +325,7 @@
  {
   "id": "q027",
   "t": "t",
+  "cat": "mesopotamie",
   "q": "Quel dieu, dans la légende, a organisé les canaux d’irrigation et donné un roi aux hommes ?",
   "a": [
    "enki"
@@ -309,6 +336,7 @@
  {
   "id": "q028",
   "t": "m",
+  "cat": "mesopotamie",
   "q": "Dans la légende, qui sont les « têtes noires » ?",
   "c": [
    "Les habitants",
@@ -321,6 +349,7 @@
  {
   "id": "q029",
   "t": "m",
+  "cat": "mesopotamie",
   "q": "Pourquoi ce texte légendaire renforce-t-il la royauté ?",
   "c": [
    "Le roi est donné aux hommes par un dieu",
@@ -333,6 +362,7 @@
  {
   "id": "q030",
   "t": "m",
+  "cat": "etendard",
   "q": "Qu’est-ce que l’« Étendard » d’Ur ?",
   "c": [
    "La caisse de résonance d’un instrument de musique",
@@ -345,6 +375,7 @@
  {
   "id": "q031",
   "t": "m",
+  "cat": "etendard",
   "q": "Quelles scènes décorent les grands panneaux de l’Étendard ?",
   "c": [
    "Une scène de guerre et une scène de banquet",
@@ -357,6 +388,7 @@
  {
   "id": "q032",
   "t": "t",
+  "cat": "etendard",
   "q": "Comment s’appelle la technique qui consiste à incruster des matières différentes dans du bois ?",
   "a": [
    "marqueterie"
@@ -367,6 +399,7 @@
  {
   "id": "q033",
   "t": "t",
+  "cat": "etendard",
   "q": "Quel hydrocarbure, comparable au pétrole, sert de colle pour les incrustations ?",
   "a": [
    "bitume"
@@ -377,6 +410,7 @@
  {
   "id": "q034",
   "t": "m",
+  "cat": "etendard",
   "q": "Quels matériaux composent l’Étendard d’Ur ?",
   "c": [
    "Bois, coquillage, lapis-lazuli, cornaline, bitume",
@@ -389,6 +423,7 @@
  {
   "id": "q035",
   "t": "m",
+  "cat": "etendard",
   "q": "Vers quelle date l’Étendard d’Ur a-t-il été réalisé ?",
   "c": [
    "Vers 2600 av. J.-C.",
@@ -401,6 +436,7 @@
  {
   "id": "q036",
   "t": "m",
+  "cat": "etendard",
   "q": "En quelle année l’Étendard a-t-il été découvert ?",
   "c": [
    "1926",
@@ -413,6 +449,7 @@
  {
   "id": "q037",
   "t": "t",
+  "cat": "etendard",
   "q": "Quel archéologue britannique a découvert l’Étendard d’Ur ?",
   "a": [
    "woolley",
@@ -425,6 +462,7 @@
  {
   "id": "q038",
   "t": "t",
+  "cat": "etendard",
   "q": "Dans quel musée de Londres l’Étendard d’Ur est-il conservé ?",
   "a": [
    "british museum",
@@ -436,6 +474,7 @@
  {
   "id": "q039",
   "t": "m",
+  "cat": "etendard",
   "q": "Sur la face de la guerre, que reçoit le roi ?",
   "c": [
    "Des prisonniers ennemis",
@@ -448,6 +487,7 @@
  {
   "id": "q040",
   "t": "t",
+  "cat": "egypte",
   "q": "Comment appelle-t-on le roi de l’Égypte ancienne ?",
   "a": [
    "pharaon"
@@ -458,6 +498,7 @@
  {
   "id": "q041",
   "t": "m",
+  "cat": "egypte",
   "q": "Quand l’Égypte a-t-elle été unifiée ?",
   "c": [
    "Vers 3100 av. J.-C.",
@@ -470,6 +511,7 @@
  {
   "id": "q042",
   "t": "t",
+  "cat": "egypte",
   "q": "Quel roi unifie l’Égypte vers 3100 av. J.-C. ?",
   "a": [
    "narmer"
@@ -480,6 +522,7 @@
  {
   "id": "q043",
   "t": "m",
+  "cat": "egypte",
   "q": "Que détient le pharaon en Égypte ?",
   "c": [
    "Tout le pouvoir",
@@ -492,6 +535,7 @@
  {
   "id": "q044",
   "t": "m",
+  "cat": "egypte",
   "q": "Comment les Égyptiens considèrent-ils le pharaon ?",
   "c": [
    "Comme un dieu vivant",
@@ -504,6 +548,7 @@
  {
   "id": "q045",
   "t": "t",
+  "cat": "egypte",
   "q": "Comment appelle-t-on le tombeau gigantesque d’un pharaon ?",
   "a": [
    "pyramide"
@@ -514,6 +559,7 @@
  {
   "id": "q046",
   "t": "t",
+  "cat": "egypte",
   "q": "Quel dieu Soleil le pharaon doit-il rejoindre dans l’au-delà ?",
   "a": [
    "rê",
@@ -526,6 +572,7 @@
  {
   "id": "q047",
   "t": "m",
+  "cat": "egypte",
   "q": "Pourquoi le corps du pharaon est-il placé dans une pyramide ?",
   "c": [
    "Pour qu’il soit protégé et monte au ciel rejoindre Rê",
@@ -538,6 +585,7 @@
  {
   "id": "q048",
   "t": "t",
+  "cat": "gizeh",
   "q": "Sur quel site égyptien ont été construites les grandes pyramides de Chéops et de Chéphren ?",
   "a": [
    "gizeh"
@@ -548,6 +596,7 @@
  {
   "id": "q049",
   "t": "t",
+  "cat": "gizeh",
   "q": "Quel pharaon, successeur de Chéops, a régné vers 2550 av. J.-C. ?",
   "a": [
    "chéphren",
@@ -561,6 +610,7 @@
  {
   "id": "q050",
   "t": "m",
+  "cat": "gizeh",
   "q": "Que signifie le nom égyptien du pharaon Kâfré ?",
   "c": [
    "« Rê apparaît »",
@@ -573,6 +623,7 @@
  {
   "id": "q051",
   "t": "m",
+  "cat": "gizeh",
   "q": "Dans quel matériau est la statue de Chéphren (1,68 m) ?",
   "c": [
    "Le gneiss",
@@ -585,6 +636,7 @@
  {
   "id": "q052",
   "t": "t",
+  "cat": "gizeh",
   "q": "Quelle est la hauteur de la pyramide de Chéphren en mètres ? (nombre seulement)",
   "a": [
    "144",
@@ -598,6 +650,7 @@
  {
   "id": "q053",
   "t": "m",
+  "cat": "gizeh",
   "q": "Quel est le rôle du temple funéraire bas ?",
   "c": [
    "Préparer le corps du pharaon",
@@ -610,6 +663,7 @@
  {
   "id": "q054",
   "t": "t",
+  "cat": "gizeh",
   "q": "Comment appelle-t-on les tombeaux des dignitaires autour des pyramides ?",
   "a": [
    "mastaba",
@@ -621,6 +675,7 @@
  {
   "id": "q055",
   "t": "t",
+  "cat": "gizeh",
   "q": "Comment s’appelle la statue de lion à tête d’homme du site de Gizeh ?",
   "a": [
    "sphinx"
@@ -631,6 +686,7 @@
  {
   "id": "q056",
   "t": "m",
+  "cat": "gizeh",
   "q": "Quel dieu est représenté par le faucon sur la statue de Chéphren ?",
   "c": [
    "Horus",
@@ -643,6 +699,7 @@
  {
   "id": "q057",
   "t": "t",
+  "cat": "egypte",
   "q": "Comment s’appelle la coiffe royale du pharaon ?",
   "a": [
    "némès"
@@ -653,6 +710,7 @@
  {
   "id": "q058",
   "t": "m",
+  "cat": "egypte",
   "q": "À quoi rattache la barbe postiche le pharaon ?",
   "c": [
    "Aux dieux",
@@ -665,6 +723,7 @@
  {
   "id": "q059",
   "t": "t",
+  "cat": "egypte",
   "q": "Comment s’appelle la croix de vie, symbole d’immortalité ?",
   "a": [
    "ankh",
@@ -677,6 +736,7 @@
  {
   "id": "q060",
   "t": "m",
+  "cat": "egypte",
   "q": "Que symbolise le bâton de berger du pharaon ?",
   "c": [
    "Il guide les hommes",
@@ -689,6 +749,7 @@
  {
   "id": "q061",
   "t": "m",
+  "cat": "egypte",
   "q": "Que symbolise le fléau du pharaon ?",
   "c": [
    "Il punit les hommes",
@@ -701,6 +762,7 @@
  {
   "id": "q062",
   "t": "t",
+  "cat": "egypte",
   "q": "Quelle couronne la sculpture de Montouhotep II porte-t-elle ? « Couronne rouge de… »",
   "a": [
    "basse-égypte",
@@ -712,6 +774,7 @@
  {
   "id": "q063",
   "t": "m",
+  "cat": "egypte",
   "q": "La fête de Sed célèbre…",
   "c": [
    "Le trentième anniversaire de règne du pharaon",
@@ -724,6 +787,7 @@
  {
   "id": "q064",
   "t": "m",
+  "cat": "ecritures",
   "q": "Quand apparaissent les premières écritures ?",
   "c": [
    "À la fin du IVe millénaire av. J.-C.",
@@ -736,6 +800,7 @@
  {
   "id": "q065",
   "t": "t",
+  "cat": "ecritures",
   "q": "Dans quel millénaire (écris-le en chiffres romains) apparaissent les premières écritures ?",
   "a": [
    "ive",
@@ -751,6 +816,7 @@
  {
   "id": "q066",
   "t": "m",
+  "cat": "ecritures",
   "q": "Dans quelles régions sont apparues les premières écritures ?",
   "c": [
    "En Mésopotamie et en Égypte",
@@ -763,6 +829,7 @@
  {
   "id": "q067",
   "t": "m",
+  "cat": "ecritures",
   "q": "Où a été inventée l’écriture en Mésopotamie ?",
   "c": [
    "Dans le sud de la Mésopotamie",
@@ -775,6 +842,7 @@
  {
   "id": "q068",
   "t": "m",
+  "cat": "ecritures",
   "q": "Quand l’écriture est-elle inventée en Mésopotamie ?",
   "c": [
    "Vers 3300 av. J.-C.",
@@ -787,6 +855,7 @@
  {
   "id": "q069",
   "t": "t",
+  "cat": "ecritures",
   "q": "Comment appelle-t-on un petit dessin qui représente un objet ?",
   "a": [
    "pictogramme",
@@ -798,6 +867,7 @@
  {
   "id": "q070",
   "t": "t",
+  "cat": "ecritures",
   "q": "Comment appelle-t-on les signes en forme de coins utilisés en Mésopotamie ?",
   "a": [
    "cunéiforme",
@@ -811,6 +881,7 @@
  {
   "id": "q071",
   "t": "t",
+  "cat": "ecritures",
   "q": "Sur quel matériau les cunéiformes sont-ils écrits ?",
   "a": [
    "argile",
@@ -823,6 +894,7 @@
  {
   "id": "q072",
   "t": "m",
+  "cat": "ecritures",
   "q": "Avec quoi trace-t-on les cunéiformes sur l’argile ?",
   "c": [
    "Des roseaux taillés",
@@ -835,6 +907,7 @@
  {
   "id": "q073",
   "t": "m",
+  "cat": "ecritures",
   "q": "À quoi servaient les tablettes cunéiformes ?",
   "c": [
    "Inventaires, contrats, lois et légendes",
@@ -847,6 +920,7 @@
  {
   "id": "q074",
   "t": "m",
+  "cat": "ecritures",
   "q": "Que contient la tablette de 2360 av. J.-C. du Louvre ?",
   "c": [
    "L’inventaire d’un troupeau d’ânes",
@@ -859,6 +933,7 @@
  {
   "id": "q075",
   "t": "m",
+  "cat": "ecritures",
   "q": "Que contient la tablette de 3300 av. J.-C. du Louvre ?",
   "c": [
    "Des pictogrammes",
@@ -871,6 +946,7 @@
  {
   "id": "q076",
   "t": "t",
+  "cat": "ecritures",
   "q": "Comment appelle-t-on le métier de celui qui écrit ?",
   "a": [
    "scribe"
@@ -881,6 +957,7 @@
  {
   "id": "q077",
   "t": "t",
+  "cat": "ecritures",
   "q": "Comment appelle-t-on l’écriture utilisée par les Égyptiens ?",
   "a": [
    "hiéroglyphes",
@@ -893,6 +970,7 @@
  {
   "id": "q078",
   "t": "m",
+  "cat": "ecritures",
   "q": "Que veut dire « hieros » dans le mot hiéroglyphe ?",
   "c": [
    "Sacré",
@@ -905,6 +983,7 @@
  {
   "id": "q079",
   "t": "m",
+  "cat": "ecritures",
   "q": "Quand les hiéroglyphes apparaissent-ils en Égypte ?",
   "c": [
    "Vers 3200 av. J.-C.",
@@ -917,6 +996,7 @@
  {
   "id": "q080",
   "t": "t",
+  "cat": "ecritures",
   "q": "Environ combien de hiéroglyphes comporte l’écriture égyptienne ? (nombre seulement)",
   "a": [
    "5000",
@@ -928,6 +1008,7 @@
  {
   "id": "q081",
   "t": "m",
+  "cat": "ecritures",
   "q": "Où trouve-t-on surtout des hiéroglyphes ?",
   "c": [
    "Sur les tombeaux et les temples",
@@ -940,6 +1021,7 @@
  {
   "id": "q082",
   "t": "m",
+  "cat": "ecritures",
   "q": "Qu’est-ce qu’un signe-mot (ou idéogramme) ?",
   "c": [
    "Un hiéroglyphe qui représente un mot",
@@ -952,6 +1034,7 @@
  {
   "id": "q083",
   "t": "m",
+  "cat": "ecritures",
   "q": "Qu’est-ce qu’un signe-son (ou phonogramme) ?",
   "c": [
    "Un hiéroglyphe qui représente un son",
@@ -964,6 +1047,7 @@
  {
   "id": "q084",
   "t": "t",
+  "cat": "ecritures",
   "q": "Comment appelle-t-on l’écriture simplifiée des hiéroglyphes ?",
   "a": [
    "hiératique",
@@ -975,6 +1059,7 @@
  {
   "id": "q085",
   "t": "t",
+  "cat": "ecritures",
   "q": "Sur quelle plante les scribes égyptiens écrivaient-ils les usages courants ?",
   "a": [
    "papyrus"
@@ -985,6 +1070,7 @@
  {
   "id": "q086",
   "t": "m",
+  "cat": "ecritures",
   "q": "Avec quoi fabrique-t-on le papyrus ?",
   "c": [
    "Une plante des bords du Nil",
@@ -997,6 +1083,7 @@
  {
   "id": "q087",
   "t": "m",
+  "cat": "ecritures",
   "q": "Avec quoi trace-t-on le hiératique ?",
   "c": [
    "De l’encre noire ou rouge",
@@ -1009,6 +1096,7 @@
  {
   "id": "q088",
   "t": "m",
+  "cat": "ecritures",
   "q": "À quoi sert le hiératique ?",
   "c": [
    "Lettres, inventaires, testaments",
@@ -1021,6 +1109,7 @@
  {
   "id": "q089",
   "t": "m",
+  "cat": "ecritures",
   "q": "Quelle est la dernière inscription connue en hiéroglyphes ?",
   "c": [
    "Dans le temple d’Isis à Philae, en 394 av. J.-C.",
@@ -1033,6 +1122,7 @@
  {
   "id": "q090",
   "t": "t",
+  "cat": "ecritures",
   "q": "En quelle année av. J.-C. date la dernière inscription en hiéroglyphes ? (nombre seulement)",
   "a": [
    "394"
@@ -1043,6 +1133,7 @@
  {
   "id": "q091",
   "t": "m",
+  "cat": "ecritures",
   "q": "Combien de temps les hiéroglyphes ont-ils été utilisés ?",
   "c": [
    "Près de 4 000 ans",
@@ -1055,6 +1146,7 @@
  {
   "id": "q092",
   "t": "t",
+  "cat": "ecritures",
   "q": "Quel dieu, scribe des dieux, aurait donné l’écriture aux hommes selon les Égyptiens ?",
   "a": [
    "thot"
@@ -1065,6 +1157,7 @@
  {
   "id": "q093",
   "t": "m",
+  "cat": "ecritures",
   "q": "Que veut dire « medou netcher », le nom que les Égyptiens donnent aux hiéroglyphes ?",
   "c": [
    "Paroles divines",
@@ -1077,6 +1170,7 @@
  {
   "id": "q094",
   "t": "m",
+  "cat": "ecritures",
   "q": "Quelles sont les deux plus anciennes écritures du monde ?",
   "c": [
    "Les hiéroglyphes et l’écriture mésopotamienne",
@@ -1089,6 +1183,7 @@
  {
   "id": "q095",
   "t": "m",
+  "cat": "ecritures",
   "q": "Que contient la stèle de la princesse Nefertiabet (Gizeh) ?",
   "c": [
    "Des noms d’aliments offerts à la défunte",
@@ -1101,6 +1196,7 @@
  {
   "id": "q096",
   "t": "t",
+  "cat": "ecritures",
   "q": "De quel pharaon la princesse Nefertiabet est-elle la sœur ?",
   "a": [
    "chéops",
@@ -1112,6 +1208,7 @@
  {
   "id": "q097",
   "t": "t",
+  "cat": "ecritures",
   "q": "Dans quel musée parisien sont conservées de nombreuses tablettes et stèles du chapitre ?",
   "a": [
    "louvre",
@@ -1124,6 +1221,7 @@
  {
   "id": "q098",
   "t": "t",
+  "cat": "vocab",
   "q": "Comment appelle-t-on le bâtiment construit pour un dieu ?",
   "a": [
    "temple"
@@ -1134,6 +1232,7 @@
  {
   "id": "q099",
   "t": "m",
+  "cat": "vocab",
   "q": "Que veut dire « scribe » (du latin scribere) ?",
   "c": [
    "Celui qui a pour métier d’écrire",
@@ -1146,6 +1245,7 @@
  {
   "id": "q100",
   "t": "m",
+  "cat": "vocab",
   "q": "Vers quelle date les pyramides de Gizeh sont-elles construites ?",
   "c": [
    "Vers 2600 av. J.-C.",
@@ -1158,6 +1258,7 @@
  {
   "id": "q101",
   "t": "m",
+  "cat": "vocab",
   "q": "Qu’est-ce qui distingue le roi mésopotamien du pharaon ?",
   "c": [
    "Le roi est le représentant du dieu, le pharaon est un dieu vivant",

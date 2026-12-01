@@ -1,0 +1,833 @@
+[
+ {
+  "id": "k144",
+  "t": "m",
+  "cat": "chiffres",
+  "skill": "០",
+  "q": "Quel nombre représente ce chiffre khmer ?",
+  "big": "០",
+  "c": [
+   "0",
+   "4",
+   "7",
+   "1"
+  ],
+  "why": "០ est le chiffre 0."
+ },
+ {
+  "id": "k145",
+  "t": "m",
+  "cat": "chiffres",
+  "skill": "០",
+  "q": "Comment écrit-on 0 en chiffre khmer ?",
+  "c": [
+   "០",
+   "៣",
+   "៥",
+   "៧"
+  ],
+  "kh": 1,
+  "why": "0 s’écrit ០ en khmer."
+ },
+ {
+  "id": "k146",
+  "t": "t",
+  "cat": "chiffres",
+  "skill": "០",
+  "q": "Écris le nom khmer de ce chiffre (en lettres latines) : ",
+  "big": "០",
+  "a": [
+   "soun",
+   "saun",
+   "sun"
+  ],
+  "show": "soun",
+  "why": "០ (0) se dit « soun »."
+ },
+ {
+  "id": "k147",
+  "t": "m",
+  "cat": "chiffres",
+  "skill": "០",
+  "q": "Quel chiffre khmer se dit « soun » ?",
+  "c": [
+   "០",
+   "២",
+   "៣",
+   "៤"
+  ],
+  "kh": 1,
+  "why": "« soun » est le chiffre ០ (0)."
+ },
+ {
+  "id": "k148",
+  "t": "m",
+  "cat": "chiffres",
+  "skill": "១",
+  "q": "Quel nombre représente ce chiffre khmer ?",
+  "big": "១",
+  "c": [
+   "1",
+   "6",
+   "9",
+   "3"
+  ],
+  "why": "១ est le chiffre 1."
+ },
+ {
+  "id": "k149",
+  "t": "m",
+  "cat": "chiffres",
+  "skill": "១",
+  "q": "Comment écrit-on 1 en chiffre khmer ?",
+  "c": [
+   "១",
+   "៦",
+   "៨",
+   "០"
+  ],
+  "kh": 1,
+  "why": "1 s’écrit ១ en khmer."
+ },
+ {
+  "id": "k150",
+  "t": "t",
+  "cat": "chiffres",
+  "skill": "១",
+  "q": "Écris le nom khmer de ce chiffre (en lettres latines) : ",
+  "big": "១",
+  "a": [
+   "muoy",
+   "mouy",
+   "muy"
+  ],
+  "show": "muoy",
+  "why": "១ (1) se dit « muoy »."
+ },
+ {
+  "id": "k151",
+  "t": "m",
+  "cat": "chiffres",
+  "skill": "១",
+  "q": "Quel chiffre khmer se dit « muoy » ?",
+  "c": [
+   "១",
+   "៧",
+   "៨",
+   "៩"
+  ],
+  "kh": 1,
+  "why": "« muoy » est le chiffre ១ (1)."
+ },
+ {
+  "id": "k152",
+  "t": "m",
+  "cat": "chiffres",
+  "skill": "២",
+  "q": "Quel nombre représente ce chiffre khmer ?",
+  "big": "២",
+  "c": [
+   "2",
+   "8",
+   "1",
+   "5"
+  ],
+  "why": "២ est le chiffre 2."
+ },
+ {
+  "id": "k153",
+  "t": "m",
+  "cat": "chiffres",
+  "skill": "២",
+  "q": "Comment écrit-on 2 en chiffre khmer ?",
+  "c": [
+   "២",
+   "៩",
+   "១",
+   "៤"
+  ],
+  "kh": 1,
+  "why": "2 s’écrit ២ en khmer."
+ },
+ {
+  "id": "k154",
+  "t": "t",
+  "cat": "chiffres",
+  "skill": "២",
+  "q": "Écris le nom khmer de ce chiffre (en lettres latines) : ",
+  "big": "២",
+  "a": [
+   "pii",
+   "pir",
+   "pi"
+  ],
+  "show": "pii",
+  "why": "២ (2) se dit « pii »."
+ },
+ {
+  "id": "k155",
+  "t": "m",
+  "cat": "chiffres",
+  "skill": "២",
+  "q": "Quel chiffre khmer se dit « pii » ?",
+  "c": [
+   "២",
+   "៣",
+   "៤",
+   "៥"
+  ],
+  "kh": 1,
+  "why": "« pii » est le chiffre ២ (2)."
+ },
+ {
+  "id": "k156",
+  "t": "m",
+  "cat": "chiffres",
+  "skill": "៣",
+  "q": "Quel nombre représente ce chiffre khmer ?",
+  "big": "៣",
+  "c": [
+   "3",
+   "0",
+   "4",
+   "7"
+  ],
+  "why": "៣ est le chiffre 3."
+ },
+ {
+  "id": "k157",
+  "t": "m",
+  "cat": "chiffres",
+  "skill": "៣",
+  "q": "Comment écrit-on 3 en chiffre khmer ?",
+  "c": [
+   "៣",
+   "២",
+   "៥",
+   "៧"
+  ],
+  "kh": 1,
+  "why": "3 s’écrit ៣ en khmer."
+ },
+ {
+  "id": "k158",
+  "t": "t",
+  "cat": "chiffres",
+  "skill": "៣",
+  "q": "Écris le nom khmer de ce chiffre (en lettres latines) : ",
+  "big": "៣",
+  "a": [
+   "bei",
+   "bey",
+   "bay"
+  ],
+  "show": "bei",
+  "why": "៣ (3) se dit « bei »."
+ },
+ {
+  "id": "k159",
+  "t": "m",
+  "cat": "chiffres",
+  "skill": "៣",
+  "q": "Quel chiffre khmer se dit « bei » ?",
+  "c": [
+   "៣",
+   "៨",
+   "៩",
+   "០"
+  ],
+  "kh": 1,
+  "why": "« bei » est le chiffre ៣ (3)."
+ },
+ {
+  "id": "k160",
+  "t": "m",
+  "cat": "chiffres",
+  "skill": "៤",
+  "q": "Quel nombre représente ce chiffre khmer ?",
+  "big": "៤",
+  "c": [
+   "4",
+   "2",
+   "6",
+   "9"
+  ],
+  "why": "៤ est le chiffre 4."
+ },
+ {
+  "id": "k161",
+  "t": "m",
+  "cat": "chiffres",
+  "skill": "៤",
+  "q": "Comment écrit-on 4 en chiffre khmer ?",
+  "c": [
+   "៤",
+   "៦",
+   "៨",
+   "០"
+  ],
+  "kh": 1,
+  "why": "4 s’écrit ៤ en khmer."
+ },
+ {
+  "id": "k162",
+  "t": "t",
+  "cat": "chiffres",
+  "skill": "៤",
+  "q": "Écris le nom khmer de ce chiffre (en lettres latines) : ",
+  "big": "៤",
+  "a": [
+   "buon",
+   "buen",
+   "buan"
+  ],
+  "show": "buon",
+  "why": "៤ (4) se dit « buon »."
+ },
+ {
+  "id": "k163",
+  "t": "m",
+  "cat": "chiffres",
+  "skill": "៤",
+  "q": "Quel chiffre khmer se dit « buon » ?",
+  "c": [
+   "៤",
+   "៣",
+   "៥",
+   "៦"
+  ],
+  "kh": 1,
+  "why": "« buon » est le chiffre ៤ (4)."
+ },
+ {
+  "id": "k164",
+  "t": "m",
+  "cat": "chiffres",
+  "skill": "៥",
+  "q": "Quel nombre représente ce chiffre khmer ?",
+  "big": "៥",
+  "c": [
+   "5",
+   "4",
+   "8",
+   "1"
+  ],
+  "why": "៥ est le chiffre 5."
+ },
+ {
+  "id": "k165",
+  "t": "m",
+  "cat": "chiffres",
+  "skill": "៥",
+  "q": "Comment écrit-on 5 en chiffre khmer ?",
+  "c": [
+   "៥",
+   "៩",
+   "១",
+   "៣"
+  ],
+  "kh": 1,
+  "why": "5 s’écrit ៥ en khmer."
+ },
+ {
+  "id": "k166",
+  "t": "t",
+  "cat": "chiffres",
+  "skill": "៥",
+  "q": "Écris le nom khmer de ce chiffre (en lettres latines) : ",
+  "big": "៥",
+  "a": [
+   "pram"
+  ],
+  "show": "pram",
+  "why": "៥ (5) se dit « pram »."
+ },
+ {
+  "id": "k167",
+  "t": "m",
+  "cat": "chiffres",
+  "skill": "៥",
+  "q": "Quel chiffre khmer se dit « pram » ?",
+  "c": [
+   "៥",
+   "៩",
+   "០",
+   "១"
+  ],
+  "kh": 1,
+  "why": "« pram » est le chiffre ៥ (5)."
+ },
+ {
+  "id": "k168",
+  "t": "m",
+  "cat": "chiffres",
+  "skill": "៦",
+  "q": "Quel nombre représente ce chiffre khmer ?",
+  "big": "៦",
+  "c": [
+   "6",
+   "7",
+   "0",
+   "3"
+  ],
+  "why": "៦ est le chiffre 6."
+ },
+ {
+  "id": "k169",
+  "t": "m",
+  "cat": "chiffres",
+  "skill": "៦",
+  "q": "Comment écrit-on 6 en chiffre khmer ?",
+  "c": [
+   "៦",
+   "២",
+   "៤",
+   "៧"
+  ],
+  "kh": 1,
+  "why": "6 s’écrit ៦ en khmer."
+ },
+ {
+  "id": "k170",
+  "t": "t",
+  "cat": "chiffres",
+  "skill": "៦",
+  "q": "Écris le nom khmer de ce chiffre (en lettres latines) : ",
+  "big": "៦",
+  "a": [
+   "pram muoy",
+   "pram mouy"
+  ],
+  "show": "pram muoy",
+  "why": "៦ (6) se dit « pram muoy »."
+ },
+ {
+  "id": "k171",
+  "t": "m",
+  "cat": "chiffres",
+  "skill": "៦",
+  "q": "Quel chiffre khmer se dit « pram muoy » ?",
+  "c": [
+   "៦",
+   "៤",
+   "៥",
+   "៧"
+  ],
+  "kh": 1,
+  "why": "« pram muoy » est le chiffre ៦ (6)."
+ },
+ {
+  "id": "k172",
+  "t": "m",
+  "cat": "chiffres",
+  "skill": "៧",
+  "q": "Quel nombre représente ce chiffre khmer ?",
+  "big": "៧",
+  "c": [
+   "7",
+   "9",
+   "2",
+   "5"
+  ],
+  "why": "៧ est le chiffre 7."
+ },
+ {
+  "id": "k173",
+  "t": "m",
+  "cat": "chiffres",
+  "skill": "៧",
+  "q": "Comment écrit-on 7 en chiffre khmer ?",
+  "c": [
+   "៧",
+   "៥",
+   "៨",
+   "០"
+  ],
+  "kh": 1,
+  "why": "7 s’écrit ៧ en khmer."
+ },
+ {
+  "id": "k174",
+  "t": "t",
+  "cat": "chiffres",
+  "skill": "៧",
+  "q": "Écris le nom khmer de ce chiffre (en lettres latines) : ",
+  "big": "៧",
+  "a": [
+   "pram pii",
+   "pram pir",
+   "pram pi"
+  ],
+  "show": "pram pii",
+  "why": "៧ (7) se dit « pram pii »."
+ },
+ {
+  "id": "k175",
+  "t": "m",
+  "cat": "chiffres",
+  "skill": "៧",
+  "q": "Quel chiffre khmer se dit « pram pii » ?",
+  "c": [
+   "៧",
+   "០",
+   "១",
+   "២"
+  ],
+  "kh": 1,
+  "why": "« pram pii » est le chiffre ៧ (7)."
+ },
+ {
+  "id": "k176",
+  "t": "m",
+  "cat": "chiffres",
+  "skill": "៨",
+  "q": "Quel nombre représente ce chiffre khmer ?",
+  "big": "៨",
+  "c": [
+   "8",
+   "1",
+   "4",
+   "7"
+  ],
+  "why": "៨ est le chiffre 8."
+ },
+ {
+  "id": "k177",
+  "t": "m",
+  "cat": "chiffres",
+  "skill": "៨",
+  "q": "Comment écrit-on 8 en chiffre khmer ?",
+  "c": [
+   "៨",
+   "៩",
+   "១",
+   "៣"
+  ],
+  "kh": 1,
+  "why": "8 s’écrit ៨ en khmer."
+ },
+ {
+  "id": "k178",
+  "t": "t",
+  "cat": "chiffres",
+  "skill": "៨",
+  "q": "Écris le nom khmer de ce chiffre (en lettres latines) : ",
+  "big": "៨",
+  "a": [
+   "pram bei",
+   "pram bey",
+   "pram bay"
+  ],
+  "show": "pram bei",
+  "why": "៨ (8) se dit « pram bei »."
+ },
+ {
+  "id": "k179",
+  "t": "m",
+  "cat": "chiffres",
+  "skill": "៨",
+  "q": "Quel chiffre khmer se dit « pram bei » ?",
+  "c": [
+   "៨",
+   "៥",
+   "៦",
+   "៧"
+  ],
+  "kh": 1,
+  "why": "« pram bei » est le chiffre ៨ (8)."
+ },
+ {
+  "id": "k180",
+  "t": "m",
+  "cat": "chiffres",
+  "skill": "៩",
+  "q": "Quel nombre représente ce chiffre khmer ?",
+  "big": "៩",
+  "c": [
+   "9",
+   "3",
+   "6",
+   "0"
+  ],
+  "why": "៩ est le chiffre 9."
+ },
+ {
+  "id": "k181",
+  "t": "m",
+  "cat": "chiffres",
+  "skill": "៩",
+  "q": "Comment écrit-on 9 en chiffre khmer ?",
+  "c": [
+   "៩",
+   "២",
+   "៤",
+   "៦"
+  ],
+  "kh": 1,
+  "why": "9 s’écrit ៩ en khmer."
+ },
+ {
+  "id": "k182",
+  "t": "t",
+  "cat": "chiffres",
+  "skill": "៩",
+  "q": "Écris le nom khmer de ce chiffre (en lettres latines) : ",
+  "big": "៩",
+  "a": [
+   "pram buon",
+   "pram buen",
+   "pram buan"
+  ],
+  "show": "pram buon",
+  "why": "៩ (9) se dit « pram buon »."
+ },
+ {
+  "id": "k183",
+  "t": "m",
+  "cat": "chiffres",
+  "skill": "៩",
+  "q": "Quel chiffre khmer se dit « pram buon » ?",
+  "c": [
+   "៩",
+   "១",
+   "២",
+   "៣"
+  ],
+  "kh": 1,
+  "why": "« pram buon » est le chiffre ៩ (9)."
+ },
+ {
+  "id": "k184",
+  "t": "m",
+  "cat": "chiffres",
+  "skill": [
+   "១",
+   "០"
+  ],
+  "q": "Comment écrit-on 10 en chiffres khmers ?",
+  "c": [
+   "១០",
+   "០១",
+   "១១",
+   "១"
+  ],
+  "kh": 1,
+  "why": "10 s’écrit ១០ (un, puis zéro)."
+ },
+ {
+  "id": "k185",
+  "t": "t",
+  "cat": "chiffres",
+  "q": "Comment se dit 10 en khmer ? (en lettres latines)",
+  "a": [
+   "dap",
+   "dop"
+  ],
+  "show": "dap",
+  "why": "10 se dit « dap » (ដប់)."
+ },
+ {
+  "id": "k186",
+  "t": "m",
+  "cat": "chiffres",
+  "skill": [
+   "១",
+   "២"
+  ],
+  "q": "Comment écrit-on 12 en chiffres khmers ?",
+  "c": [
+   "១២",
+   "២១",
+   "១៣",
+   "១១"
+  ],
+  "kh": 1,
+  "why": "12 s’écrit ១២."
+ },
+ {
+  "id": "k187",
+  "t": "t",
+  "cat": "chiffres",
+  "skill": [
+   "១",
+   "២"
+  ],
+  "q": "Quel nombre représente ១២ ? (chiffres arabes, nombre seulement)",
+  "big": "១២",
+  "a": [
+   "12"
+  ],
+  "show": "12",
+  "why": "១២ = 12."
+ },
+ {
+  "id": "k188",
+  "t": "m",
+  "cat": "chiffres",
+  "skill": [
+   "២",
+   "៥"
+  ],
+  "q": "Comment écrit-on 25 en chiffres khmers ?",
+  "c": [
+   "២៥",
+   "៥២",
+   "២៦",
+   "២៤"
+  ],
+  "kh": 1,
+  "why": "25 s’écrit ២៥."
+ },
+ {
+  "id": "k189",
+  "t": "t",
+  "cat": "chiffres",
+  "skill": [
+   "២",
+   "៥"
+  ],
+  "q": "Quel nombre représente ២៥ ? (chiffres arabes, nombre seulement)",
+  "big": "២៥",
+  "a": [
+   "25"
+  ],
+  "show": "25",
+  "why": "២៥ = 25."
+ },
+ {
+  "id": "k190",
+  "t": "m",
+  "cat": "chiffres",
+  "skill": [
+   "៣",
+   "៧"
+  ],
+  "q": "Comment écrit-on 37 en chiffres khmers ?",
+  "c": [
+   "៣៧",
+   "៧៣",
+   "៣៨",
+   "៣៦"
+  ],
+  "kh": 1,
+  "why": "37 s’écrit ៣៧."
+ },
+ {
+  "id": "k191",
+  "t": "t",
+  "cat": "chiffres",
+  "skill": [
+   "៣",
+   "៧"
+  ],
+  "q": "Quel nombre représente ៣៧ ? (chiffres arabes, nombre seulement)",
+  "big": "៣៧",
+  "a": [
+   "37"
+  ],
+  "show": "37",
+  "why": "៣៧ = 37."
+ },
+ {
+  "id": "k192",
+  "t": "m",
+  "cat": "chiffres",
+  "skill": [
+   "៤",
+   "៩"
+  ],
+  "q": "Comment écrit-on 49 en chiffres khmers ?",
+  "c": [
+   "៤៩",
+   "៩៤",
+   "៥០",
+   "៤៨"
+  ],
+  "kh": 1,
+  "why": "49 s’écrit ៤៩."
+ },
+ {
+  "id": "k193",
+  "t": "t",
+  "cat": "chiffres",
+  "skill": [
+   "៤",
+   "៩"
+  ],
+  "q": "Quel nombre représente ៤៩ ? (chiffres arabes, nombre seulement)",
+  "big": "៤៩",
+  "a": [
+   "49"
+  ],
+  "show": "49",
+  "why": "៤៩ = 49."
+ },
+ {
+  "id": "k194",
+  "t": "m",
+  "cat": "chiffres",
+  "skill": [
+   "៥",
+   "៨"
+  ],
+  "q": "Comment écrit-on 58 en chiffres khmers ?",
+  "c": [
+   "៥៨",
+   "៨៥",
+   "៥៩",
+   "៥៧"
+  ],
+  "kh": 1,
+  "why": "58 s’écrit ៥៨."
+ },
+ {
+  "id": "k195",
+  "t": "t",
+  "cat": "chiffres",
+  "skill": [
+   "៥",
+   "៨"
+  ],
+  "q": "Quel nombre représente ៥៨ ? (chiffres arabes, nombre seulement)",
+  "big": "៥៨",
+  "a": [
+   "58"
+  ],
+  "show": "58",
+  "why": "៥៨ = 58."
+ },
+ {
+  "id": "k196",
+  "t": "m",
+  "cat": "chiffres",
+  "skill": [
+   "៦",
+   "៣"
+  ],
+  "q": "Comment écrit-on 63 en chiffres khmers ?",
+  "c": [
+   "៦៣",
+   "៣៦",
+   "៦៤",
+   "៦២"
+  ],
+  "kh": 1,
+  "why": "63 s’écrit ៦៣."
+ },
+ {
+  "id": "k197",
+  "t": "t",
+  "cat": "chiffres",
+  "skill": [
+   "៦",
+   "៣"
+  ],
+  "q": "Quel nombre représente ៦៣ ? (chiffres arabes, nombre seulement)",
+  "big": "៦៣",
+  "a": [
+   "63"
+  ],
+  "show": "63",
+  "why": "៦៣ = 63."
+ }
+]

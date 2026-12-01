@@ -1,12 +1,12 @@
 // Service worker : fonctionnement hors ligne + mises à jour automatiques.
-// Stratégie « réseau d'abord » : si le téléphone est en ligne, il récupère toujours la dernière version ;
-// sinon il utilise la copie en cache. Incrémenter VERSION à chaque publication pour nettoyer les anciens caches.
-const VERSION = '1.0.0';
+// Stratégie « réseau d'abord » : en ligne, le téléphone récupère toujours la dernière version ;
+// hors connexion, il utilise la copie en cache. Mettre VERSION à jour à chaque publication (nettoie les anciens caches).
+const VERSION = '1.1.0';
 const CACHE = 'anatole-' + VERSION;
 const CORE = [
   './', 'index.html', 'manifest.webmanifest',
   'css/theme.css', 'css/style.css',
-  'js/main.js', 'js/config.js', 'js/store.js', 'js/audio.js', 'js/engine.js', 'js/badges.js', 'js/ui.js',
+  'js/main.js', 'js/config.js', 'js/store.js', 'js/audio.js', 'js/engine.js', 'js/badges.js', 'js/mastery.js', 'js/ui.js',
   'data/config.json', 'data/badges.json',
   'assets/hero.jpg', 'assets/icons/apple-touch-icon.png', 'assets/icons/icon-192.png', 'assets/icons/icon-512.png'
 ];
@@ -15,9 +15,14 @@ self.addEventListener('install', e => {
   e.waitUntil((async () => {
     const c = await caches.open(CACHE);
     await c.addAll(CORE);
-    try { // les fichiers de questions sont déduits de config.json : rien à maintenir ici
+    try { // les fichiers de questions et de tableaux de bord sont déduits de config.json : rien à maintenir ici
       const cfg = await (await fetch('data/config.json', { cache: 'no-cache' })).json();
-      await c.addAll(cfg.decks.map(d => 'data/decks/' + d.file));
+      const list = [];
+      cfg.decks.forEach(d => {
+        (d.files || [d.file]).forEach(f => list.push('data/decks/' + f));
+        if (d.dashboard) list.push('data/dashboards/' + d.dashboard);
+      });
+      await c.addAll(list);
     } catch (_) {}
     self.skipWaiting();
   })());

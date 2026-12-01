@@ -2,6 +2,8 @@
  {
   "id": "k001",
   "t": "m",
+  "cat": "consonnes",
+  "skill": "ក",
   "q": "Comment se prononce cette consonne khmère ?",
   "big": "ក",
   "c": [
@@ -15,6 +17,8 @@
  {
   "id": "k002",
   "t": "m",
+  "cat": "consonnes",
+  "skill": "គ",
   "q": "Comment se prononce cette consonne khmère ?",
   "big": "គ",
   "c": [
@@ -28,6 +32,8 @@
  {
   "id": "k003",
   "t": "m",
+  "cat": "consonnes",
+  "skill": "ង",
   "q": "Comment se prononce cette consonne khmère ?",
   "big": "ង",
   "c": [
@@ -41,6 +47,8 @@
  {
   "id": "k004",
   "t": "m",
+  "cat": "consonnes",
+  "skill": "ឆ",
   "q": "Comment se prononce cette consonne khmère ?",
   "big": "ឆ",
   "c": [
@@ -54,6 +62,8 @@
  {
   "id": "k005",
   "t": "m",
+  "cat": "consonnes",
+  "skill": "ឈ",
   "q": "Comment se prononce cette consonne khmère ?",
   "big": "ឈ",
   "c": [
@@ -67,6 +77,8 @@
  {
   "id": "k006",
   "t": "m",
+  "cat": "consonnes",
+  "skill": "ដ",
   "q": "Comment se prononce cette consonne khmère ?",
   "big": "ដ",
   "c": [
@@ -80,6 +92,8 @@
  {
   "id": "k007",
   "t": "m",
+  "cat": "consonnes",
+  "skill": "ត",
   "q": "Comment se prononce cette consonne khmère ?",
   "big": "ត",
   "c": [
@@ -93,6 +107,8 @@
  {
   "id": "k008",
   "t": "m",
+  "cat": "consonnes",
+  "skill": "ន",
   "q": "Comment se prononce cette consonne khmère ?",
   "big": "ន",
   "c": [
@@ -106,6 +122,8 @@
  {
   "id": "k009",
   "t": "m",
+  "cat": "consonnes",
+  "skill": "ផ",
   "q": "Comment se prononce cette consonne khmère ?",
   "big": "ផ",
   "c": [
@@ -119,6 +137,8 @@
  {
   "id": "k010",
   "t": "m",
+  "cat": "consonnes",
+  "skill": "ភ",
   "q": "Comment se prononce cette consonne khmère ?",
   "big": "ភ",
   "c": [
@@ -132,6 +152,8 @@
  {
   "id": "k011",
   "t": "m",
+  "cat": "consonnes",
+  "skill": "យ",
   "q": "Comment se prononce cette consonne khmère ?",
   "big": "យ",
   "c": [
@@ -145,6 +167,8 @@
  {
   "id": "k012",
   "t": "m",
+  "cat": "consonnes",
+  "skill": "ល",
   "q": "Comment se prononce cette consonne khmère ?",
   "big": "ល",
   "c": [
@@ -158,6 +182,8 @@
  {
   "id": "k013",
   "t": "m",
+  "cat": "consonnes",
+  "skill": "ស",
   "q": "Comment se prononce cette consonne khmère ?",
   "big": "ស",
   "c": [
@@ -171,6 +197,8 @@
  {
   "id": "k014",
   "t": "m",
+  "cat": "consonnes",
+  "skill": "ឡ",
   "q": "Comment se prononce cette consonne khmère ?",
   "big": "ឡ",
   "c": [
@@ -184,6 +212,8 @@
  {
   "id": "k015",
   "t": "m",
+  "cat": "consonnes",
+  "skill": "ឌ",
   "q": "Comment se prononce cette consonne khmère ?",
   "big": "ឌ",
   "c": [
@@ -197,6 +227,8 @@
  {
   "id": "k016",
   "t": "m",
+  "cat": "consonnes",
+  "skill": "ខ",
   "q": "Quelle consonne se prononce « kha » ?",
   "c": [
    "ខ",
@@ -210,6 +242,8 @@
  {
   "id": "k017",
   "t": "m",
+  "cat": "consonnes",
+  "skill": "ង",
   "q": "Quelle consonne se prononce « ngo » ?",
   "c": [
    "ង",
@@ -223,6 +257,8 @@
  {
   "id": "k018",
   "t": "m",
+  "cat": "consonnes",
+  "skill": "ជ",
   "q": "Quelle consonne se prononce « cho » ?",
   "c": [
    "ជ",
@@ -236,6 +272,8 @@
  {
   "id": "k019",
   "t": "m",
+  "cat": "consonnes",
+  "skill": "ដ",
   "q": "Quelle consonne se prononce « da » ?",
   "c": [
    "ដ",
@@ -249,6 +287,8 @@
  {
   "id": "k020",
   "t": "m",
+  "cat": "consonnes",
+  "skill": "ទ",
   "q": "Quelle consonne se prononce « to » ?",
   "c": [
    "ទ",
@@ -262,6 +302,8 @@
  {
   "id": "k021",
   "t": "m",
+  "cat": "consonnes",
+  "skill": "ផ",
   "q": "Quelle consonne se prononce « pha » ?",
   "c": [
    "ផ",
@@ -275,6 +317,8 @@
  {
   "id": "k022",
   "t": "m",
+  "cat": "consonnes",
+  "skill": "ម",
   "q": "Quelle consonne se prononce « mo » ?",
   "c": [
    "ម",
@@ -288,6 +332,8 @@
  {
   "id": "k023",
   "t": "m",
+  "cat": "consonnes",
+  "skill": "ល",
   "q": "Quelle consonne se prononce « lo » ?",
   "c": [
    "ល",
@@ -301,6 +347,8 @@
  {
   "id": "k024",
   "t": "m",
+  "cat": "consonnes",
+  "skill": "ហ",
   "q": "Quelle consonne se prononce « ha » ?",
   "c": [
    "ហ",
@@ -314,6 +362,8 @@
  {
   "id": "k025",
   "t": "m",
+  "cat": "consonnes",
+  "skill": "ឌ",
   "q": "Quelle consonne se prononce « do » ?",
   "c": [
    "ឌ",
@@ -327,6 +377,8 @@
  {
   "id": "k026",
   "t": "t",
+  "cat": "consonnes",
+  "skill": "គ",
   "q": "Écris la prononciation de cette consonne (en lettres latines) : ",
   "big": "គ",
   "a": [
@@ -339,6 +391,8 @@
  {
   "id": "k027",
   "t": "t",
+  "cat": "consonnes",
+  "skill": "ច",
   "q": "Écris la prononciation de cette consonne (en lettres latines) : ",
   "big": "ច",
   "a": [
@@ -351,6 +405,8 @@
  {
   "id": "k028",
   "t": "t",
+  "cat": "consonnes",
+  "skill": "ឈ",
   "q": "Écris la prononciation de cette consonne (en lettres latines) : ",
   "big": "ឈ",
   "a": [
@@ -363,6 +419,8 @@
  {
   "id": "k029",
   "t": "t",
+  "cat": "consonnes",
+  "skill": "ណ",
   "q": "Écris la prononciation de cette consonne (en lettres latines) : ",
   "big": "ណ",
   "a": [
@@ -375,6 +433,8 @@
  {
   "id": "k030",
   "t": "t",
+  "cat": "consonnes",
+  "skill": "ន",
   "q": "Écris la prononciation de cette consonne (en lettres latines) : ",
   "big": "ន",
   "a": [
@@ -387,6 +447,8 @@
  {
   "id": "k031",
   "t": "t",
+  "cat": "consonnes",
+  "skill": "ព",
   "q": "Écris la prononciation de cette consonne (en lettres latines) : ",
   "big": "ព",
   "a": [
@@ -399,6 +461,8 @@
  {
   "id": "k032",
   "t": "t",
+  "cat": "consonnes",
+  "skill": "យ",
   "q": "Écris la prononciation de cette consonne (en lettres latines) : ",
   "big": "យ",
   "a": [
@@ -411,6 +475,8 @@
  {
   "id": "k033",
   "t": "t",
+  "cat": "consonnes",
+  "skill": "វ",
   "q": "Écris la prononciation de cette consonne (en lettres latines) : ",
   "big": "វ",
   "a": [
@@ -423,6 +489,8 @@
  {
   "id": "k034",
   "t": "t",
+  "cat": "consonnes",
+  "skill": "ឡ",
   "q": "Écris la prononciation de cette consonne (en lettres latines) : ",
   "big": "ឡ",
   "a": [
@@ -435,6 +503,8 @@
  {
   "id": "k035",
   "t": "m",
+  "cat": "consonnes",
+  "skill": "ក",
   "q": "À quelle série appartient la consonne ក (ka) ?",
   "big": "ក",
   "c": [
@@ -448,6 +518,8 @@
  {
   "id": "k036",
   "t": "m",
+  "cat": "consonnes",
+  "skill": "ង",
   "q": "À quelle série appartient la consonne ង (ngo) ?",
   "big": "ង",
   "c": [
@@ -461,6 +533,8 @@
  {
   "id": "k037",
   "t": "m",
+  "cat": "consonnes",
+  "skill": "ឈ",
   "q": "À quelle série appartient la consonne ឈ (chho) ?",
   "big": "ឈ",
   "c": [
@@ -474,6 +548,8 @@
  {
   "id": "k038",
   "t": "m",
+  "cat": "consonnes",
+  "skill": "ត",
   "q": "À quelle série appartient la consonne ត (ta) ?",
   "big": "ត",
   "c": [
@@ -487,6 +563,8 @@
  {
   "id": "k039",
   "t": "m",
+  "cat": "consonnes",
+  "skill": "ផ",
   "q": "À quelle série appartient la consonne ផ (pha) ?",
   "big": "ផ",
   "c": [
@@ -500,6 +578,8 @@
  {
   "id": "k040",
   "t": "m",
+  "cat": "consonnes",
+  "skill": "យ",
   "q": "À quelle série appartient la consonne យ (yo) ?",
   "big": "យ",
   "c": [
@@ -513,6 +593,8 @@
  {
   "id": "k041",
   "t": "m",
+  "cat": "consonnes",
+  "skill": "ស",
   "q": "À quelle série appartient la consonne ស (sa) ?",
   "big": "ស",
   "c": [
@@ -526,6 +608,8 @@
  {
   "id": "k042",
   "t": "m",
+  "cat": "consonnes",
+  "skill": "ឌ",
   "q": "À quelle série appartient la consonne ឌ (do) ?",
   "big": "ឌ",
   "c": [
@@ -539,6 +623,8 @@
  {
   "id": "k043",
   "t": "m",
+  "cat": "voyelles",
+  "skill": "អា",
   "q": "Comment se prononce cette voyelle (écrite avec la consonne អ) ?",
   "big": "អា",
   "c": [
@@ -552,6 +638,8 @@
  {
   "id": "k044",
   "t": "m",
+  "cat": "voyelles",
+  "skill": "អឹ",
   "q": "Comment se prononce cette voyelle (écrite avec la consonne អ) ?",
   "big": "អឹ",
   "c": [
@@ -565,6 +653,8 @@
  {
   "id": "k045",
   "t": "m",
+  "cat": "voyelles",
+  "skill": "អុ",
   "q": "Comment se prononce cette voyelle (écrite avec la consonne អ) ?",
   "big": "អុ",
   "c": [
@@ -578,6 +668,8 @@
  {
   "id": "k046",
   "t": "m",
+  "cat": "voyelles",
+  "skill": "អួ",
   "q": "Comment se prononce cette voyelle (écrite avec la consonne អ) ?",
   "big": "អួ",
   "c": [
@@ -591,6 +683,8 @@
  {
   "id": "k047",
   "t": "m",
+  "cat": "voyelles",
+  "skill": "អឿ",
   "q": "Comment se prononce cette voyelle (écrite avec la consonne អ) ?",
   "big": "អឿ",
   "c": [
@@ -604,6 +698,8 @@
  {
   "id": "k048",
   "t": "m",
+  "cat": "voyelles",
+  "skill": "អែ",
   "q": "Comment se prononce cette voyelle (écrite avec la consonne អ) ?",
   "big": "អែ",
   "c": [
@@ -617,6 +713,8 @@
  {
   "id": "k049",
   "t": "m",
+  "cat": "voyelles",
+  "skill": "អោ",
   "q": "Comment se prononce cette voyelle (écrite avec la consonne អ) ?",
   "big": "អោ",
   "c": [
@@ -630,6 +728,8 @@
  {
   "id": "k050",
   "t": "t",
+  "cat": "voyelles",
+  "skill": "អី",
   "q": "Écris la prononciation de cette voyelle (avec អ) : ",
   "big": "អី",
   "a": [
@@ -641,6 +741,8 @@
  {
   "id": "k051",
   "t": "t",
+  "cat": "voyelles",
+  "skill": "អុ",
   "q": "Écris la prononciation de cette voyelle (avec អ) : ",
   "big": "អុ",
   "a": [
@@ -652,6 +754,8 @@
  {
   "id": "k052",
   "t": "t",
+  "cat": "voyelles",
+  "skill": "អើ",
   "q": "Écris la prononciation de cette voyelle (avec អ) : ",
   "big": "អើ",
   "a": [
@@ -663,6 +767,8 @@
  {
   "id": "k053",
   "t": "t",
+  "cat": "voyelles",
+  "skill": "អែ",
   "q": "Écris la prononciation de cette voyelle (avec អ) : ",
   "big": "អែ",
   "a": [
@@ -674,6 +780,8 @@
  {
   "id": "k054",
   "t": "t",
+  "cat": "voyelles",
+  "skill": "អៅ",
   "q": "Écris la prononciation de cette voyelle (avec អ) : ",
   "big": "អៅ",
   "a": [
@@ -685,6 +793,7 @@
  {
   "id": "k055",
   "t": "m",
+  "cat": "ecriture",
   "q": "Combien de consonnes comporte l’alphabet khmer moderne ?",
   "c": [
    "33",
@@ -697,6 +806,7 @@
  {
   "id": "k056",
   "t": "m",
+  "cat": "ecriture",
   "q": "Combien de consonnes existaient à l’origine ?",
   "c": [
    "35",
@@ -709,6 +819,7 @@
  {
   "id": "k057",
   "t": "t",
+  "cat": "ecriture",
   "q": "Combien de séries de consonnes y a-t-il en khmer ? (nombre seulement)",
   "a": [
    "2"
@@ -719,6 +830,7 @@
  {
   "id": "k058",
   "t": "m",
+  "cat": "ecriture",
   "q": "Dans quel sens écrit-on le khmer ?",
   "c": [
    "De gauche à droite",
@@ -731,6 +843,7 @@
  {
   "id": "k059",
   "t": "m",
+  "cat": "ecriture",
   "q": "Quel type d’écriture est le khmer ?",
   "c": [
    "Un abugida (alphasyllabaire)",
@@ -743,6 +856,7 @@
  {
   "id": "k060",
   "t": "m",
+  "cat": "ecriture",
   "q": "Quelle est la langue officielle du Cambodge ?",
   "c": [
    "Le khmer",
@@ -755,6 +869,7 @@
  {
   "id": "k061",
   "t": "m",
+  "cat": "ecriture",
   "q": "Quelles sont les deux voyelles inhérentes des consonnes khmères ?",
   "c": [
    "« a » et « o »",
@@ -767,6 +882,7 @@
  {
   "id": "k062",
   "t": "m",
+  "cat": "ecriture",
   "q": "Combien de consonnes modernes appartiennent à la 2e série (« o ») ?",
   "c": [
    "18",
@@ -779,6 +895,7 @@
  {
   "id": "k063",
   "t": "m",
+  "cat": "ecriture",
   "q": "Comment appelle-t-on les voyelles qui s’écrivent en s’attachant à une consonne ?",
   "c": [
    "Voyelles dépendantes",
@@ -791,6 +908,7 @@
  {
   "id": "k064",
   "t": "m",
+  "cat": "ecriture",
   "q": "À quoi servent les consonnes en indice (sous la lettre) ?",
   "c": [
    "À écrire des groupes de consonnes",
@@ -803,6 +921,7 @@
  {
   "id": "k065",
   "t": "m",
+  "cat": "ecriture",
   "q": "Quand date la plus ancienne inscription khmère datée connue ?",
   "c": [
    "611",

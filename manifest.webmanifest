@@ -1,7 +1,7 @@
 {
  "name": "Les révisions d'Anatole",
  "short_name": "Révisions Anatole",
- "start_url": "./",
+ "start_url": "index.html",
  "scope": "./",
  "display": "standalone",
  "orientation": "portrait",

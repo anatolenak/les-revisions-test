@@ -2,6 +2,7 @@
  {
   "id": "m001",
   "t": "t",
+  "cat": "numeration",
   "q": "Écris en chiffres : quatre cent trente-deux mille six cents. (nombre seulement)",
   "a": [
    "432600"
@@ -12,6 +13,7 @@
  {
   "id": "m002",
   "t": "m",
+  "cat": "numeration",
   "q": "Quel est le chiffre des centaines dans 58 724 ?",
   "c": [
    "7",
@@ -24,6 +26,7 @@
  {
   "id": "m003",
   "t": "m",
+  "cat": "numeration",
   "q": "Quel est le chiffre des unités de mille dans 306 481 ?",
   "c": [
    "6",
@@ -36,6 +39,7 @@
  {
   "id": "m004",
   "t": "t",
+  "cat": "numeration",
   "q": "Écris en chiffres : 3 centaines de mille, 5 unités de mille et 2 dizaines. (nombre seulement)",
   "a": [
    "305020"
@@ -46,6 +50,7 @@
  {
   "id": "m005",
   "t": "m",
+  "cat": "numeration",
   "q": "Quel est le plus grand nombre ?",
   "c": [
    "98 540",
@@ -58,6 +63,7 @@
  {
   "id": "m006",
   "t": "m",
+  "cat": "numeration",
   "q": "Quel rangement est dans l’ordre croissant (du plus petit au plus grand) ?",
   "c": [
    "4 053 < 4 305 < 4 530",
@@ -70,6 +76,7 @@
  {
   "id": "m007",
   "t": "t",
+  "cat": "numeration",
   "q": "Arrondis 4 678 à la centaine la plus proche. (nombre seulement)",
   "a": [
    "4700"
@@ -80,6 +87,7 @@
  {
   "id": "m008",
   "t": "t",
+  "cat": "numeration",
   "q": "Arrondis 832 à la dizaine la plus proche. (nombre seulement)",
   "a": [
    "830"
@@ -90,6 +98,7 @@
  {
   "id": "m009",
   "t": "m",
+  "cat": "numeration",
   "q": "Quel nombre est pair ?",
   "c": [
    "2 346",
@@ -102,6 +111,7 @@
  {
   "id": "m010",
   "t": "m",
+  "cat": "numeration",
   "q": "Quel nombre est un multiple de 5 ?",
   "c": [
    "4 785",
@@ -114,6 +124,7 @@
  {
   "id": "m011",
   "t": "t",
+  "cat": "numeration",
   "q": "Combien y a-t-il de dizaines dans 250 ? (nombre seulement)",
   "a": [
    "25"
@@ -124,6 +135,7 @@
  {
   "id": "m012",
   "t": "m",
+  "cat": "numeration",
   "q": "Quelle écriture est la décomposition de 7 352 ?",
   "c": [
    "7 × 1 000 + 3 × 100 + 5 × 10 + 2",
@@ -136,6 +148,7 @@
  {
   "id": "m013",
   "t": "t",
+  "cat": "numeration",
   "q": "Quel nombre vient juste après 99 999 ? (nombre seulement)",
   "a": [
    "100000"
@@ -146,6 +159,7 @@
  {
   "id": "m014",
   "t": "t",
+  "cat": "numeration",
   "q": "Quel nombre vient juste avant 70 000 ? (nombre seulement)",
   "a": [
    "69999"
@@ -156,6 +170,7 @@
  {
   "id": "m015",
   "t": "t",
+  "cat": "calcul",
   "q": "Calcule : 4 568 + 2 735 (nombre seulement)",
   "a": [
    "7303"
@@ -166,6 +181,7 @@
  {
   "id": "m016",
   "t": "m",
+  "cat": "calcul",
   "q": "Calcule : 8 000 − 3 450",
   "c": [
    "4 550",
@@ -178,6 +194,7 @@
  {
   "id": "m017",
   "t": "t",
+  "cat": "calcul",
   "q": "Calcule : 234 × 6 (nombre seulement)",
   "a": [
    "1404"
@@ -188,6 +205,7 @@
  {
   "id": "m018",
   "t": "m",
+  "cat": "calcul",
   "q": "Calcule : 45 × 12",
   "c": [
    "540",
@@ -200,6 +218,7 @@
  {
   "id": "m019",
   "t": "t",
+  "cat": "calcul",
   "q": "Quel est le reste de la division de 47 par 5 ? (nombre seulement)",
   "a": [
    "2"
@@ -210,6 +229,7 @@
  {
   "id": "m020",
   "t": "t",
+  "cat": "calcul",
   "q": "Combien font 72 divisé par 8 ? (nombre seulement)",
   "a": [
    "9"
@@ -220,6 +240,7 @@
  {
   "id": "m021",
   "t": "m",
+  "cat": "calcul",
   "q": "Combien font 7 × 8 ?",
   "c": [
    "56",
@@ -232,6 +253,7 @@
  {
   "id": "m022",
   "t": "t",
+  "cat": "calcul",
   "q": "Combien font 9 × 6 ? (nombre seulement)",
   "a": [
    "54"
@@ -242,6 +264,7 @@
  {
   "id": "m023",
   "t": "m",
+  "cat": "calcul",
   "q": "Combien font 6 × 7 ?",
   "c": [
    "42",
@@ -254,6 +277,7 @@
  {
   "id": "m024",
   "t": "m",
+  "cat": "calcul",
   "q": "Combien font 8 × 8 ?",
   "c": [
    "64",
@@ -266,6 +290,7 @@
  {
   "id": "m025",
   "t": "t",
+  "cat": "calcul",
   "q": "Quelle est la moitié de 150 ? (nombre seulement)",
   "a": [
    "75"
@@ -276,6 +301,7 @@
  {
   "id": "m026",
   "t": "t",
+  "cat": "calcul",
   "q": "Quel est le double de 365 ? (nombre seulement)",
   "a": [
    "730"
@@ -286,6 +312,7 @@
  {
   "id": "m027",
   "t": "t",
+  "cat": "calcul",
   "q": "Combien font 35 × 100 ? (nombre seulement)",
   "a": [
    "3500"
@@ -296,6 +323,7 @@
  {
   "id": "m028",
   "t": "t",
+  "cat": "calcul",
   "q": "Combien font 4 200 divisé par 10 ? (nombre seulement)",
   "a": [
    "420"
@@ -306,6 +334,7 @@
  {
   "id": "m029",
   "t": "t",
+  "cat": "calcul",
   "q": "Complète : 48 + … = 100 (nombre seulement)",
   "a": [
    "52"
@@ -316,6 +345,7 @@
  {
   "id": "m030",
   "t": "m",
+  "cat": "fractions",
   "q": "Une pizza est coupée en 8 parts égales. Tu en manges 3. Quelle fraction as-tu mangée ?",
   "c": [
    "3/8",
@@ -328,6 +358,7 @@
  {
   "id": "m031",
   "t": "m",
+  "cat": "fractions",
   "q": "Quelle fraction est égale à 1 entier ?",
   "c": [
    "4/4",
@@ -340,6 +371,7 @@
  {
   "id": "m032",
   "t": "t",
+  "cat": "fractions",
   "q": "Combien font 1/4 de 20 ? (nombre seulement)",
   "a": [
    "5"
@@ -350,6 +382,7 @@
  {
   "id": "m033",
   "t": "m",
+  "cat": "fractions",
   "q": "Quelle fraction est la plus grande ?",
   "c": [
    "1/2",
@@ -362,6 +395,7 @@
  {
   "id": "m034",
   "t": "m",
+  "cat": "fractions",
   "q": "Dans la fraction 3/5, que représente le 5 ?",
   "c": [
    "Le nombre de parts égales de l’entier",
@@ -374,6 +408,7 @@
  {
   "id": "m035",
   "t": "m",
+  "cat": "fractions",
   "q": "Dans la fraction 3/5, que représente le 3 ?",
   "c": [
    "Le nombre de parts prises",
@@ -386,6 +421,7 @@
  {
   "id": "m036",
   "t": "m",
+  "cat": "decimaux",
   "q": "Comment écrit-on 7/10 en nombre décimal ?",
   "c": [
    "0,7",
@@ -398,6 +434,7 @@
  {
   "id": "m037",
   "t": "t",
+  "cat": "decimaux",
   "q": "Écris 25/100 en nombre décimal.",
   "a": [
    "0,25"
@@ -408,6 +445,7 @@
  {
   "id": "m038",
   "t": "m",
+  "cat": "decimaux",
   "q": "Quel est le plus grand nombre décimal ?",
   "c": [
    "3,5",
@@ -420,6 +458,7 @@
  {
   "id": "m039",
   "t": "m",
+  "cat": "decimaux",
   "q": "Dans 12,34, quel est le chiffre des dixièmes ?",
   "c": [
    "3",
@@ -432,6 +471,7 @@
  {
   "id": "m040",
   "t": "m",
+  "cat": "decimaux",
   "q": "Dans 12,34, quel est le chiffre des centièmes ?",
   "c": [
    "4",
@@ -444,6 +484,7 @@
  {
   "id": "m041",
   "t": "t",
+  "cat": "decimaux",
   "q": "Combien y a-t-il de dixièmes dans 1 entier ? (nombre seulement)",
   "a": [
    "10"
@@ -454,6 +495,7 @@
  {
   "id": "m042",
   "t": "t",
+  "cat": "decimaux",
   "q": "Calcule : 2,5 + 1,5 (nombre seulement)",
   "a": [
    "4"
@@ -464,6 +506,7 @@
  {
   "id": "m043",
   "t": "m",
+  "cat": "decimaux",
   "q": "Quelle fraction est égale à 0,5 ?",
   "c": [
    "5/10",
@@ -476,6 +519,7 @@
  {
   "id": "m044",
   "t": "t",
+  "cat": "decimaux",
   "q": "Un stylo coûte 1,20 €. Tu paies avec 2 €. Combien d’euros te rend-on ? (nombre seulement)",
   "a": [
    "0,8",
@@ -487,6 +531,7 @@
  {
   "id": "m045",
   "t": "m",
+  "cat": "grandeurs",
   "q": "1 km =",
   "c": [
    "1 000 m",
@@ -499,6 +544,7 @@
  {
   "id": "m046",
   "t": "t",
+  "cat": "grandeurs",
   "q": "1 kg = … g (nombre seulement)",
   "a": [
    "1000"
@@ -509,6 +555,7 @@
  {
   "id": "m047",
   "t": "t",
+  "cat": "grandeurs",
   "q": "3 m = … cm (nombre seulement)",
   "a": [
    "300"
@@ -519,6 +566,7 @@
  {
   "id": "m048",
   "t": "m",
+  "cat": "grandeurs",
   "q": "1 L =",
   "c": [
    "100 cL",
@@ -531,6 +579,7 @@
  {
   "id": "m049",
   "t": "t",
+  "cat": "grandeurs",
   "q": "2 h 15 min = … minutes (nombre seulement)",
   "a": [
    "135"
@@ -541,6 +590,7 @@
  {
   "id": "m050",
   "t": "t",
+  "cat": "grandeurs",
   "q": "Combien de millimètres dans 1 cm ? (nombre seulement)",
   "a": [
    "10"
@@ -551,6 +601,7 @@
  {
   "id": "m051",
   "t": "m",
+  "cat": "grandeurs",
   "q": "Il est 14 h 50. Quelle heure sera-t-il dans 25 minutes ?",
   "c": [
    "15 h 15",
@@ -563,6 +614,7 @@
  {
   "id": "m052",
   "t": "m",
+  "cat": "grandeurs",
   "q": "Un film dure de 9 h 30 à 11 h 10. Quelle est sa durée ?",
   "c": [
    "1 h 40 min",
@@ -575,6 +627,7 @@
  {
   "id": "m053",
   "t": "t",
+  "cat": "geometrie",
   "q": "Quel est le périmètre d’un carré de 7 cm de côté ? (nombre seulement, en cm)",
   "a": [
    "28"
@@ -585,6 +638,7 @@
  {
   "id": "m054",
   "t": "t",
+  "cat": "geometrie",
   "q": "Quel est le périmètre d’un rectangle de 8 cm de longueur et 5 cm de largeur ? (nombre seulement, en cm)",
   "a": [
    "26"
@@ -595,6 +649,7 @@
  {
   "id": "m055",
   "t": "m",
+  "cat": "geometrie",
   "q": "Combien de côtés a un hexagone ?",
   "c": [
    "6",
@@ -607,6 +662,7 @@
  {
   "id": "m056",
   "t": "t",
+  "cat": "geometrie",
   "q": "Combien de côtés a un octogone ? (nombre seulement)",
   "a": [
    "8"
@@ -617,6 +673,7 @@
  {
   "id": "m057",
   "t": "m",
+  "cat": "geometrie",
   "q": "Deux droites perpendiculaires se coupent en formant…",
   "c": [
    "Un angle droit",
@@ -629,6 +686,7 @@
  {
   "id": "m058",
   "t": "m",
+  "cat": "geometrie",
   "q": "Deux droites parallèles…",
   "c": [
    "Ne se coupent jamais",
@@ -641,6 +699,7 @@
  {
   "id": "m059",
   "t": "m",
+  "cat": "geometrie",
   "q": "Combien d’angles droits a un rectangle ?",
   "c": [
    "4",
@@ -653,6 +712,7 @@
  {
   "id": "m060",
   "t": "m",
+  "cat": "geometrie",
   "q": "Un triangle qui a ses 3 côtés de même longueur est…",
   "c": [
    "Équilatéral",
@@ -665,6 +725,7 @@
  {
   "id": "m061",
   "t": "m",
+  "cat": "geometrie",
   "q": "Un triangle qui a un angle droit est…",
   "c": [
    "Rectangle",
@@ -677,6 +738,7 @@
  {
   "id": "m062",
   "t": "t",
+  "cat": "geometrie",
   "q": "Un rectangle est recouvert de carreaux : 4 carreaux de long et 3 carreaux de large. Combien de carreaux ? (nombre seulement)",
   "a": [
    "12"
@@ -687,6 +749,7 @@
  {
   "id": "m063",
   "t": "m",
+  "cat": "geometrie",
   "q": "Quel outil sert à vérifier un angle droit ?",
   "c": [
    "L’équerre",
@@ -699,6 +762,7 @@
  {
   "id": "m064",
   "t": "m",
+  "cat": "geometrie",
   "q": "Quel outil sert à tracer un cercle ?",
   "c": [
    "Le compas",
@@ -711,6 +775,7 @@
  {
   "id": "m065",
   "t": "t",
+  "cat": "problemes",
   "q": "Tom a 36 billes. Il les range par sacs de 9 billes. Combien de sacs remplit-il ? (nombre seulement)",
   "a": [
    "4"
@@ -721,6 +786,7 @@
  {
   "id": "m066",
   "t": "t",
+  "cat": "problemes",
   "q": "Un cahier coûte 3 €. Combien coûtent 7 cahiers ? (nombre seulement, en euros)",
   "a": [
    "21"
@@ -731,6 +797,7 @@
  {
   "id": "m067",
   "t": "t",
+  "cat": "problemes",
   "q": "Léa a 125 images. Elle en donne 48. Combien lui en reste-t-il ? (nombre seulement)",
   "a": [
    "77"
@@ -741,6 +808,7 @@
  {
   "id": "m068",
   "t": "t",
+  "cat": "problemes",
   "q": "Un train a 8 wagons de 62 places chacun. Combien de places en tout ? (nombre seulement)",
   "a": [
    "496"
@@ -751,6 +819,7 @@
  {
   "id": "m069",
   "t": "m",
+  "cat": "problemes",
   "q": "Papa a 50 €. Il achète 2 livres à 12 € chacun. Combien lui reste-t-il ?",
   "c": [
    "26 €",
@@ -763,6 +832,7 @@
  {
   "id": "m070",
   "t": "m",
+  "cat": "problemes",
   "q": "Un jardinier plante 5 rangées de 12 fleurs. Combien de fleurs en tout ?",
   "c": [
    "60",

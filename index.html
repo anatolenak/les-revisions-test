@@ -38,7 +38,7 @@
   <div class="avs" id="avs"></div>
   <div class="row"><button class="p" data-action="createProfile">Créer</button><button class="s" data-action="goProfiles">Annuler</button></div></div></div>
 
-<!-- MENU PRINCIPAL -->
+<!-- MENU DE DÉPART : Niveau scolaire / Langue -->
 <div id="v-home" class="hidden">
   <img class="hero" src="assets/hero.jpg" alt="Les révisions d'Anatole">
   <div class="card">
@@ -52,15 +52,39 @@
     </div>
     <p class="sub flat" id="hDay"></p>
   </div>
-  <div class="card"><h2>🎯 Choisis ton niveau</h2><div id="lvlist"></div>
+  <div class="card"><h2>🎯 Que veux-tu réviser ?</h2><div id="seclist"></div>
     <div class="row"><button class="s grow" data-action="showBadges">🏅 Badges</button><button class="s grow" data-action="showRewards">🎁 Récompenses</button></div></div>
   <div class="card"><h2>📈 Dernières parties</h2><div id="hHist"></div></div>
 </div>
 
-<!-- NIVEAU -->
+<!-- SECTION : liste des niveaux -->
+<div id="v-section" class="hidden">
+  <div class="card"><div class="row between"><h1 id="secTitle"></h1><button class="s" data-action="goHome">⬅ Menu</button></div>
+  <p class="sub" id="secSub"></p><div id="levelList"></div></div>
+</div>
+
+<!-- NIVEAU : liste des matières -->
 <div id="v-level" class="hidden">
-  <div class="card"><div class="row between"><h1 id="lvTitle"></h1><button class="s" data-action="goHome">⬅ Menu</button></div>
+  <div class="card"><div class="row between"><h1 id="lvTitle"></h1><button class="s" data-action="goSectionBack">⬅ Retour</button></div>
   <p class="sub" id="lvSub"></p><div id="deckList"></div></div>
+</div>
+
+<!-- MATIÈRE : catégories -->
+<div id="v-deck" class="hidden">
+  <div class="card"><div class="row between"><h1 id="dkTitle"></h1><button class="s" data-action="goLevelBack">⬅ Retour</button></div>
+  <p class="sub" id="dkSub"></p>
+  <div class="prog"><div id="dkBar"></div></div><small class="sub" id="dkProg"></small>
+  <div id="dkDash"></div>
+  <h2 class="mt">🎲 Tout mélanger</h2><div id="dkSessions"></div></div>
+  <div class="card"><h2>📂 Par catégorie</h2><div id="catList"></div></div>
+</div>
+
+<!-- TABLEAU DE BORD -->
+<div id="v-dash" class="hidden">
+  <div class="card"><div class="row between"><h1 id="dTitle"></h1><button class="s" data-action="goDeckBack">⬅ Retour</button></div>
+  <p class="sub" id="dSub"></p><div class="legend" id="dLegend"></div><div id="dGroups"></div>
+  <button class="p full" data-action="startWeak">🎯 Réviser mes points faibles</button>
+  <p class="sub small">Touche une case pour t'entraîner sur cet élément.</p></div>
 </div>
 
 <!-- QUIZ -->
@@ -77,7 +101,7 @@
 
 <div id="v-end" class="hidden"><div class="card center"><div class="bigemoji" id="eEmoji"></div><h1 id="eTitle"></h1>
   <p class="score" id="eScore"></p><p id="ePts"></p><div id="eNew"></div>
-  <button class="p full" data-action="goLevelBack">Continuer</button></div></div>
+  <button class="p full" data-action="goDeckBack">Continuer</button></div></div>
 
 <div id="v-badges" class="hidden"><div class="card"><h1>🏅 Badges</h1><p class="sub" id="bSub"></p><div class="badges" id="bList"></div>
   <button class="s full" data-action="goHome">Retour</button></div></div>
@@ -95,5 +119,12 @@
 
 <footer class="foot" id="foot"></footer>
 </div>
+<script>
+if (location.protocol === 'file:') {
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelector('.app').innerHTML = '<div class="card"><h1>Ouvre l\'app via un serveur</h1><p>Ce fichier ne peut pas s\'exécuter par double-clic. Publie le dossier en ligne, ou lance <code>python -m http.server 8080</code> dans le dossier puis ouvre http://localhost:8080</p></div>';
+  });
+}
+</script>
 <script type="module" src="js/main.js"></script>
 </body></html>

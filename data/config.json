@@ -1,7 +1,7 @@
 {
- "version": "1.1.0",
+ "version": "1.1.2",
  "name": "Les révisions d'Anatole",
- "news": "Nouveau menu (Niveau scolaire / Langue), catégories de maths et tableau de bord du khmer !",
+ "news": "Khmer : prononciations de l'école khmère de Paris et exercices d'écriture (tracer au doigt) !",
  "storageKey": "quizHistoire6e",
  "scoring": {
   "mcq": 10,
@@ -196,14 +196,15 @@
    "level": "khmer",
    "icon": "ក",
    "name": "Alphabet et chiffres",
-   "desc": "Consonnes, voyelles, chiffres et règles de l'écriture",
+   "desc": "Consonnes, voyelles, chiffres, écriture au doigt et règles",
    "files": [
     "khmer.json",
     "khmer-2.json",
-    "khmer-chiffres.json"
+    "khmer-chiffres.json",
+    "khmer-trace.json"
    ],
    "dashboard": "khmer.json",
-   "typedHint": "Écris ta réponse",
+   "typedHint": "Écris simplement, sans accents (ex : kha)",
    "categories": [
     {
      "id": "consonnes",
@@ -219,6 +220,11 @@
      "id": "chiffres",
      "icon": "🔢",
      "name": "Chiffres"
+    },
+    {
+     "id": "trace",
+     "icon": "✍️",
+     "name": "Écriture : tracer au doigt"
     },
     {
      "id": "ecriture",

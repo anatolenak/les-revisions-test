@@ -2,7 +2,8 @@
 """Vérifie la cohérence des données avant publication.
 Usage : python tools/validate.py                 -> contrôle
         python tools/validate.py --update-lock   -> enregistre les nouveaux identifiants de questions
-        python tools/validate.py --stats         -> affiche le nombre de questions par matière et catégorie
+        python tools/validate.py --stats         -> nombre de questions par matière et catégorie
+Types de questions : m (choix multiple), t (saisie), w (tracé au doigt)
 """
 import json, sys, pathlib
 
@@ -44,7 +45,7 @@ for d in cfg['decks']:
             ref = f"{f} #{i+1} ({q.get('id','?')})"
             if not q.get('id'): err(f"{ref} : identifiant manquant"); continue
             all_ids.append(q['id'])
-            if q.get('t') not in ('m', 't'): err(f"{ref} : « t » doit valoir 'm' (choix) ou 't' (saisie)")
+            if q.get('t') not in ('m', 't', 'w'): err(f"{ref} : « t » doit valoir 'm' (choix), 't' (saisie) ou 'w' (tracé)")
             if not q.get('q'): err(f"{ref} : énoncé vide")
             if not q.get('why'): warn(f"{ref} : explication « why » manquante")
             if q.get('t') == 'm':
@@ -54,6 +55,7 @@ for d in cfg['decks']:
             if q.get('t') == 't':
                 if not q.get('a'): err(f"{ref} : liste de réponses acceptées « a » manquante")
                 if not q.get('show'): err(f"{ref} : réponse affichée « show » manquante")
+            if q.get('t') == 'w' and not q.get('big'): err(f"{ref} : « big » (caractère à tracer) manquant")
             if cats:
                 if not q.get('cat'): warn(f"{ref} : sans catégorie (absente des sous-menus)")
                 elif q['cat'] not in cats: err(f"{ref} : catégorie inconnue « {q['cat']} »")
@@ -67,7 +69,6 @@ for d in cfg['decks']:
 
 dups = {i for i in all_ids if all_ids.count(i) > 1}
 if dups: err("identifiants de questions en double : " + ", ".join(sorted(dups)))
-
 retired = set(lock.get('retired', []))
 missing = [i for i in lock['ids'] if i not in all_ids and i not in retired]
 if missing: err("identifiants supprimés ou renommés (la progression serait perdue) : " + ", ".join(missing[:15]) + (" …" if len(missing) > 15 else ""))

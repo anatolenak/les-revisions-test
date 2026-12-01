@@ -1,5 +1,6 @@
 // Interface : affichage des écrans et gestion des actions (délégation d'événements via data-action).
 // Navigation : Accueil → Section (Niveau scolaire / Langue) → Niveau → Matière (catégories) → Quiz / Tableau de bord
+// Types de questions : m (choix multiple) · t (saisie) · w (tracé au doigt, auto-évaluation)
 import { app, deckQs, catQs } from './config.js';
 import * as store from './store.js';
 import { DB, me, save, today, dayDiff } from './store.js';
@@ -22,6 +23,7 @@ const decksOfLevel = id => app.cfg.decks.filter(d => d.level === id);
 const questionsOfLevel = id => decksOfLevel(id).flatMap(d => deckQs(d.id));
 const questionsOfSection = s => s.levels.flatMap(questionsOfLevel);
 const progressTxt = (p, qs) => done(p, qs) + ' / ' + qs.length + ' questions réussies';
+const noTrace = qs => qs.filter(q => q.t !== 'w');   // les exercices de tracé ne sont proposés que dans leur catégorie
 
 /* ---------- utilitaires d'écran ---------- */
 function show(id) {
@@ -128,7 +130,7 @@ const goDeckBack = () => ctx.deck ? showDeck(ctx.deck) : goHome();
 
 /* ---------- tableau de bord ---------- */
 function showDash(deckId) {
-  const p = me(), d = deckOf(deckId), dash = app.dashboards[deckId]; ctx.deck = deckId;
+  const p = me(), dash = app.dashboards[deckId]; ctx.deck = deckId;
   $('dTitle').textContent = '📊 ' + (dash.title || 'Tableau de bord');
   const all = dash.groups.flatMap(g => groupLevels(p, deckId, g));
   $('dSub').textContent = all.filter(x => x.level === 4).length + ' / ' + all.length + ' éléments maîtrisés';
@@ -149,13 +151,13 @@ function startPool(deckId, pool, n, cat) {
   show('v-quiz'); render();
 }
 function startQuiz(deckId, n, catId) {
-  startPool(deckId, catId ? catQs(deckId, catId) : deckQs(deckId), n, catId);
+  startPool(deckId, catId ? catQs(deckId, catId) : noTrace(deckQs(deckId)), n, catId);
 }
 function startWeak() {
   const p = me(), deckId = ctx.deck, dash = app.dashboards[deckId];
   const st = skillStats(p, deckId), weak = new Set();
   dash.groups.forEach(g => g.items.forEach(it => { if (masteryLevel(st[it.g]) < 3) weak.add(it.g); }));
-  const pool = deckQs(deckId).filter(q => skillsOf(q).some(s => weak.has(s)));
+  const pool = noTrace(deckQs(deckId)).filter(q => skillsOf(q).some(s => weak.has(s)));
   if (pool.length < 3) return toast('Bravo, tout est déjà bien maîtrisé ! 🎉');
   startPool(deckId, pool, 10, null);
 }
@@ -166,6 +168,7 @@ function practiceSkill(deckId, skill) {
 }
 function quitQuiz() { if (confirm('Quitter ? La partie ne sera pas comptée.')) goDeckBack(); }
 const curQ = () => S.qs[S.pos];
+const typeLabel = t => t === 'm' ? 'Choix multiple' : t === 'w' ? 'À tracer' : 'À écrire';
 
 function render() {
   S.answered = false;
@@ -174,10 +177,10 @@ function render() {
   $('fill').style.width = (S.pos / S.n * 100) + '%';
   $('count').textContent = (S.pos + 1) + ' / ' + S.n;
   $('qPts').textContent = '⭐ ' + S.pts + '  ';
-  $('qTag').textContent = dk.icon + ' ' + dk.name + (cat ? ' · ' + cat.name : '') + ' · ' + (q.t === 'm' ? 'Choix multiple' : 'À écrire');
-  $('combo').textContent = S.combo >= 2 ? '🔥 Combo x' + S.combo : (q.t === 'm' ? 'Choisis la bonne réponse' : (dk.typedHint || 'Écris ta réponse'));
+  $('qTag').textContent = dk.icon + ' ' + dk.name + (cat ? ' · ' + cat.name : '') + ' · ' + typeLabel(q.t);
+  $('combo').textContent = S.combo >= 2 ? '🔥 Combo x' + S.combo : (q.t === 'm' ? 'Choisis la bonne réponse' : q.t === 'w' ? 'Trace avec ton doigt' : (dk.typedHint || 'Écris ta réponse'));
   const g = $('glyph');
-  if (q.big) { g.textContent = q.big; g.classList.remove('hidden'); } else g.classList.add('hidden');
+  if (q.big && q.t !== 'w') { g.textContent = q.big; g.classList.remove('hidden'); } else g.classList.add('hidden');
   $('fb').style.display = 'none'; $('next').classList.add('hidden');
   const mc = $('mcq'); mc.innerHTML = '';
   if (q.t === 'm') {
@@ -188,6 +191,8 @@ function render() {
       b.dataset.ok = o.ok ? '1' : '0'; b.dataset.action = 'choose';
       mc.appendChild(b);
     });
+  } else if (q.t === 'w') {
+    renderTrace(q);
   } else {
     $('txt').classList.remove('hidden');
     const i = $('answer'); i.value = ''; i.disabled = false; i.className = 'answer';
@@ -238,6 +243,50 @@ function skip() {
   showFb('bad', '⏭️ Question passée. Réponse attendue : <strong>' + esc(q.show || q.c[0]) + '</strong><div class="why">' + esc(q.why) + '</div>');
 }
 function next() { audio.snd('click'); S.pos++; S.pos >= S.n ? finish() : render(); }
+
+/* ---------- exercice de tracé (type « w ») ---------- */
+const KH_FONT = '"Khmer Sangam MN","Noto Sans Khmer","Leelawadee UI","Khmer UI",serif';
+let T = null;
+function renderTrace(q) {
+  $('txt').classList.add('hidden'); $('check').classList.add('hidden'); $('skip').classList.add('hidden');
+  const wrap = document.createElement('div'); wrap.className = 'trace';
+  wrap.innerHTML = '<canvas id="tc" width="320" height="320"></canvas>' +
+    '<div class="row center"><button class="s" data-action="traceClear">🧽 Effacer</button><button class="s" data-action="traceGuide">👁 Modèle</button></div>' +
+    '<p class="sub small center">Trace avec ton doigt, puis dis honnêtement si c\'est réussi.</p>' +
+    '<div class="row" id="traceBtns"><button class="p grow" data-action="traceOk">✅ Je l\'ai réussi</button><button class="s grow" data-action="traceKo">🔁 À revoir</button></div>';
+  $('mcq').appendChild(wrap);
+  const cv = $('tc');
+  T = { q, guide: true, strokes: [], cur: null, cv, c: cv.getContext('2d') };
+  const pt = e => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * cv.width / r.width, y: (e.clientY - r.top) * cv.height / r.height }; };
+  cv.addEventListener('pointerdown', e => { if (S.answered) return; e.preventDefault(); if (cv.setPointerCapture) cv.setPointerCapture(e.pointerId); T.cur = [pt(e)]; T.strokes.push(T.cur); paintTrace(); });
+  cv.addEventListener('pointermove', e => { if (!T.cur) return; e.preventDefault(); T.cur.push(pt(e)); paintTrace(); });
+  const end = () => { T.cur = null; };
+  cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+  paintTrace();
+}
+function paintTrace() {
+  const { c, q, strokes, guide } = T, W = 320;
+  c.clearRect(0, 0, W, W); c.fillStyle = '#ffffff'; c.fillRect(0, 0, W, W);
+  c.strokeStyle = '#e3eaee'; c.lineWidth = 1; c.beginPath();
+  c.moveTo(W / 2, 8); c.lineTo(W / 2, W - 8); c.moveTo(8, W / 2); c.lineTo(W - 8, W / 2); c.stroke();
+  if (guide) {
+    c.font = (q.big.length > 1 ? 150 : 220) + 'px ' + KH_FONT; c.fillStyle = 'rgba(0,0,0,0.13)';
+    c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(q.big, W / 2, W / 2 + 10);
+  }
+  c.strokeStyle = '#1f7a8c'; c.fillStyle = '#1f7a8c'; c.lineWidth = 10; c.lineCap = 'round'; c.lineJoin = 'round';
+  strokes.forEach(s => {
+    if (s.length === 1) { c.beginPath(); c.arc(s[0].x, s[0].y, 5, 0, 7); c.fill(); return; }
+    c.beginPath(); s.forEach((p, i) => i ? c.lineTo(p.x, p.y) : c.moveTo(p.x, p.y)); c.stroke();
+  });
+}
+function traceDone(ok) {
+  if (S.answered) return;
+  if (ok && !T.strokes.length) return toast('Trace d\'abord le caractère ✍️');
+  S.answered = true; const q = curQ();
+  stat(q, ok); const m = award(q, ok);
+  T.guide = true; paintTrace(); $('traceBtns').classList.add('hidden');
+  showFb(ok ? 'good' : 'bad', (ok ? m : '🔁 On le refera plus tard. Modèle : <strong class="kh">' + esc(q.big) + '</strong>') + '<div class="why">' + esc(q.why) + '</div>');
+}
 
 function finish() {
   const p = me(), t = today(), sc = app.cfg.scoring;
@@ -331,6 +380,10 @@ const actions = {
   practiceSkill: el => practiceSkill(el.dataset.deck, el.dataset.skill),
   startQuiz: el => startQuiz(el.dataset.deck, +el.dataset.n, el.dataset.cat || null),
   choose: el => choose(el),
+  traceClear: () => { if (T && !S.answered) { T.strokes = []; paintTrace(); } },
+  traceGuide: () => { if (T && !S.answered) { T.guide = !T.guide; paintTrace(); } },
+  traceOk: () => traceDone(true),
+  traceKo: () => traceDone(false),
   claim: el => claim(el.dataset.id),
   delReward: el => { const p = me(); p.rewards = p.rewards.filter(z => z.id !== el.dataset.id); save(); showRewards(); },
   pickFile: () => $('impFile').click(),
@@ -341,6 +394,9 @@ const actions = {
 };
 
 export function init() {
+  const st = document.createElement('style');   // style de la zone de tracé (évite de toucher à style.css)
+  st.textContent = '.trace canvas{display:block;width:100%;max-width:320px;aspect-ratio:1/1;margin:8px auto;border:2px dashed #cfd8dc;border-radius:16px;background:#fff;touch-action:none}.trace .row.center{justify-content:center}.center{text-align:center}';
+  (document.head || document.body).appendChild(st);
   document.addEventListener('click', e => {
     const el = e.target.closest('[data-action]');
     if (el && actions[el.dataset.action] && !el.disabled) actions[el.dataset.action](el);

@@ -37,19 +37,21 @@
   "q": "Écris le nom khmer de ce chiffre (en lettres latines) : ",
   "big": "០",
   "a": [
+   "sô:n",
    "soun",
    "saun",
-   "sun"
+   "sun",
+   "son"
   ],
-  "show": "soun",
-  "why": "០ (0) se dit « soun »."
+  "show": "sô:n",
+  "why": "០ (0) se dit « sô:n »."
  },
  {
   "id": "k147",
   "t": "m",
   "cat": "chiffres",
   "skill": "០",
-  "q": "Quel chiffre khmer se dit « soun » ?",
+  "q": "Quel chiffre khmer se dit « sô:n » ?",
   "c": [
    "០",
    "២",
@@ -57,7 +59,7 @@
    "៤"
   ],
   "kh": 1,
-  "why": "« soun » est le chiffre ០ (0)."
+  "why": "« sô:n » est le chiffre ០ (0)."
  },
  {
   "id": "k148",
@@ -97,19 +99,21 @@
   "q": "Écris le nom khmer de ce chiffre (en lettres latines) : ",
   "big": "១",
   "a": [
+   "mou:œy",
    "muoy",
    "mouy",
-   "muy"
+   "muy",
+   "mouoey"
   ],
-  "show": "muoy",
-  "why": "១ (1) se dit « muoy »."
+  "show": "mou:œy",
+  "why": "១ (1) se dit « mou:œy »."
  },
  {
   "id": "k151",
   "t": "m",
   "cat": "chiffres",
   "skill": "១",
-  "q": "Quel chiffre khmer se dit « muoy » ?",
+  "q": "Quel chiffre khmer se dit « mou:œy » ?",
   "c": [
    "១",
    "៧",
@@ -117,7 +121,7 @@
    "៩"
   ],
   "kh": 1,
-  "why": "« muoy » est le chiffre ១ (1)."
+  "why": "« mou:œy » est le chiffre ១ (1)."
  },
  {
   "id": "k152",
@@ -157,19 +161,20 @@
   "q": "Écris le nom khmer de ce chiffre (en lettres latines) : ",
   "big": "២",
   "a": [
+   "pi:",
+   "pi",
    "pii",
-   "pir",
-   "pi"
+   "pir"
   ],
-  "show": "pii",
-  "why": "២ (2) se dit « pii »."
+  "show": "pi:",
+  "why": "២ (2) se dit « pi: »."
  },
  {
   "id": "k155",
   "t": "m",
   "cat": "chiffres",
   "skill": "២",
-  "q": "Quel chiffre khmer se dit « pii » ?",
+  "q": "Quel chiffre khmer se dit « pi: » ?",
   "c": [
    "២",
    "៣",
@@ -177,7 +182,7 @@
    "៥"
   ],
   "kh": 1,
-  "why": "« pii » est le chiffre ២ (2)."
+  "why": "« pi: » est le chiffre ២ (2)."
  },
  {
   "id": "k156",
@@ -217,19 +222,20 @@
   "q": "Écris le nom khmer de ce chiffre (en lettres latines) : ",
   "big": "៣",
   "a": [
+   "bèy",
    "bei",
    "bey",
    "bay"
   ],
-  "show": "bei",
-  "why": "៣ (3) se dit « bei »."
+  "show": "bèy",
+  "why": "៣ (3) se dit « bèy »."
  },
  {
   "id": "k159",
   "t": "m",
   "cat": "chiffres",
   "skill": "៣",
-  "q": "Quel chiffre khmer se dit « bei » ?",
+  "q": "Quel chiffre khmer se dit « bèy » ?",
   "c": [
    "៣",
    "៨",
@@ -237,7 +243,7 @@
    "០"
   ],
   "kh": 1,
-  "why": "« bei » est le chiffre ៣ (3)."
+  "why": "« bèy » est le chiffre ៣ (3)."
  },
  {
   "id": "k160",
@@ -277,19 +283,21 @@
   "q": "Écris le nom khmer de ce chiffre (en lettres latines) : ",
   "big": "៤",
   "a": [
+   "bou:œn",
    "buon",
    "buen",
-   "buan"
+   "buan",
+   "bouoen"
   ],
-  "show": "buon",
-  "why": "៤ (4) se dit « buon »."
+  "show": "bou:œn",
+  "why": "៤ (4) se dit « bou:œn »."
  },
  {
   "id": "k163",
   "t": "m",
   "cat": "chiffres",
   "skill": "៤",
-  "q": "Quel chiffre khmer se dit « buon » ?",
+  "q": "Quel chiffre khmer se dit « bou:œn » ?",
   "c": [
    "៤",
    "៣",
@@ -297,7 +305,7 @@
    "៦"
   ],
   "kh": 1,
-  "why": "« buon » est le chiffre ៤ (4)."
+  "why": "« bou:œn » est le chiffre ៤ (4)."
  },
  {
   "id": "k164",
@@ -395,18 +403,20 @@
   "q": "Écris le nom khmer de ce chiffre (en lettres latines) : ",
   "big": "៦",
   "a": [
+   "pram mou:œy",
    "pram muoy",
-   "pram mouy"
+   "pram mouy",
+   "pram mouoey"
   ],
-  "show": "pram muoy",
-  "why": "៦ (6) se dit « pram muoy »."
+  "show": "pram mou:œy",
+  "why": "៦ (6) se dit « pram mou:œy »."
  },
  {
   "id": "k171",
   "t": "m",
   "cat": "chiffres",
   "skill": "៦",
-  "q": "Quel chiffre khmer se dit « pram muoy » ?",
+  "q": "Quel chiffre khmer se dit « pram mou:œy » ?",
   "c": [
    "៦",
    "៤",
@@ -414,7 +424,7 @@
    "៧"
   ],
   "kh": 1,
-  "why": "« pram muoy » est le chiffre ៦ (6)."
+  "why": "« pram mou:œy » est le chiffre ៦ (6)."
  },
  {
   "id": "k172",
@@ -454,19 +464,20 @@
   "q": "Écris le nom khmer de ce chiffre (en lettres latines) : ",
   "big": "៧",
   "a": [
+   "pram pi:",
+   "pram pi",
    "pram pii",
-   "pram pir",
-   "pram pi"
+   "pram pir"
   ],
-  "show": "pram pii",
-  "why": "៧ (7) se dit « pram pii »."
+  "show": "pram pi:",
+  "why": "៧ (7) se dit « pram pi: »."
  },
  {
   "id": "k175",
   "t": "m",
   "cat": "chiffres",
   "skill": "៧",
-  "q": "Quel chiffre khmer se dit « pram pii » ?",
+  "q": "Quel chiffre khmer se dit « pram pi: » ?",
   "c": [
    "៧",
    "០",
@@ -474,7 +485,7 @@
    "២"
   ],
   "kh": 1,
-  "why": "« pram pii » est le chiffre ៧ (7)."
+  "why": "« pram pi: » est le chiffre ៧ (7)."
  },
  {
   "id": "k176",
@@ -514,19 +525,20 @@
   "q": "Écris le nom khmer de ce chiffre (en lettres latines) : ",
   "big": "៨",
   "a": [
+   "pram bèy",
    "pram bei",
    "pram bey",
    "pram bay"
   ],
-  "show": "pram bei",
-  "why": "៨ (8) se dit « pram bei »."
+  "show": "pram bèy",
+  "why": "៨ (8) se dit « pram bèy »."
  },
  {
   "id": "k179",
   "t": "m",
   "cat": "chiffres",
   "skill": "៨",
-  "q": "Quel chiffre khmer se dit « pram bei » ?",
+  "q": "Quel chiffre khmer se dit « pram bèy » ?",
   "c": [
    "៨",
    "៥",
@@ -534,7 +546,7 @@
    "៧"
   ],
   "kh": 1,
-  "why": "« pram bei » est le chiffre ៨ (8)."
+  "why": "« pram bèy » est le chiffre ៨ (8)."
  },
  {
   "id": "k180",
@@ -574,19 +586,21 @@
   "q": "Écris le nom khmer de ce chiffre (en lettres latines) : ",
   "big": "៩",
   "a": [
+   "pram bou:œn",
    "pram buon",
    "pram buen",
-   "pram buan"
+   "pram buan",
+   "pram bouoen"
   ],
-  "show": "pram buon",
-  "why": "៩ (9) se dit « pram buon »."
+  "show": "pram bou:œn",
+  "why": "៩ (9) se dit « pram bou:œn »."
  },
  {
   "id": "k183",
   "t": "m",
   "cat": "chiffres",
   "skill": "៩",
-  "q": "Quel chiffre khmer se dit « pram buon » ?",
+  "q": "Quel chiffre khmer se dit « pram bou:œn » ?",
   "c": [
    "៩",
    "១",
@@ -594,7 +608,7 @@
    "៣"
   ],
   "kh": 1,
-  "why": "« pram buon » est le chiffre ៩ (9)."
+  "why": "« pram bou:œn » est le chiffre ៩ (9)."
  },
  {
   "id": "k184",
@@ -620,11 +634,12 @@
   "cat": "chiffres",
   "q": "Comment se dit 10 en khmer ? (en lettres latines)",
   "a": [
+   "dâp",
    "dap",
    "dop"
   ],
-  "show": "dap",
-  "why": "10 se dit « dap » (ដប់)."
+  "show": "dâp",
+  "why": "10 se dit « dâp » (ដប់)."
  },
  {
   "id": "k186",

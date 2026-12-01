@@ -7,12 +7,12 @@
   "q": "Comment se prononce cette consonne khmère ?",
   "big": "ខ",
   "c": [
-   "kha",
-   "chha",
-   "tha",
-   "pha"
+   "kʰâ:",
+   "kʰò:",
+   "kâ:",
+   "kò:"
   ],
-  "why": "ខ se lit « kha » et appartient à la 1re série (voyelle inhérente « a »)."
+  "why": "ខ se lit « kʰâ: » (série légère (â))."
  },
  {
   "id": "k067",
@@ -22,12 +22,12 @@
   "q": "Comment se prononce cette consonne khmère ?",
   "big": "ឃ",
   "c": [
-   "kho",
-   "chho",
-   "tho",
-   "pho"
+   "kʰò:",
+   "kʰâ:",
+   "kâ:",
+   "kò:"
   ],
-  "why": "ឃ se lit « kho » et appartient à la 2e série (voyelle inhérente « o »)."
+  "why": "ឃ se lit « kʰò: » (série lourde (ô))."
  },
  {
   "id": "k068",
@@ -37,12 +37,12 @@
   "q": "Comment se prononce cette consonne khmère ?",
   "big": "ជ",
   "c": [
-   "cho",
-   "do",
-   "to",
-   "po"
+   "tyò:",
+   "tyâ:",
+   "tʰò:",
+   "tâ:"
   ],
-  "why": "ជ se lit « cho » et appartient à la 2e série (voyelle inhérente « o »)."
+  "why": "ជ se lit « tyò: » (série lourde (ô))."
  },
  {
   "id": "k069",
@@ -52,12 +52,12 @@
   "q": "Comment se prononce cette consonne khmère ?",
   "big": "ញ",
   "c": [
-   "nho",
-   "na",
-   "no",
-   "mo"
+   "ñò:",
+   "lò:",
+   "tʰò:",
+   "â:"
   ],
-  "why": "ញ se lit « nho » et appartient à la 2e série (voyelle inhérente « o »)."
+  "why": "ញ se lit « ñò: » (série lourde (ô))."
  },
  {
   "id": "k070",
@@ -67,12 +67,12 @@
   "q": "Comment se prononce cette consonne khmère ?",
   "big": "ឋ",
   "c": [
-   "tha",
-   "pha",
-   "ro",
-   "la"
+   "tʰâ:",
+   "tʰò:",
+   "tchʰò:",
+   "tyâ:"
   ],
-  "why": "ឋ se lit « tha » et appartient à la 1re série (voyelle inhérente « a »)."
+  "why": "ឋ se lit « tʰâ: » (série légère (â))."
  },
  {
   "id": "k071",
@@ -82,12 +82,12 @@
   "q": "Comment se prononce cette consonne khmère ?",
   "big": "ឍ",
   "c": [
-   "tho",
-   "pho",
-   "vo",
-   "ka"
+   "tʰò:",
+   "tʰâ:",
+   "tò:",
+   "tchʰò:"
   ],
-  "why": "ឍ se lit « tho » et appartient à la 2e série (voyelle inhérente « o »)."
+  "why": "ឍ se lit « tʰò: » (série lourde (ô))."
  },
  {
   "id": "k072",
@@ -97,12 +97,12 @@
   "q": "Comment se prononce cette consonne khmère ?",
   "big": "ថ",
   "c": [
-   "tha",
-   "pha",
-   "ro",
-   "la"
+   "tʰâ:",
+   "tʰò:",
+   "tò:",
+   "tchʰò:"
   ],
-  "why": "ថ se lit « tha » et appartient à la 1re série (voyelle inhérente « a »)."
+  "why": "ថ se lit « tʰâ: » (série légère (â))."
  },
  {
   "id": "k073",
@@ -112,12 +112,12 @@
   "q": "Comment se prononce cette consonne khmère ?",
   "big": "ទ",
   "c": [
-   "to",
-   "po",
-   "lo",
-   "a"
+   "tò:",
+   "tâ:",
+   "tyò:",
+   "tchʰò:"
   ],
-  "why": "ទ se lit « to » et appartient à la 2e série (voyelle inhérente « o »)."
+  "why": "ទ se lit « tò: » (série lourde (ô))."
  },
  {
   "id": "k074",
@@ -127,12 +127,12 @@
   "q": "Comment se prononce cette consonne khmère ?",
   "big": "ធ",
   "c": [
-   "tho",
-   "pho",
-   "vo",
-   "ka"
+   "tʰò:",
+   "tʰâ:",
+   "tyò:",
+   "tò:"
   ],
-  "why": "ធ se lit « tho » et appartient à la 2e série (voyelle inhérente « o »)."
+  "why": "ធ se lit « tʰò: » (série lourde (ô))."
  },
  {
   "id": "k075",
@@ -142,12 +142,12 @@
   "q": "Comment se prononce cette consonne khmère ?",
   "big": "ប",
   "c": [
-   "ba",
-   "yo",
-   "ha",
-   "ko"
+   "bâ:",
+   "tʰâ:",
+   "kò:",
+   "pʰâ:"
   ],
-  "why": "ប se lit « ba » et appartient à la 1re série (voyelle inhérente « a »)."
+  "why": "ប se lit « bâ: » (série légère (â))."
  },
  {
   "id": "k076",
@@ -157,12 +157,12 @@
   "q": "Comment se prononce cette consonne khmère ?",
   "big": "ម",
   "c": [
-   "mo",
-   "sa",
-   "kha",
-   "chha"
+   "mò:",
+   "tchʰâ:",
+   "yò:",
+   "tʰâ:"
   ],
-  "why": "ម se lit « mo » et appartient à la 2e série (voyelle inhérente « o »)."
+  "why": "ម se lit « mò: » (série lourde (ô))."
  },
  {
   "id": "k077",
@@ -172,12 +172,12 @@
   "q": "Comment se prononce cette consonne khmère ?",
   "big": "រ",
   "c": [
-   "ro",
-   "la",
-   "kho",
-   "chho"
+   "rò:",
+   "kʰâ:",
+   "bâ:",
+   "tchʰâ:"
   ],
-  "why": "រ se lit « ro » et appartient à la 2e série (voyelle inhérente « o »)."
+  "why": "រ se lit « rò: » (série lourde (ô))."
  },
  {
   "id": "k078",
@@ -187,12 +187,12 @@
   "q": "Comment se prononce cette consonne khmère ?",
   "big": "ហ",
   "c": [
-   "ha",
-   "ko",
-   "cho",
-   "do"
+   "Hâ:",
+   "mò:",
+   "dâ:",
+   "sâ:"
   ],
-  "why": "ហ se lit « ha » et appartient à la 1re série (voyelle inhérente « a »)."
+  "why": "ហ se lit « Hâ: » (série légère (â))."
  },
  {
   "id": "k079",
@@ -202,672 +202,672 @@
   "q": "Comment se prononce cette consonne khmère ?",
   "big": "អ",
   "c": [
-   "a",
-   "ngo",
-   "nho",
-   "na"
+   "â:",
+   "nò:",
+   "tyâ:",
+   "mò:"
   ],
-  "why": "អ se lit « a » et appartient à la 1re série (voyelle inhérente « a »)."
+  "why": "អ se lit « â: » (série légère (â))."
  },
  {
   "id": "k080",
   "t": "m",
   "cat": "consonnes",
   "skill": "ខ",
-  "q": "À quelle série appartient la consonne ខ (kha) ?",
+  "q": "À quelle série appartient la consonne ខ (kʰâ:) ?",
   "big": "ខ",
   "c": [
-   "1re série (voyelle inhérente « a »)",
-   "2e série (voyelle inhérente « o »)",
-   "Ni la 1re ni la 2e série",
-   "Aux deux séries à la fois"
+   "Série légère (â)",
+   "Série lourde (ô)",
+   "Ni légère ni lourde",
+   "Les deux séries à la fois"
   ],
-  "why": "ខ est une consonne de la 1re série (voyelle inhérente « a »)."
+  "why": "ខ est une consonne de la série légère (â)."
  },
  {
   "id": "k081",
   "t": "m",
   "cat": "consonnes",
   "skill": "គ",
-  "q": "À quelle série appartient la consonne គ (ko) ?",
+  "q": "À quelle série appartient la consonne គ (kò:) ?",
   "big": "គ",
   "c": [
-   "2e série (voyelle inhérente « o »)",
-   "1re série (voyelle inhérente « a »)",
-   "Ni la 1re ni la 2e série",
-   "Aux deux séries à la fois"
+   "Série lourde (ô)",
+   "Série légère (â)",
+   "Ni légère ni lourde",
+   "Les deux séries à la fois"
   ],
-  "why": "គ est une consonne de la 2e série (voyelle inhérente « o »)."
+  "why": "គ est une consonne de la série lourde (ô)."
  },
  {
   "id": "k082",
   "t": "m",
   "cat": "consonnes",
   "skill": "ឃ",
-  "q": "À quelle série appartient la consonne ឃ (kho) ?",
+  "q": "À quelle série appartient la consonne ឃ (kʰò:) ?",
   "big": "ឃ",
   "c": [
-   "2e série (voyelle inhérente « o »)",
-   "1re série (voyelle inhérente « a »)",
-   "Ni la 1re ni la 2e série",
-   "Aux deux séries à la fois"
+   "Série lourde (ô)",
+   "Série légère (â)",
+   "Ni légère ni lourde",
+   "Les deux séries à la fois"
   ],
-  "why": "ឃ est une consonne de la 2e série (voyelle inhérente « o »)."
+  "why": "ឃ est une consonne de la série lourde (ô)."
  },
  {
   "id": "k083",
   "t": "m",
   "cat": "consonnes",
   "skill": "ច",
-  "q": "À quelle série appartient la consonne ច (cha) ?",
+  "q": "À quelle série appartient la consonne ច (tyâ:) ?",
   "big": "ច",
   "c": [
-   "1re série (voyelle inhérente « a »)",
-   "2e série (voyelle inhérente « o »)",
-   "Ni la 1re ni la 2e série",
-   "Aux deux séries à la fois"
+   "Série légère (â)",
+   "Série lourde (ô)",
+   "Ni légère ni lourde",
+   "Les deux séries à la fois"
   ],
-  "why": "ច est une consonne de la 1re série (voyelle inhérente « a »)."
+  "why": "ច est une consonne de la série légère (â)."
  },
  {
   "id": "k084",
   "t": "m",
   "cat": "consonnes",
   "skill": "ឆ",
-  "q": "À quelle série appartient la consonne ឆ (chha) ?",
+  "q": "À quelle série appartient la consonne ឆ (tchʰâ:) ?",
   "big": "ឆ",
   "c": [
-   "1re série (voyelle inhérente « a »)",
-   "2e série (voyelle inhérente « o »)",
-   "Ni la 1re ni la 2e série",
-   "Aux deux séries à la fois"
+   "Série légère (â)",
+   "Série lourde (ô)",
+   "Ni légère ni lourde",
+   "Les deux séries à la fois"
   ],
-  "why": "ឆ est une consonne de la 1re série (voyelle inhérente « a »)."
+  "why": "ឆ est une consonne de la série légère (â)."
  },
  {
   "id": "k085",
   "t": "m",
   "cat": "consonnes",
   "skill": "ជ",
-  "q": "À quelle série appartient la consonne ជ (cho) ?",
+  "q": "À quelle série appartient la consonne ជ (tyò:) ?",
   "big": "ជ",
   "c": [
-   "2e série (voyelle inhérente « o »)",
-   "1re série (voyelle inhérente « a »)",
-   "Ni la 1re ni la 2e série",
-   "Aux deux séries à la fois"
+   "Série lourde (ô)",
+   "Série légère (â)",
+   "Ni légère ni lourde",
+   "Les deux séries à la fois"
   ],
-  "why": "ជ est une consonne de la 2e série (voyelle inhérente « o »)."
+  "why": "ជ est une consonne de la série lourde (ô)."
  },
  {
   "id": "k086",
   "t": "m",
   "cat": "consonnes",
   "skill": "ញ",
-  "q": "À quelle série appartient la consonne ញ (nho) ?",
+  "q": "À quelle série appartient la consonne ញ (ñò:) ?",
   "big": "ញ",
   "c": [
-   "2e série (voyelle inhérente « o »)",
-   "1re série (voyelle inhérente « a »)",
-   "Ni la 1re ni la 2e série",
-   "Aux deux séries à la fois"
+   "Série lourde (ô)",
+   "Série légère (â)",
+   "Ni légère ni lourde",
+   "Les deux séries à la fois"
   ],
-  "why": "ញ est une consonne de la 2e série (voyelle inhérente « o »)."
+  "why": "ញ est une consonne de la série lourde (ô)."
  },
  {
   "id": "k087",
   "t": "m",
   "cat": "consonnes",
   "skill": "ដ",
-  "q": "À quelle série appartient la consonne ដ (da) ?",
+  "q": "À quelle série appartient la consonne ដ (dâ:) ?",
   "big": "ដ",
   "c": [
-   "1re série (voyelle inhérente « a »)",
-   "2e série (voyelle inhérente « o »)",
-   "Ni la 1re ni la 2e série",
-   "Aux deux séries à la fois"
+   "Série légère (â)",
+   "Série lourde (ô)",
+   "Ni légère ni lourde",
+   "Les deux séries à la fois"
   ],
-  "why": "ដ est une consonne de la 1re série (voyelle inhérente « a »)."
+  "why": "ដ est une consonne de la série légère (â)."
  },
  {
   "id": "k088",
   "t": "m",
   "cat": "consonnes",
   "skill": "ឋ",
-  "q": "À quelle série appartient la consonne ឋ (tha) ?",
+  "q": "À quelle série appartient la consonne ឋ (tʰâ:) ?",
   "big": "ឋ",
   "c": [
-   "1re série (voyelle inhérente « a »)",
-   "2e série (voyelle inhérente « o »)",
-   "Ni la 1re ni la 2e série",
-   "Aux deux séries à la fois"
+   "Série légère (â)",
+   "Série lourde (ô)",
+   "Ni légère ni lourde",
+   "Les deux séries à la fois"
   ],
-  "why": "ឋ est une consonne de la 1re série (voyelle inhérente « a »)."
+  "why": "ឋ est une consonne de la série légère (â)."
  },
  {
   "id": "k089",
   "t": "m",
   "cat": "consonnes",
   "skill": "ឍ",
-  "q": "À quelle série appartient la consonne ឍ (tho) ?",
+  "q": "À quelle série appartient la consonne ឍ (tʰò:) ?",
   "big": "ឍ",
   "c": [
-   "2e série (voyelle inhérente « o »)",
-   "1re série (voyelle inhérente « a »)",
-   "Ni la 1re ni la 2e série",
-   "Aux deux séries à la fois"
+   "Série lourde (ô)",
+   "Série légère (â)",
+   "Ni légère ni lourde",
+   "Les deux séries à la fois"
   ],
-  "why": "ឍ est une consonne de la 2e série (voyelle inhérente « o »)."
+  "why": "ឍ est une consonne de la série lourde (ô)."
  },
  {
   "id": "k090",
   "t": "m",
   "cat": "consonnes",
   "skill": "ណ",
-  "q": "À quelle série appartient la consonne ណ (na) ?",
+  "q": "À quelle série appartient la consonne ណ (nâ:) ?",
   "big": "ណ",
   "c": [
-   "1re série (voyelle inhérente « a »)",
-   "2e série (voyelle inhérente « o »)",
-   "Ni la 1re ni la 2e série",
-   "Aux deux séries à la fois"
+   "Série légère (â)",
+   "Série lourde (ô)",
+   "Ni légère ni lourde",
+   "Les deux séries à la fois"
   ],
-  "why": "ណ est une consonne de la 1re série (voyelle inhérente « a »)."
+  "why": "ណ est une consonne de la série légère (â)."
  },
  {
   "id": "k091",
   "t": "m",
   "cat": "consonnes",
   "skill": "ថ",
-  "q": "À quelle série appartient la consonne ថ (tha) ?",
+  "q": "À quelle série appartient la consonne ថ (tʰâ:) ?",
   "big": "ថ",
   "c": [
-   "1re série (voyelle inhérente « a »)",
-   "2e série (voyelle inhérente « o »)",
-   "Ni la 1re ni la 2e série",
-   "Aux deux séries à la fois"
+   "Série légère (â)",
+   "Série lourde (ô)",
+   "Ni légère ni lourde",
+   "Les deux séries à la fois"
   ],
-  "why": "ថ est une consonne de la 1re série (voyelle inhérente « a »)."
+  "why": "ថ est une consonne de la série légère (â)."
  },
  {
   "id": "k092",
   "t": "m",
   "cat": "consonnes",
   "skill": "ទ",
-  "q": "À quelle série appartient la consonne ទ (to) ?",
+  "q": "À quelle série appartient la consonne ទ (tò:) ?",
   "big": "ទ",
   "c": [
-   "2e série (voyelle inhérente « o »)",
-   "1re série (voyelle inhérente « a »)",
-   "Ni la 1re ni la 2e série",
-   "Aux deux séries à la fois"
+   "Série lourde (ô)",
+   "Série légère (â)",
+   "Ni légère ni lourde",
+   "Les deux séries à la fois"
   ],
-  "why": "ទ est une consonne de la 2e série (voyelle inhérente « o »)."
+  "why": "ទ est une consonne de la série lourde (ô)."
  },
  {
   "id": "k093",
   "t": "m",
   "cat": "consonnes",
   "skill": "ធ",
-  "q": "À quelle série appartient la consonne ធ (tho) ?",
+  "q": "À quelle série appartient la consonne ធ (tʰò:) ?",
   "big": "ធ",
   "c": [
-   "2e série (voyelle inhérente « o »)",
-   "1re série (voyelle inhérente « a »)",
-   "Ni la 1re ni la 2e série",
-   "Aux deux séries à la fois"
+   "Série lourde (ô)",
+   "Série légère (â)",
+   "Ni légère ni lourde",
+   "Les deux séries à la fois"
   ],
-  "why": "ធ est une consonne de la 2e série (voyelle inhérente « o »)."
+  "why": "ធ est une consonne de la série lourde (ô)."
  },
  {
   "id": "k094",
   "t": "m",
   "cat": "consonnes",
   "skill": "ន",
-  "q": "À quelle série appartient la consonne ន (no) ?",
+  "q": "À quelle série appartient la consonne ន (nò:) ?",
   "big": "ន",
   "c": [
-   "2e série (voyelle inhérente « o »)",
-   "1re série (voyelle inhérente « a »)",
-   "Ni la 1re ni la 2e série",
-   "Aux deux séries à la fois"
+   "Série lourde (ô)",
+   "Série légère (â)",
+   "Ni légère ni lourde",
+   "Les deux séries à la fois"
   ],
-  "why": "ន est une consonne de la 2e série (voyelle inhérente « o »)."
+  "why": "ន est une consonne de la série lourde (ô)."
  },
  {
   "id": "k095",
   "t": "m",
   "cat": "consonnes",
   "skill": "ប",
-  "q": "À quelle série appartient la consonne ប (ba) ?",
+  "q": "À quelle série appartient la consonne ប (bâ:) ?",
   "big": "ប",
   "c": [
-   "1re série (voyelle inhérente « a »)",
-   "2e série (voyelle inhérente « o »)",
-   "Ni la 1re ni la 2e série",
-   "Aux deux séries à la fois"
+   "Série légère (â)",
+   "Série lourde (ô)",
+   "Ni légère ni lourde",
+   "Les deux séries à la fois"
   ],
-  "why": "ប est une consonne de la 1re série (voyelle inhérente « a »)."
+  "why": "ប est une consonne de la série légère (â)."
  },
  {
   "id": "k096",
   "t": "m",
   "cat": "consonnes",
   "skill": "ព",
-  "q": "À quelle série appartient la consonne ព (po) ?",
+  "q": "À quelle série appartient la consonne ព (pò:) ?",
   "big": "ព",
   "c": [
-   "2e série (voyelle inhérente « o »)",
-   "1re série (voyelle inhérente « a »)",
-   "Ni la 1re ni la 2e série",
-   "Aux deux séries à la fois"
+   "Série lourde (ô)",
+   "Série légère (â)",
+   "Ni légère ni lourde",
+   "Les deux séries à la fois"
   ],
-  "why": "ព est une consonne de la 2e série (voyelle inhérente « o »)."
+  "why": "ព est une consonne de la série lourde (ô)."
  },
  {
   "id": "k097",
   "t": "m",
   "cat": "consonnes",
   "skill": "ភ",
-  "q": "À quelle série appartient la consonne ភ (pho) ?",
+  "q": "À quelle série appartient la consonne ភ (pʰò:) ?",
   "big": "ភ",
   "c": [
-   "2e série (voyelle inhérente « o »)",
-   "1re série (voyelle inhérente « a »)",
-   "Ni la 1re ni la 2e série",
-   "Aux deux séries à la fois"
+   "Série lourde (ô)",
+   "Série légère (â)",
+   "Ni légère ni lourde",
+   "Les deux séries à la fois"
   ],
-  "why": "ភ est une consonne de la 2e série (voyelle inhérente « o »)."
+  "why": "ភ est une consonne de la série lourde (ô)."
  },
  {
   "id": "k098",
   "t": "m",
   "cat": "consonnes",
   "skill": "ម",
-  "q": "À quelle série appartient la consonne ម (mo) ?",
+  "q": "À quelle série appartient la consonne ម (mò:) ?",
   "big": "ម",
   "c": [
-   "2e série (voyelle inhérente « o »)",
-   "1re série (voyelle inhérente « a »)",
-   "Ni la 1re ni la 2e série",
-   "Aux deux séries à la fois"
+   "Série lourde (ô)",
+   "Série légère (â)",
+   "Ni légère ni lourde",
+   "Les deux séries à la fois"
   ],
-  "why": "ម est une consonne de la 2e série (voyelle inhérente « o »)."
+  "why": "ម est une consonne de la série lourde (ô)."
  },
  {
   "id": "k099",
   "t": "m",
   "cat": "consonnes",
   "skill": "រ",
-  "q": "À quelle série appartient la consonne រ (ro) ?",
+  "q": "À quelle série appartient la consonne រ (rò:) ?",
   "big": "រ",
   "c": [
-   "2e série (voyelle inhérente « o »)",
-   "1re série (voyelle inhérente « a »)",
-   "Ni la 1re ni la 2e série",
-   "Aux deux séries à la fois"
+   "Série lourde (ô)",
+   "Série légère (â)",
+   "Ni légère ni lourde",
+   "Les deux séries à la fois"
   ],
-  "why": "រ est une consonne de la 2e série (voyelle inhérente « o »)."
+  "why": "រ est une consonne de la série lourde (ô)."
  },
  {
   "id": "k100",
   "t": "m",
   "cat": "consonnes",
   "skill": "ល",
-  "q": "À quelle série appartient la consonne ល (lo) ?",
+  "q": "À quelle série appartient la consonne ល (lò:) ?",
   "big": "ល",
   "c": [
-   "2e série (voyelle inhérente « o »)",
-   "1re série (voyelle inhérente « a »)",
-   "Ni la 1re ni la 2e série",
-   "Aux deux séries à la fois"
+   "Série lourde (ô)",
+   "Série légère (â)",
+   "Ni légère ni lourde",
+   "Les deux séries à la fois"
   ],
-  "why": "ល est une consonne de la 2e série (voyelle inhérente « o »)."
+  "why": "ល est une consonne de la série lourde (ô)."
  },
  {
   "id": "k101",
   "t": "m",
   "cat": "consonnes",
   "skill": "វ",
-  "q": "À quelle série appartient la consonne វ (vo) ?",
+  "q": "À quelle série appartient la consonne វ (vò:) ?",
   "big": "វ",
   "c": [
-   "2e série (voyelle inhérente « o »)",
-   "1re série (voyelle inhérente « a »)",
-   "Ni la 1re ni la 2e série",
-   "Aux deux séries à la fois"
+   "Série lourde (ô)",
+   "Série légère (â)",
+   "Ni légère ni lourde",
+   "Les deux séries à la fois"
   ],
-  "why": "វ est une consonne de la 2e série (voyelle inhérente « o »)."
+  "why": "វ est une consonne de la série lourde (ô)."
  },
  {
   "id": "k102",
   "t": "m",
   "cat": "consonnes",
   "skill": "ហ",
-  "q": "À quelle série appartient la consonne ហ (ha) ?",
+  "q": "À quelle série appartient la consonne ហ (Hâ:) ?",
   "big": "ហ",
   "c": [
-   "1re série (voyelle inhérente « a »)",
-   "2e série (voyelle inhérente « o »)",
-   "Ni la 1re ni la 2e série",
-   "Aux deux séries à la fois"
+   "Série légère (â)",
+   "Série lourde (ô)",
+   "Ni légère ni lourde",
+   "Les deux séries à la fois"
   ],
-  "why": "ហ est une consonne de la 1re série (voyelle inhérente « a »)."
+  "why": "ហ est une consonne de la série légère (â)."
  },
  {
   "id": "k103",
   "t": "m",
   "cat": "consonnes",
   "skill": "ឡ",
-  "q": "À quelle série appartient la consonne ឡ (la) ?",
+  "q": "À quelle série appartient la consonne ឡ (lâ:) ?",
   "big": "ឡ",
   "c": [
-   "1re série (voyelle inhérente « a »)",
-   "2e série (voyelle inhérente « o »)",
-   "Ni la 1re ni la 2e série",
-   "Aux deux séries à la fois"
+   "Série légère (â)",
+   "Série lourde (ô)",
+   "Ni légère ni lourde",
+   "Les deux séries à la fois"
   ],
-  "why": "ឡ est une consonne de la 1re série (voyelle inhérente « a »)."
+  "why": "ឡ est une consonne de la série légère (â)."
  },
  {
   "id": "k104",
   "t": "m",
   "cat": "consonnes",
   "skill": "អ",
-  "q": "À quelle série appartient la consonne អ (a) ?",
+  "q": "À quelle série appartient la consonne អ (â:) ?",
   "big": "អ",
   "c": [
-   "1re série (voyelle inhérente « a »)",
-   "2e série (voyelle inhérente « o »)",
-   "Ni la 1re ni la 2e série",
-   "Aux deux séries à la fois"
+   "Série légère (â)",
+   "Série lourde (ô)",
+   "Ni légère ni lourde",
+   "Les deux séries à la fois"
   ],
-  "why": "អ est une consonne de la 1re série (voyelle inhérente « a »)."
+  "why": "អ est une consonne de la série légère (â)."
  },
  {
   "id": "k105",
   "t": "m",
   "cat": "consonnes",
   "skill": "ក",
-  "q": "Quelle consonne se prononce « ka » ?",
+  "q": "Quelle consonne se prononce « kâ: » ?",
   "c": [
    "ក",
-   "ច",
-   "ដ",
-   "ត"
+   "គ",
+   "ខ",
+   "ឃ"
   ],
   "kh": 1,
-  "why": "« ka » s’écrit ក."
+  "why": "« kâ: » s’écrit ក."
  },
  {
   "id": "k106",
   "t": "m",
   "cat": "consonnes",
   "skill": "គ",
-  "q": "Quelle consonne se prononce « ko » ?",
+  "q": "Quelle consonne se prononce « kò: » ?",
   "c": [
    "គ",
-   "ជ",
-   "ឌ",
-   "ទ"
+   "ក",
+   "ខ",
+   "ឃ"
   ],
   "kh": 1,
-  "why": "« ko » s’écrit គ."
+  "why": "« kò: » s’écrit គ."
  },
  {
   "id": "k107",
   "t": "m",
   "cat": "consonnes",
   "skill": "ឃ",
-  "q": "Quelle consonne se prononce « kho » ?",
+  "q": "Quelle consonne se prononce « kʰò: » ?",
   "c": [
    "ឃ",
-   "ឈ",
-   "ឍ",
-   "ធ"
+   "ខ",
+   "ក",
+   "គ"
   ],
   "kh": 1,
-  "why": "« kho » s’écrit ឃ."
+  "why": "« kʰò: » s’écrit ឃ."
  },
  {
   "id": "k108",
   "t": "m",
   "cat": "consonnes",
   "skill": "ច",
-  "q": "Quelle consonne se prononce « cha » ?",
+  "q": "Quelle consonne se prononce « tyâ: » ?",
   "c": [
    "ច",
-   "ដ",
-   "ត",
-   "ប"
+   "ជ",
+   "ឆ",
+   "ឍ"
   ],
   "kh": 1,
-  "why": "« cha » s’écrit ច."
+  "why": "« tyâ: » s’écrit ច."
  },
  {
   "id": "k109",
   "t": "m",
   "cat": "consonnes",
   "skill": "ឆ",
-  "q": "Quelle consonne se prononce « chha » ?",
+  "q": "Quelle consonne se prononce « tchʰâ: » ?",
   "c": [
    "ឆ",
-   "ឋ",
-   "ថ",
-   "ផ"
+   "ឈ",
+   "ឍ",
+   "ជ"
   ],
   "kh": 1,
-  "why": "« chha » s’écrit ឆ."
+  "why": "« tchʰâ: » s’écrit ឆ."
  },
  {
   "id": "k110",
   "t": "m",
   "cat": "consonnes",
   "skill": "ឈ",
-  "q": "Quelle consonne se prononce « chho » ?",
+  "q": "Quelle consonne se prononce « tchʰò: » ?",
   "c": [
    "ឈ",
-   "ឍ",
-   "ធ",
-   "ភ"
+   "ឆ",
+   "ច",
+   "ឍ"
   ],
   "kh": 1,
-  "why": "« chho » s’écrit ឈ."
+  "why": "« tchʰò: » s’écrit ឈ."
  },
  {
   "id": "k111",
   "t": "m",
   "cat": "consonnes",
   "skill": "ញ",
-  "q": "Quelle consonne se prononce « nho » ?",
+  "q": "Quelle consonne se prononce « ñò: » ?",
   "c": [
    "ញ",
-   "ណ",
-   "ន",
-   "ម"
+   "ធ",
+   "ច",
+   "យ"
   ],
   "kh": 1,
-  "why": "« nho » s’écrit ញ."
+  "why": "« ñò: » s’écrit ញ."
  },
  {
   "id": "k112",
   "t": "m",
   "cat": "consonnes",
   "skill": "ណ",
-  "q": "Quelle consonne se prononce « na » ?",
+  "q": "Quelle consonne se prononce « nâ: » ?",
   "c": [
    "ណ",
    "ន",
-   "ម",
-   "ស"
+   "ង",
+   "ទ"
   ],
   "kh": 1,
-  "why": "« na » s’écrit ណ."
+  "why": "« nâ: » s’écrit ណ."
  },
  {
   "id": "k113",
   "t": "m",
   "cat": "consonnes",
   "skill": "ត",
-  "q": "Quelle consonne se prononce « ta » ?",
+  "q": "Quelle consonne se prononce « tâ: » ?",
   "c": [
    "ត",
-   "ប",
-   "យ",
-   "ហ"
+   "ទ",
+   "ឋ",
+   "ធ"
   ],
   "kh": 1,
-  "why": "« ta » s’écrit ត."
+  "why": "« tâ: » s’écrit ត."
  },
  {
   "id": "k114",
   "t": "m",
   "cat": "consonnes",
   "skill": "ន",
-  "q": "Quelle consonne se prononce « no » ?",
+  "q": "Quelle consonne se prononce « nò: » ?",
   "c": [
    "ន",
-   "ម",
-   "ស",
-   "ខ"
+   "ណ",
+   "ង",
+   "ថ"
   ],
   "kh": 1,
-  "why": "« no » s’écrit ន."
+  "why": "« nò: » s’écrit ន."
  },
  {
   "id": "k115",
   "t": "m",
   "cat": "consonnes",
   "skill": "ប",
-  "q": "Quelle consonne se prononce « ba » ?",
+  "q": "Quelle consonne se prononce « bâ: » ?",
   "c": [
    "ប",
-   "យ",
-   "ហ",
-   "គ"
+   "ស",
+   "ថ",
+   "ឃ"
   ],
   "kh": 1,
-  "why": "« ba » s’écrit ប."
+  "why": "« bâ: » s’écrit ប."
  },
  {
   "id": "k116",
   "t": "m",
   "cat": "consonnes",
   "skill": "ព",
-  "q": "Quelle consonne se prononce « po » ?",
+  "q": "Quelle consonne se prononce « pò: » ?",
   "c": [
    "ព",
-   "ល",
-   "អ",
-   "ង"
+   "ភ",
+   "ផ",
+   "ញ"
   ],
   "kh": 1,
-  "why": "« po » s’écrit ព."
+  "why": "« pò: » s’écrit ព."
  },
  {
   "id": "k117",
   "t": "m",
   "cat": "consonnes",
   "skill": "ភ",
-  "q": "Quelle consonne se prononce « pho » ?",
+  "q": "Quelle consonne se prononce « pʰò: » ?",
   "c": [
    "ភ",
-   "វ",
-   "ក",
-   "ច"
+   "ផ",
+   "ព",
+   "គ"
   ],
   "kh": 1,
-  "why": "« pho » s’écrit ភ."
+  "why": "« pʰò: » s’écrit ភ."
  },
  {
   "id": "k118",
   "t": "m",
   "cat": "consonnes",
   "skill": "យ",
-  "q": "Quelle consonne se prononce « yo » ?",
+  "q": "Quelle consonne se prononce « yò: » ?",
   "c": [
    "យ",
-   "ហ",
-   "គ",
-   "ជ"
+   "វ",
+   "ត",
+   "គ"
   ],
   "kh": 1,
-  "why": "« yo » s’écrit យ."
+  "why": "« yò: » s’écrit យ."
  },
  {
   "id": "k119",
   "t": "m",
   "cat": "consonnes",
   "skill": "រ",
-  "q": "Quelle consonne se prononce « ro » ?",
+  "q": "Quelle consonne se prononce « rò: » ?",
   "c": [
    "រ",
-   "ឡ",
-   "ឃ",
-   "ឈ"
+   "ឈ",
+   "វ",
+   "ត"
   ],
   "kh": 1,
-  "why": "« ro » s’écrit រ."
+  "why": "« rò: » s’écrit រ."
  },
  {
   "id": "k120",
   "t": "m",
   "cat": "consonnes",
   "skill": "វ",
-  "q": "Quelle consonne se prononce « vo » ?",
+  "q": "Quelle consonne se prononce « vò: » ?",
   "c": [
    "វ",
-   "ក",
-   "ច",
-   "ដ"
+   "ខ",
+   "ផ",
+   "ឈ"
   ],
   "kh": 1,
-  "why": "« vo » s’écrit វ."
+  "why": "« vò: » s’écrit វ."
  },
  {
   "id": "k121",
   "t": "m",
   "cat": "consonnes",
   "skill": "ស",
-  "q": "Quelle consonne se prononce « sa » ?",
+  "q": "Quelle consonne se prononce « sâ: » ?",
   "c": [
    "ស",
+   "ណ",
    "ខ",
-   "ឆ",
-   "ឋ"
+   "ផ"
   ],
   "kh": 1,
-  "why": "« sa » s’écrit ស."
+  "why": "« sâ: » s’écrit ស."
  },
  {
   "id": "k122",
   "t": "m",
   "cat": "consonnes",
   "skill": "ឡ",
-  "q": "Quelle consonne se prononce « la » ?",
+  "q": "Quelle consonne se prononce « lâ: » ?",
   "c": [
    "ឡ",
-   "ឃ",
-   "ឈ",
-   "ឍ"
+   "ល",
+   "ជ",
+   "ណ"
   ],
   "kh": 1,
-  "why": "« la » s’écrit ឡ."
+  "why": "« lâ: » s’écrit ឡ."
  },
  {
   "id": "k123",
   "t": "m",
   "cat": "consonnes",
   "skill": "អ",
-  "q": "Quelle consonne se prononce « a » ?",
+  "q": "Quelle consonne se prononce « â: » ?",
   "c": [
    "អ",
-   "ង",
-   "ញ",
-   "ណ"
+   "ប",
+   "ជ",
+   "ល"
   ],
   "kh": 1,
-  "why": "« a » s’écrit អ."
+  "why": "« â: » s’écrit អ."
  },
  {
   "id": "k124",
@@ -877,14 +877,14 @@
    "ឋ",
    "ថ"
   ],
-  "q": "Les consonnes ឋ et ថ se prononcent « tha ». Elles appartiennent à…",
+  "q": "Les consonnes ឋ et ថ se prononcent « tʰâ: ». Elles appartiennent à…",
   "c": [
-   "La 1re série (a)",
-   "La 2e série (o)",
+   "La série légère (â)",
+   "La série lourde (ô)",
    "Aucune série",
    "Une série différente chacune"
   ],
-  "why": "ឋ et ថ se lisent toutes deux « tha » et sont de la 1re série."
+  "why": "ឋ et ថ se lisent toutes deux « tʰâ: » et sont des consonnes légères."
  },
  {
   "id": "k125",
@@ -894,14 +894,14 @@
    "ឍ",
    "ធ"
   ],
-  "q": "Les consonnes ឍ et ធ se prononcent « tho ». Elles appartiennent à…",
+  "q": "Les consonnes ឍ et ធ se prononcent « tʰò: ». Elles appartiennent à…",
   "c": [
-   "La 2e série (o)",
-   "La 1re série (a)",
+   "La série lourde (ô)",
+   "La série légère (â)",
    "Aucune série",
    "Une série différente chacune"
   ],
-  "why": "ឍ et ធ se lisent toutes deux « tho » et sont de la 2e série."
+  "why": "ឍ et ធ se lisent toutes deux « tʰò: » et sont des consonnes lourdes."
  },
  {
   "id": "k126",
@@ -916,7 +916,7 @@
    "au",
    "o"
   ],
-  "why": "អឺ se lit « eu » (avec une consonne de la 1re série)."
+  "why": "អឺ se lit « eu » (avec une consonne de la série légère)."
  },
  {
   "id": "k127",
@@ -931,7 +931,7 @@
    "ei",
    "uo"
   ],
-  "why": "អូ se lit « ou » (avec une consonne de la 1re série)."
+  "why": "អូ se lit « ou » (avec une consonne de la série légère)."
  },
  {
   "id": "k128",
@@ -946,7 +946,7 @@
    "ou",
    "ae"
   ],
-  "why": "អៀ se lit « ie » (avec une consonne de la 1re série)."
+  "why": "អៀ se lit « ie » (avec une consonne de la série légère)."
  },
  {
   "id": "k129",
@@ -961,7 +961,7 @@
    "aeu",
    "ao"
   ],
-  "why": "អៃ se lit « ai » (avec une consonne de la 1re série)."
+  "why": "អៃ se lit « ai » (avec une consonne de la série légère)."
  },
  {
   "id": "k130",

@@ -1,4 +1,4 @@
-# Les révisions d'Anatole : guide du projet (v1.1.0)
+# Les révisions d'Anatole : guide du projet (v1.1.2)
 
 Application web de révisions (quiz) installable sur iPhone. Aucun serveur : ce sont des fichiers statiques. Les profils sont enregistrés sur chaque téléphone.
 
@@ -8,17 +8,20 @@ Application web de révisions (quiz) installable sur iPhone. Aucun serveur : ce 
 Accueil
 ├── 🎒 Niveau scolaire
 │   ├── 6e → 📜 Histoire · Premiers États, premières écritures
-│   │         └ catégories : Ur et la Mésopotamie · L'Étendard d'Ur · L'Égypte et le pharaon · Gizeh et les pyramides · Les premières écritures · Vocabulaire et repères
+│   │         └ Ur et la Mésopotamie · L'Étendard d'Ur · L'Égypte et le pharaon · Gizeh et les pyramides · Les premières écritures · Vocabulaire et repères
 │   └── CM1 → ➗ Mathématiques
-│             └ catégories : Nombres et numération · Calcul · Fractions · Nombres décimaux · Grandeurs et mesures · Géométrie · Problèmes
+│             └ Nombres et numération · Calcul · Fractions · Nombres décimaux · Grandeurs et mesures · Géométrie · Problèmes
 └── 🌏 Langue
     └── Langue khmer → ក Alphabet et chiffres  (+ 📊 Tableau de bord)
-              └ catégories : Consonnes · Voyelles · Chiffres · L'écriture khmère
+              └ Consonnes · Voyelles · Chiffres · Écriture : tracer au doigt · L'écriture khmère
 ```
 Dans chaque matière : « Tout mélanger » (10 / 20 / 50 questions) ou une catégorie précise.
 
 ### Tableau de bord (khmer)
-Il affiche chaque consonne (1re et 2e série), chaque voyelle et chaque chiffre avec un niveau de maîtrise : à découvrir, à revoir, en progrès, bien, maîtrisé. Une case touchée lance un entraînement sur cet élément ; « Réviser mes points faibles » lance un quiz ciblé. Règles de maîtrise : `js/mastery.js` (fonction `masteryLevel`).
+Chaque consonne (légères et lourdes), voyelle et chiffre a un niveau de maîtrise : à découvrir, à revoir, en progrès, bien, maîtrisé. Une case touchée lance un entraînement sur cet élément ; « Réviser mes points faibles » lance un quiz ciblé. Règles : `js/mastery.js` (fonction `masteryLevel`).
+
+### Exercices d'écriture (tracé au doigt)
+Catégorie « Écriture : tracer au doigt » : le caractère apparaît en filigrane dans un cadre, l'enfant le trace, puis s'évalue lui-même (« Je l'ai réussi » / « À revoir »). Ces exercices ne sont proposés que dans leur catégorie (jamais dans « Tout mélanger »). Leur résultat alimente le tableau de bord.
 
 ## 2. Structure du projet
 
@@ -35,8 +38,8 @@ js/engine.js             Comparaison des réponses, tirage des questions, points
 js/mastery.js            Maîtrise par compétence (tableau de bord)
 js/badges.js             Évaluation des badges
 js/audio.js              Sons
-js/ui.js                 Écrans et actions
-data/config.json         Sections, niveaux, matières, catégories, points, avatars, récompenses, version
+js/ui.js                 Écrans, quiz, tracé, actions
+data/config.json        Sections, niveaux, matières, catégories, points, avatars, récompenses, version
 data/badges.json         Badges et règles
 data/decks/*.json        Questions (une matière peut avoir plusieurs fichiers)
 data/dashboards/*.json   Éléments affichés dans un tableau de bord
@@ -65,6 +68,10 @@ Saisie (`a` = réponses acceptées, accents obligatoires ; `show` = réponse aff
 ```json
 { "id": "q102", "t": "t", "cat": "ecritures", "q": "…", "a": ["hiéroglyphes", "hiéroglyphe"], "show": "hiéroglyphes", "why": "…" }
 ```
+Tracé au doigt (`big` = caractère à tracer) :
+```json
+{ "id": "kt058", "t": "w", "cat": "trace", "skill": "ក", "q": "Trace cette consonne : kâ:", "big": "ក", "why": "…" }
+```
 Champs optionnels : `"big": "ក"` (grand caractère sous la question), `"kh": 1` (réponses en police khmère), `"skill": "ក"` ou `["១","០"]` (compétence suivie par le tableau de bord, doit exister dans `data/dashboards/…`).
 Puis : `python tools/validate.py --update-lock`.
 
@@ -77,30 +84,25 @@ Dans `config.json`, dans `categories` de la matière : `{ "id": "temps", "icon":
 
 ### Ajouter un niveau ou une section
 - Niveau : dans `levels` de `config.json`, puis ajouter son identifiant dans la liste `levels` d'une section.
-- Section (nouvelle entrée du menu de départ) : dans `sections`, par exemple `{ "id": "autres", "icon": "🎨", "name": "Découverte", "sub": "…", "levels": ["…"] }`.
-
-### Ajouter un tableau de bord à une matière
-Crée `data/dashboards/xxx.json` (groupes d'éléments `{ "g": "symbole", "l": "légende" }`), ajoute `"dashboard": "xxx.json"` à la matière et un `skill` aux questions concernées.
+- Section (nouvelle entrée du menu de départ) : dans `sections`.
 
 ### Badges
-`data/badges.json`. Règles : `stat` (champ + `gte`), `distinct` (questions différentes réussies, `deck` optionnel), `decksPlayed`, `deckComplete`, `mastered` (éléments maîtrisés du tableau de bord : `deck`, `groups`, `gte`). Nouveau type de règle = un `case` dans `js/badges.js`.
+`data/badges.json`. Règles : `stat`, `distinct`, `decksPlayed`, `deckComplete`, `mastered` (éléments maîtrisés du tableau de bord : `deck`, `groups`, `gte`). Nouveau type de règle = un `case` dans `js/badges.js`.
 
 ### Points, récompenses, formats de partie
 `scoring`, `defaultRewards`, `sessions`, `categorySize` dans `config.json`. Les récompenses par défaut ne s'appliquent qu'aux nouveaux profils.
 
 ### Design
-Couleurs et polices : `css/theme.css`. Mise en page : `css/style.css`. Image d'accueil : `assets/hero.jpg`. Icônes : `assets/icons/` (180, 192 et 512 px).
+Couleurs et polices : `css/theme.css`. Mise en page : `css/style.css`. Image d'accueil : `assets/hero.jpg`. Icônes : `assets/icons/`.
 
 ## 5. Publier et mettre à jour
 Hébergement statique (GitHub Pages, Cloudflare Pages, Netlify…). Publier = déposer **le contenu** du dossier à la racine du dépôt (avec ses sous-dossiers).
 
 À chaque version :
 1. Modifier ce qu'il faut.
-2. Mettre à jour `version` (et `news`, message affiché une fois) dans `data/config.json`, et la même valeur dans `VERSION` de `sw.js`.
+2. Mettre à jour `version` (et `news`) dans `data/config.json`, et la même valeur dans `VERSION` de `sw.js`.
 3. `python tools/validate.py`
 4. Publier.
-
-Les téléphones récupèrent la mise à jour au prochain lancement avec connexion (réseau d'abord, copie locale hors connexion).
 
 ## 6. Tester en local
 ```
@@ -110,6 +112,6 @@ python -m http.server 8080
 Puis http://localhost:8080 (le double-clic sur `index.html` ne fonctionne pas : les modules JavaScript exigent un serveur).
 
 ## 7. Sauvegarde et limites
-- Profils dans le `localStorage` de chaque appareil : un profil par téléphone, pas de synchronisation. Exporter régulièrement (bouton « Exporter »).
-- Safari peut effacer les données d'un site inutilisé pendant 7 jours dans le navigateur ; l'app ajoutée à l'écran d'accueil est mieux protégée, mais l'export reste la sécurité.
-- Les notes de romanisation du khmer suivent le système du Département géographique cambodgien (ka, kha, ko…) ; les noms des chiffres (soun, muoy, pii/pir, bei, buon, pram…) varient légèrement selon les sources, les variantes courantes sont acceptées.
+- Profils dans le `localStorage` de chaque appareil : pas de synchronisation. Exporter régulièrement (bouton « Exporter »).
+- Notation du khmer : consonnes et chiffres suivent les pages de l'École khmère de Paris ; les voyelles gardent une notation simple.
+- Les sons (fichiers audio) ne sont pas encore intégrés.

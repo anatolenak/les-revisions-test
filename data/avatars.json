@@ -1,5 +1,5 @@
 {
- "_aide": "Une planche = une image en grille. 'cell' = [colonne, ligne] en partant de 0. 'lvl' = niveau qui débloque le personnage. Change les noms ici si besoin.",
+ "_aide": "Une planche = une image en grille. 'cell' = [colonne, ligne] en partant de 0. 'lvl' = niveau qui débloque le personnage (1 niveau = 100 points). Change les noms et les niveaux ici si besoin.",
  "sheets": [
   {
    "file": "assets/avatars/sheet-1.png",
@@ -8,6 +8,11 @@
   },
   {
    "file": "assets/avatars/sheet-2.png",
+   "cols": 3,
+   "rows": 2
+  },
+  {
+   "file": "assets/avatars/sheet-3.png",
    "cols": 3,
    "rows": 2
   }
@@ -24,36 +29,6 @@
    "lvl": 1
   },
   {
-   "id": "capitaine",
-   "name": "Capitaine",
-   "sheet": 0,
-   "cell": [
-    1,
-    0
-   ],
-   "lvl": 2
-  },
-  {
-   "id": "idole",
-   "name": "Idole",
-   "sheet": 0,
-   "cell": [
-    2,
-    0
-   ],
-   "lvl": 2
-  },
-  {
-   "id": "pilote",
-   "name": "Pilote",
-   "sheet": 0,
-   "cell": [
-    0,
-    1
-   ],
-   "lvl": 3
-  },
-  {
    "id": "nekomimi",
    "name": "Fille-chat",
    "sheet": 0,
@@ -62,16 +37,6 @@
     1
    ],
    "lvl": 1
-  },
-  {
-   "id": "ninja",
-   "name": "Ninja",
-   "sheet": 0,
-   "cell": [
-    2,
-    1
-   ],
-   "lvl": 3
   },
   {
    "id": "ecoliere",
@@ -84,34 +49,14 @@
    "lvl": 1
   },
   {
-   "id": "samourai",
-   "name": "Samouraï",
-   "sheet": 1,
+   "id": "capitaine",
+   "name": "Capitaine",
+   "sheet": 0,
    "cell": [
     1,
     0
    ],
    "lvl": 3
-  },
-  {
-   "id": "magicienne",
-   "name": "Magicienne",
-   "sheet": 1,
-   "cell": [
-    2,
-    0
-   ],
-   "lvl": 4
-  },
-  {
-   "id": "astronaute",
-   "name": "Astronaute",
-   "sheet": 1,
-   "cell": [
-    0,
-    1
-   ],
-   "lvl": 5
   },
   {
    "id": "cuisiniere",
@@ -121,7 +66,87 @@
     1,
     1
    ],
-   "lvl": 2
+   "lvl": 5
+  },
+  {
+   "id": "idole",
+   "name": "Idole",
+   "sheet": 0,
+   "cell": [
+    2,
+    0
+   ],
+   "lvl": 7
+  },
+  {
+   "id": "ninja",
+   "name": "Ninja",
+   "sheet": 0,
+   "cell": [
+    2,
+    1
+   ],
+   "lvl": 9
+  },
+  {
+   "id": "pilote",
+   "name": "Pilote",
+   "sheet": 0,
+   "cell": [
+    0,
+    1
+   ],
+   "lvl": 11
+  },
+  {
+   "id": "samourai",
+   "name": "Samouraï",
+   "sheet": 1,
+   "cell": [
+    1,
+    0
+   ],
+   "lvl": 13
+  },
+  {
+   "id": "tisse-toile",
+   "name": "Tisse-toile",
+   "sheet": 2,
+   "cell": [
+    0,
+    0
+   ],
+   "lvl": 15
+  },
+  {
+   "id": "magicienne",
+   "name": "Magicienne",
+   "sheet": 1,
+   "cell": [
+    2,
+    0
+   ],
+   "lvl": 17
+  },
+  {
+   "id": "patriote",
+   "name": "Patriote",
+   "sheet": 2,
+   "cell": [
+    2,
+    0
+   ],
+   "lvl": 19
+  },
+  {
+   "id": "armure-or",
+   "name": "Armure d'or",
+   "sheet": 2,
+   "cell": [
+    1,
+    0
+   ],
+   "lvl": 21
   },
   {
    "id": "hero",
@@ -131,7 +156,47 @@
     2,
     1
    ],
-   "lvl": 4
+   "lvl": 23
+  },
+  {
+   "id": "panthere",
+   "name": "Panthère",
+   "sheet": 2,
+   "cell": [
+    1,
+    1
+   ],
+   "lvl": 25
+  },
+  {
+   "id": "astronaute",
+   "name": "Astronaute",
+   "sheet": 1,
+   "cell": [
+    0,
+    1
+   ],
+   "lvl": 27
+  },
+  {
+   "id": "tonnerre",
+   "name": "Dieu du tonnerre",
+   "sheet": 2,
+   "cell": [
+    0,
+    1
+   ],
+   "lvl": 29
+  },
+  {
+   "id": "geant-vert",
+   "name": "Géant vert",
+   "sheet": 2,
+   "cell": [
+    2,
+    1
+   ],
+   "lvl": 31
   }
  ]
 }

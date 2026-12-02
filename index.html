@@ -16,6 +16,14 @@
 <div class="app">
 <div class="toast" id="toast"></div>
 
+<!-- BARRE DU HAUT (écrans à onglets) -->
+<div class="topbar hidden" id="topbar">
+  <span class="tav" id="tbAv"></span>
+  <div class="tlvl"><b id="tbLvl"></b><div class="lvl"><div id="tbBar"></div></div></div>
+  <span class="chip">⭐ <span id="tbPts">0</span></span>
+  <span class="chip">🔥 <span id="tbStreak">0</span></span>
+</div>
+
 <!-- PROFILS -->
 <div id="v-profiles" class="hidden">
   <img class="hero" src="assets/hero.jpg" alt="Les révisions d'Anatole">
@@ -38,53 +46,59 @@
   <div class="avs" id="avs"></div>
   <div class="row"><button class="p" data-action="createProfile">Créer</button><button class="s" data-action="goProfiles">Annuler</button></div></div></div>
 
-<!-- MENU DE DÉPART : Niveau scolaire / Langue -->
-<div id="v-home" class="hidden">
-  <img class="hero" src="assets/hero.jpg" alt="Les révisions d'Anatole">
-  <div class="card">
-    <div class="row between"><div class="row"><span class="av" id="hAv"></span><div><h1 id="hName" class="flat"></h1><div class="sub flat" id="hLvl"></div></div></div>
-    <div class="row"><button class="snd" data-action="toggleSound">🔊</button><button class="s" data-action="goProfiles">Changer</button></div></div>
-    <div class="lvl"><div id="hBar"></div></div>
-    <div class="stats">
-      <div class="stat"><b id="hPts">0</b><small>⭐ points</small></div>
-      <div class="stat"><b id="hStreak">0</b><small>🔥 jours de suite</small></div>
-      <div class="stat"><b id="hBal">0</b><small>🎁 solde</small></div>
-    </div>
-    <p class="sub flat" id="hDay"></p>
-  </div>
-  <div class="card"><h2>🎯 Que veux-tu réviser ?</h2><div id="seclist"></div>
-    <div class="row"><button class="s grow" data-action="showBadges">🏅 Badges</button><button class="s grow" data-action="showRewards">🎁 Récompenses</button></div></div>
-  <div class="card"><h2>📈 Dernières parties</h2><div id="hHist"></div></div>
+<!-- ONGLET PARCOURS -->
+<div id="v-path" class="hidden">
+  <div class="banner" id="banner"><div><small id="banUnit"></small><b id="banName"></b></div><button class="bannerbtn" data-action="showCourses" data-arg="path" aria-label="Changer de cours">📚</button></div>
+  <div class="profslot"></div>
+  <div id="pathBox" class="path"></div>
 </div>
 
-<!-- SECTION : liste des niveaux -->
-<div id="v-section" class="hidden">
-  <div class="card"><div class="row between"><h1 id="secTitle"></h1><button class="s" data-action="goHome">⬅ Menu</button></div>
-  <p class="sub" id="secSub"></p><div id="levelList"></div></div>
+<!-- CHOIX DU COURS -->
+<div id="v-courses" class="hidden">
+  <div class="card"><div class="row between"><h1>📚 Choisis ton cours</h1><button class="s" data-action="leaveCourses">⬅ Retour</button></div>
+  <div id="coList"></div></div>
 </div>
 
-<!-- NIVEAU : liste des matières -->
-<div id="v-level" class="hidden">
-  <div class="card"><div class="row between"><h1 id="lvTitle"></h1><button class="s" data-action="goSectionBack">⬅ Retour</button></div>
-  <p class="sub" id="lvSub"></p><div id="deckList"></div></div>
-</div>
-
-<!-- MATIÈRE : catégories -->
-<div id="v-deck" class="hidden">
-  <div class="card"><div class="row between"><h1 id="dkTitle"></h1><button class="s" data-action="goLevelBack">⬅ Retour</button></div>
-  <p class="sub" id="dkSub"></p>
-  <div class="prog"><div id="dkBar"></div></div><small class="sub" id="dkProg"></small>
-  <div id="dkDash"></div>
-  <h2 class="mt">🎲 Tout mélanger</h2><div id="dkSessions"></div></div>
-  <div class="card"><h2>📂 Par catégorie</h2><div id="catList"></div></div>
+<!-- ONGLET ENTRAÎNEMENT -->
+<div id="v-train" class="hidden">
+  <div class="card"><div class="row between"><h1>🎯 Entraînement</h1><button class="s" data-action="showCourses" data-arg="train" id="trCourse"></button></div>
+  <div class="prog"><div id="trBar"></div></div><small class="sub" id="trProg"></small>
+  <div id="trDash"></div>
+  <h2 class="mt">🎲 Tout mélanger</h2><div id="trSessions"></div></div>
+  <div class="card"><h2>📂 Par catégorie</h2><div id="trCats"></div></div>
 </div>
 
 <!-- TABLEAU DE BORD -->
 <div id="v-dash" class="hidden">
-  <div class="card"><div class="row between"><h1 id="dTitle"></h1><button class="s" data-action="goDeckBack">⬅ Retour</button></div>
+  <div class="card"><div class="row between"><h1 id="dTitle"></h1><button class="s" data-action="goTrain">⬅ Retour</button></div>
   <p class="sub" id="dSub"></p><div class="legend" id="dLegend"></div><div id="dGroups"></div>
   <button class="p full" data-action="startWeak">🎯 Réviser mes points faibles</button>
   <p class="sub small">Touche une case pour t'entraîner sur cet élément.</p></div>
+</div>
+
+<!-- ONGLET BADGES -->
+<div id="v-badges" class="hidden"><div class="card"><h1>🏅 Badges</h1><p class="sub" id="bSub"></p><div class="badges" id="bList"></div></div></div>
+
+<!-- ONGLET CADEAUX -->
+<div id="v-rewards" class="hidden"><div class="card"><h1>🎁 Récompenses</h1><p class="sub" id="rBal"></p><div id="rList"></div></div>
+  <div class="card"><h2>⚙️ Espace parent</h2><p class="sub">Ajouter une récompense</p>
+    <input type="text" id="rName" placeholder="Ex : 30 min de jeu vidéo" maxlength="50" class="mb">
+    <input type="number" id="rCost" placeholder="Coût en points (ex : 200)" min="10">
+    <div class="row"><button class="p" data-action="addReward">Ajouter</button></div>
+    <h2 class="mt">Historique des échanges</h2><div id="rHist" class="sub"></div>
+    <button class="s full" data-action="exportFile">💾 Exporter les profils</button>
+    <button class="d full" data-action="resetProfile">Réinitialiser ce profil</button>
+    <button class="d full" data-action="deleteProfile">Supprimer ce profil</button></div></div>
+
+<!-- ONGLET PROFIL -->
+<div id="v-profile" class="hidden">
+  <div class="card center"><div class="bigemoji" id="pfAv"></div><h1 id="pfName"></h1><p class="sub flat" id="pfLvl"></p>
+    <div class="lvl"><div id="pfBar"></div></div>
+    <div class="stats" id="pfStats"></div></div>
+  <div class="card"><h2>📈 Dernières parties</h2><div id="pfHist"></div></div>
+  <div class="card"><button class="s full" data-action="goProfiles">🔄 Changer de profil</button>
+    <button class="s full" data-action="exportFile">💾 Exporter mes profils</button>
+    <button class="s full" data-action="toggleSound">🔊 Son : activer / couper</button></div>
 </div>
 
 <!-- QUIZ -->
@@ -101,24 +115,20 @@
 
 <div id="v-end" class="hidden"><div class="card center"><div class="bigemoji" id="eEmoji"></div><h1 id="eTitle"></h1>
   <p class="score" id="eScore"></p><p id="ePts"></p><div id="eNew"></div>
-  <button class="p full" data-action="goDeckBack">Continuer</button></div></div>
-
-<div id="v-badges" class="hidden"><div class="card"><h1>🏅 Badges</h1><p class="sub" id="bSub"></p><div class="badges" id="bList"></div>
-  <button class="s full" data-action="goHome">Retour</button></div></div>
-
-<div id="v-rewards" class="hidden"><div class="card"><h1>🎁 Récompenses</h1><p class="sub" id="rBal"></p><div id="rList"></div></div>
-  <div class="card"><h2>⚙️ Espace parent</h2><p class="sub">Ajouter une récompense</p>
-    <input type="text" id="rName" placeholder="Ex : 30 min de jeu vidéo" maxlength="50" class="mb">
-    <input type="number" id="rCost" placeholder="Coût en points (ex : 200)" min="10">
-    <div class="row"><button class="p" data-action="addReward">Ajouter</button></div>
-    <h2 class="mt">Historique des échanges</h2><div id="rHist" class="sub"></div>
-    <button class="s full" data-action="exportFile">💾 Exporter les profils</button>
-    <button class="d full" data-action="resetProfile">Réinitialiser ce profil</button>
-    <button class="d full" data-action="deleteProfile">Supprimer ce profil</button>
-    <button class="s full" data-action="goHome">Retour</button></div></div>
+  <button class="p full" data-action="leaveQuiz">Continuer</button></div></div>
 
 <footer class="foot" id="foot"></footer>
 </div>
+
+<!-- BARRE D'ONGLETS -->
+<nav class="tabbar hidden" id="tabbar"><div class="in">
+  <button class="tab" data-action="goTab" data-arg="v-path"><span class="ti">🗺️</span>Parcours</button>
+  <button class="tab" data-action="goTab" data-arg="v-train"><span class="ti">🎯</span>S'entraîner</button>
+  <button class="tab" data-action="goTab" data-arg="v-badges"><span class="ti">🏅</span>Badges</button>
+  <button class="tab" data-action="goTab" data-arg="v-rewards"><span class="ti">🎁</span>Cadeaux</button>
+  <button class="tab" data-action="goTab" data-arg="v-profile"><span class="ti">👤</span>Profil</button>
+</div></nav>
+
 <script>
 if (location.protocol === 'file:') {
   document.addEventListener('DOMContentLoaded', function () {

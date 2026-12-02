@@ -1,0 +1,17 @@
+Mise à jour 1.2.0 : parcours de leçons + barre d'onglets
+
+Fichiers à REMPLACER sur GitHub (mêmes chemins) :
+  index.html
+  css/style.css
+  js/ui.js
+  sw.js
+  data/config.json
+
+Ne change pas : css/theme.css, les autres fichiers js, data/badges.json, data/decks/*, data/dashboards/*, assets/ (dont prof-sheet.png).
+
+Réglages du parcours : data/config.json -> "path"
+  lessonSize : nombre de questions visé par leçon (10)
+  passScore  : score minimum pour valider une leçon (0.6 = 60 %)
+  chestBonus : points offerts par coffre (30)
+  reviewSize : taille de la révision de fin d'unité (10)
+  locked     : true = leçons à faire dans l'ordre ; false = toutes ouvertes

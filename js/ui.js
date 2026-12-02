@@ -1,7 +1,6 @@
-// Interface : affichage des écrans et gestion des actions (délégation d'événements via data-action).
-// Navigation : Accueil → Section (Niveau scolaire / Langue) → Niveau → Matière (catégories) → Quiz / Tableau de bord
+// Interface : écrans à onglets (Parcours · S'entraîner · Badges · Cadeaux · Profil) + quiz.
 // Types de questions : m (choix multiple) · t (saisie) · w (tracé au doigt, auto-évaluation)
-// Avatar « professeur » : réagit aux réponses (planche d'expressions assets/prof-sheet.png, réglable dans config.json → avatar)
+// Parcours : chaque catégorie d'un cours = une « unité » ; une unité = leçons + révision + coffre (réglages : config.json → path)
 import { app, deckQs, catQs } from './config.js';
 import * as store from './store.js';
 import { DB, me, save, today, dayDiff } from './store.js';
@@ -13,21 +12,49 @@ import * as audio from './audio.js';
 const $ = id => document.getElementById(id);
 const esc = s => { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; };
 const lvl = p => store.level(p, app.cfg.scoring.pointsPerLevel);
-const ctx = { section: null, level: null, deck: null };
+const ctx = { deck: null, from: 'path' };
 let S = null, selAv = null;
 
 const deckOf = id => app.cfg.decks.find(d => d.id === id);
 const levelOf = id => app.cfg.levels.find(l => l.id === id);
-const sectionOf = id => app.cfg.sections.find(s => s.id === id);
 const done = (p, qs) => qs.filter(q => ((p.st[q.id] || {}).ok || 0) >= 1).length;
 const decksOfLevel = id => app.cfg.decks.filter(d => d.level === id);
-const questionsOfLevel = id => decksOfLevel(id).flatMap(d => deckQs(d.id));
-const questionsOfSection = s => s.levels.flatMap(questionsOfLevel);
 const progressTxt = (p, qs) => done(p, qs) + ' / ' + qs.length + ' questions réussies';
-const noTrace = qs => qs.filter(q => q.t !== 'w');   // les exercices de tracé ne sont proposés que dans leur catégorie
+const noTrace = qs => qs.filter(q => q.t !== 'w');   // le tracé n'est proposé que dans sa catégorie / ses leçons
+
+/* ---------- réglages du parcours ---------- */
+const PC = () => ({ lessonSize: 10, passScore: 0.6, chestBonus: 30, reviewSize: 10, locked: true, ...(app.cfg.path || {}) });
+const curDeckId = () => { const p = me(); return p && p.course && deckOf(p.course) ? p.course : app.cfg.decks[0].id; };
+function pathRec(p, deckId) {
+  p.path = p.path || {};
+  const r = p.path[deckId] || (p.path[deckId] = {});
+  r.l = r.l || {}; r.c = r.c || {};      // l : leçons validées  { 'cat:i': {stars,best} } · c : coffres ouverts { cat: 1 }
+  return r;
+}
+// Les questions d'une catégorie sont réparties en leçons de taille à peu près égale (ordre des fichiers de données).
+function lessonsOf(deckId, catId) {
+  const qs = catQs(deckId, catId), n = qs.length; if (!n) return [];
+  const L = Math.max(1, Math.round(n / PC().lessonSize)), out = [];
+  for (let i = 0; i < L; i++) out.push(qs.slice(Math.floor(i * n / L), Math.floor((i + 1) * n / L)));
+  return out;
+}
+const unitComplete = (p, deckId, catId) => { const r = pathRec(p, deckId); const ls = lessonsOf(deckId, catId); return ls.length > 0 && ls.every((_, i) => ((r.l[catId + ':' + i] || {}).stars || 0) > 0); };
+function buildUnits(p, deckId) {
+  const d = deckOf(deckId), rec = pathRec(p, deckId), cfg = PC(); let prevDone = true;
+  const units = (d.categories || []).map(c => {
+    const lessons = lessonsOf(deckId, c.id).map((qs, i) => {
+      const key = c.id + ':' + i, stars = (rec.l[key] || {}).stars || 0, isDone = stars > 0;
+      const state = isDone ? 'done' : prevDone ? 'cur' : (cfg.locked ? 'lock' : 'open');
+      if (!isDone) prevDone = false;
+      return { key, i, qs, stars, state };
+    });
+    const complete = lessons.length > 0 && lessons.every(l => l.state === 'done');
+    return { cat: c, lessons, complete, review: complete ? 'ready' : 'lock', chest: complete ? (rec.c[c.id] ? 'opened' : 'ready') : 'lock' };
+  });
+  return units.filter(u => u.lessons.length);
+}
 
 /* ---------- avatar « professeur » ---------- */
-// La planche (grille cols × rows) contient les expressions ; states = [colonne, ligne] de chaque humeur (à partir de 0).
 const AVATAR_DEFAULT = {
   enabled: true, sheet: 'assets/prof-sheet.png', cols: 3, rows: 2, zoom: 1.08, height: 104, shiftY: 0,
   states: { think: [0, 0], good: [1, 0], great: [2, 0], bad: [0, 1], sad: [1, 1], wow: [2, 1] }
@@ -73,8 +100,9 @@ function avatarInit() {
   AV.cfg.states = { ...AVATAR_DEFAULT.states, ...((app.cfg.avatar || {}).states || {}) };
   mkAvatarBox('profQuiz', document.querySelector('#v-quiz .card'));
   mkAvatarBox('profEnd', document.querySelector('#v-end .card'));
+  mkAvatarBox('profHome', document.querySelector('#v-path .profslot'));
   if (AV.cfg.enabled === false || typeof Image === 'undefined') return;
-  const im = new Image();   // tant que l'image n'est pas chargée (ou absente), l'avatar reste caché et l'appli fonctionne normalement
+  const im = new Image();   // tant que l'image n'est pas chargée (ou absente), l'avatar reste caché
   im.onload = () => { AV.nw = im.naturalWidth; AV.nh = im.naturalHeight; AV.ok = true; Object.keys(AV.refs).forEach(paintAvatar); };
   im.onerror = () => { AV.ok = false; };
   im.src = AV.cfg.sheet;
@@ -82,16 +110,29 @@ function avatarInit() {
 const reactAnswer = (good, combo) => say('profQuiz', good ? (combo >= 3 ? 'great' : 'good') : 'bad');
 
 /* ---------- utilitaires d'écran ---------- */
+const TAB_VIEWS = ['v-path', 'v-train', 'v-badges', 'v-rewards', 'v-profile'];
+function updTopbar() {
+  const p = me(); if (!p) return;
+  $('tbAv').textContent = p.avatar; $('tbPts').textContent = p.points; $('tbLvl').textContent = 'Niveau ' + lvl(p);
+  $('tbBar').style.width = (p.points % app.cfg.scoring.pointsPerLevel) + '%';
+  let st = p.streak; if (p.lastDay && dayDiff(p.lastDay, today()) > 1) st = 0;
+  $('tbStreak').textContent = st;
+}
 function show(id) {
   document.querySelectorAll('.app>div[id^=v-]').forEach(e => e.classList.add('hidden'));
   $(id).classList.remove('hidden');
+  const tab = TAB_VIEWS.includes(id);
+  $('topbar').classList.toggle('hidden', !tab); $('tabbar').classList.toggle('hidden', !tab);
+  document.body.classList.toggle('with-tabs', tab);
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.arg === id));
+  if (tab) updTopbar();
   window.scrollTo(0, 0);
 }
 function toast(msg) { const t = $('toast'); t.textContent = msg; t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 2800); }
 export { toast };
 function updSnd() { document.querySelectorAll('.snd').forEach(b => b.textContent = audio.isOn() ? '🔊' : '🔇'); }
-const card = (action, attrs, icon, title, sub, alt) =>
-  `<button class="lvcard${alt ? ' alt' : ''}" data-action="${action}" ${attrs}><span class="ic">${icon}</span><span><b>${title}</b><small>${sub}</small></span></button>`;
+const card = (action, attrs, icon, title, sub, cls) =>
+  `<button class="lvcard${cls ? ' ' + cls : ''}" data-action="${action}" ${attrs}><span class="ic">${icon}</span><span><b>${title}</b><small>${sub}</small></span></button>`;
 
 /* ---------- profils ---------- */
 function goProfiles() {
@@ -113,76 +154,99 @@ function createProfile() {
   if (!n) return toast('Écris un prénom');
   audio.unlock();
   store.newProfile(n, selAv, app.cfg.defaultRewards);
-  audio.snd('ok'); goHome();
+  audio.snd('ok'); goPath();
 }
 
-/* ---------- menu de départ : sections ---------- */
-function goHome() {
-  const p = me(); if (!p) return goProfiles();
-  ctx.section = ctx.level = ctx.deck = null;
-  $('hAv').textContent = p.avatar; $('hName').textContent = p.name; $('hLvl').textContent = 'Niveau ' + lvl(p);
-  $('hBar').style.width = (p.points % app.cfg.scoring.pointsPerLevel) + '%';
-  $('hPts').textContent = p.points; $('hBal').textContent = p.points - p.spent;
-  let st = p.streak; if (p.lastDay && dayDiff(p.lastDay, today()) > 1) st = 0;
-  $('hStreak').textContent = st;
-  $('hDay').textContent = p.lastDay === today() ? '✅ Tu as déjà joué aujourd\'hui, bravo !' : 'Joue aujourd\'hui pour garder ta série 🔥';
-  $('seclist').innerHTML = app.cfg.sections.map((s, i) =>
-    card('showSection', `data-arg="${s.id}"`, s.icon, esc(s.name), esc(s.sub) + '<br>' + progressTxt(p, questionsOfSection(s)), i > 0)).join('');
-  const h = $('hHist');
-  h.innerHTML = p.history.length ? '' : '<p class="sub">Pas encore de partie.</p>';
-  p.history.slice(-5).reverse().forEach(x => {
-    const dk = deckOf(x.deck || 'hist');
-    h.insertAdjacentHTML('beforeend', `<div class="rw"><span>${x.date} · ${dk ? dk.icon + ' ' + esc(dk.name) : ''} · ${x.score}/${x.total}</span><b>+${x.pts} pts</b></div>`);
+/* ---------- onglet PARCOURS ---------- */
+const XS = [0, 46, 70, 46, 0, -46, -70, -46];     // décalage horizontal des boutons (effet de chemin sinueux)
+function nodeHtml(kind, state, k, attrs, icon, label, stars) {
+  const bubble = state === 'cur' ? '<div class="bubble">COMMENCER</div>' : '';
+  const st = stars != null ? `<div class="stars">${'★'.repeat(stars)}${'☆'.repeat(3 - stars)}</div>` : '';
+  return `<div class="node-row${state === 'cur' ? ' curRow' : ''}"><div class="node-wrap" style="transform:translateX(${XS[k % XS.length]}px)">${bubble}` +
+    `<button class="node ${state}" data-action="openNode" data-kind="${kind}" data-state="${state}" ${attrs} aria-label="${esc(label)}">${icon}</button>${st}</div></div>`;
+}
+function renderPath() {
+  const p = me(), deckId = curDeckId(), d = deckOf(deckId), units = buildUnits(p, deckId);
+  let k = 0, html = '';
+  units.forEach((u, n) => {
+    html += `<div class="unit-sep" data-unit="UNITÉ ${n + 1} · ${esc(d.name)}" data-name="${esc(u.cat.name)}"><span>${u.cat.icon} ${esc(u.cat.name)}</span></div>`;
+    u.lessons.forEach(l => {
+      const icon = l.state === 'done' ? '✓' : l.state === 'lock' ? '🔒' : '⭐';
+      html += nodeHtml('lesson', l.state, k++, `data-cat="${u.cat.id}" data-i="${l.i}"`, icon, 'Leçon ' + (l.i + 1), l.state === 'done' ? l.stars : null);
+    });
+    html += nodeHtml('review', u.review, k++, `data-cat="${u.cat.id}"`, u.review === 'lock' ? '🔒' : '🏋️', 'Révision de l\'unité');
+    html += nodeHtml('chest', u.chest, k++, `data-cat="${u.cat.id}"`, u.chest === 'lock' ? '🔒' : u.chest === 'opened' ? '✅' : '🎁', 'Coffre');
   });
-  updSnd(); show('v-home');
+  $('pathBox').innerHTML = html || '<p class="sub">Pas encore de leçon dans ce cours.</p>';
+  const first = units[0];
+  $('banUnit').textContent = 'UNITÉ 1 · ' + d.name; $('banName').textContent = first ? first.cat.name : d.name;
+}
+function updBanner() {
+  const v = $('v-path'); if (!v || v.classList.contains('hidden')) return;
+  const seps = Array.from(document.querySelectorAll('.unit-sep')); if (!seps.length) return;
+  let a = seps[0];
+  seps.forEach(s => { if (s.getBoundingClientRect().top <= window.innerHeight * 0.5) a = s; });
+  $('banUnit').textContent = a.dataset.unit; $('banName').textContent = a.dataset.name;
+}
+function goPath() {
+  const p = me(); if (!p) return goProfiles();
+  ctx.deck = curDeckId(); ctx.from = 'path';
+  renderPath(); show('v-path');
+  const pt = p.totalCorrect === 0 && !Object.keys(p.path || {}).length;
+  if (pt) say('profHome', 'good', 'Bienvenue ! Commence par la première leçon.');
+  else if (p.lastDay === today()) say('profHome', 'good', 'Beau travail aujourd\'hui, ' + p.name + ' !');
+  else say('profHome', 'think', 'Prêt pour une leçon, ' + p.name + ' ?');
+  setTimeout(() => { const cur = document.querySelector('.node.cur'); if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: 'center' }); updBanner(); }, 60);
+}
+function openNode(el) {
+  const kind = el.dataset.kind, state = el.dataset.state, cat = el.dataset.cat, deckId = curDeckId();
+  if (state === 'lock') return toast(kind === 'lesson' ? 'Termine d\'abord la leçon précédente 🔒' : 'Termine toutes les leçons de l\'unité 🔒');
+  audio.unlock();
+  if (kind === 'lesson') {
+    const i = +el.dataset.i, qs = lessonsOf(deckId, cat)[i]; if (!qs) return;
+    startPool(deckId, qs, qs.length, cat, { origin: 'path', lesson: { cat, i } });
+  } else if (kind === 'review') {
+    startPool(deckId, catQs(deckId, cat), PC().reviewSize, cat, { origin: 'path' });
+  } else if (kind === 'chest') {
+    if (state === 'opened') return toast('Coffre déjà ouvert ✅');
+    const p = me(), rec = pathRec(p, deckId), b = PC().chestBonus;
+    rec.c[cat] = 1; p.points += b; save(); audio.snd('badge');
+    toast('🎁 Coffre ouvert : +' + b + ' points !'); renderPath(); updTopbar();
+  }
 }
 
-/* ---------- section → niveaux ---------- */
-function showSection(id) {
-  const p = me(), s = sectionOf(id); ctx.section = id; ctx.level = ctx.deck = null;
-  $('secTitle').textContent = s.icon + ' ' + s.name;
-  $('secSub').textContent = s.sub;
-  $('levelList').innerHTML = s.levels.map(lid => {
-    const lv = levelOf(lid);
-    return card('showLevel', `data-arg="${lid}"`, lv.icon, esc(lv.name), esc(lv.sub) + '<br>' + progressTxt(p, questionsOfLevel(lid)), s.id !== 'school');
-  }).join('');
-  show('v-section');
+/* ---------- choix du cours ---------- */
+function showCourses(from) {
+  ctx.from = from || 'path';
+  const p = me(), cur = curDeckId();
+  $('coList').innerHTML = app.cfg.sections.map(s =>
+    `<h2 class="mt">${s.icon} ${esc(s.name)}</h2>` + s.levels.map(lid => {
+      const lv = levelOf(lid);
+      return decksOfLevel(lid).map(d => card('pickCourse', `data-arg="${d.id}"`, d.icon, esc(d.name),
+        esc(lv.name) + ' · ' + esc(d.desc || '') + '<br>' + progressTxt(p, deckQs(d.id)), d.id === cur ? 'sel' : '')).join('');
+    }).join('')).join('');
+  show('v-courses');
 }
-const goSectionBack = () => ctx.section ? showSection(ctx.section) : goHome();
+function pickCourse(id) { const p = me(); p.course = id; save(); ctx.deck = id; ctx.from === 'train' ? goTrain() : goPath(); }
+const leaveCourses = () => ctx.from === 'train' ? goTrain() : goPath();
 
-/* ---------- niveau → matières ---------- */
-function showLevel(id) {
-  const p = me(), lv = levelOf(id); ctx.level = id; ctx.deck = null;
-  if (!ctx.section) { const s = app.cfg.sections.find(x => x.levels.includes(id)); ctx.section = s ? s.id : null; }
-  $('lvTitle').textContent = lv.icon + ' ' + lv.name;
-  $('lvSub').textContent = 'Choisis une matière.';
-  $('deckList').innerHTML = decksOfLevel(id).map(d =>
-    card('showDeck', `data-arg="${d.id}"`, d.icon, esc(d.name) + (d.theme ? ' · ' + esc(d.theme) : ''), esc(d.desc || '') + '<br>' + progressTxt(p, deckQs(d.id)))).join('');
-  show('v-level');
-}
-const goLevelBack = () => ctx.level ? showLevel(ctx.level) : goHome();
-
-/* ---------- matière → catégories ---------- */
-function showDeck(id) {
-  const p = me(), d = deckOf(id); ctx.deck = id;
-  if (!ctx.level) ctx.level = d.level;
+/* ---------- onglet S'ENTRAÎNER ---------- */
+function goTrain() {
+  const p = me(), id = curDeckId(), d = deckOf(id); ctx.deck = id; ctx.from = 'train';
   const qs = deckQs(id), dn = done(p, qs);
-  $('dkTitle').textContent = d.icon + ' ' + d.name;
-  $('dkSub').textContent = d.theme ? 'Thème : ' + d.theme : (d.desc || '');
-  $('dkBar').style.width = (qs.length ? Math.round(dn / qs.length * 100) : 0) + '%';
-  $('dkProg').textContent = progressTxt(p, qs);
-  $('dkDash').innerHTML = d.dashboard ? `<button class="p full" data-action="showDash" data-arg="${d.id}">📊 Tableau de bord</button>` : '';
-  $('dkSessions').innerHTML = app.cfg.sessions.map(s =>
+  $('trCourse').textContent = d.icon + ' ' + d.name + ' ▾';
+  $('trBar').style.width = (qs.length ? Math.round(dn / qs.length * 100) : 0) + '%';
+  $('trProg').textContent = progressTxt(p, qs);
+  $('trDash').innerHTML = d.dashboard ? `<button class="p full" data-action="showDash" data-arg="${d.id}">📊 Tableau de bord</button>` : '';
+  $('trSessions').innerHTML = app.cfg.sessions.map(s =>
     `<button class="${s.primary ? 'p' : 's'} full" data-action="startQuiz" data-deck="${d.id}" data-n="${s.n}">${esc(s.label)}</button>`).join('');
-  const cats = d.categories || [];
-  $('catList').innerHTML = cats.map(c => {
+  $('trCats').innerHTML = (d.categories || []).map(c => {
     const cq = catQs(id, c.id), cd = done(p, cq);
     return `<div class="catcard"><b>${c.icon} ${esc(c.name)}</b><div class="prog"><div style="width:${cq.length ? Math.round(cd / cq.length * 100) : 0}%"></div></div><small class="sub flat">${cd} / ${cq.length} questions réussies</small>` +
       `<div class="row"><button class="p" data-action="startQuiz" data-deck="${d.id}" data-cat="${c.id}" data-n="${app.cfg.categorySize}">▶ Jouer</button></div></div>`;
-  }).join('') || '<p class="sub">Pas de catégories pour cette matière.</p>';
-  show('v-deck');
+  }).join('') || '<p class="sub">Pas de catégories pour ce cours.</p>';
+  show('v-train');
 }
-const goDeckBack = () => ctx.deck ? showDeck(ctx.deck) : goHome();
 
 /* ---------- tableau de bord ---------- */
 function showDash(deckId) {
@@ -200,14 +264,15 @@ function showDash(deckId) {
 }
 
 /* ---------- quiz ---------- */
-function startPool(deckId, pool, n, cat) {
+function startPool(deckId, pool, n, cat, meta) {
+  meta = meta || {};
   audio.unlock(); audio.snd('click');
   const qs = pick(pool, me().st, n);
-  S = { deck: deckId, cat: cat || null, req: n, qs, n: qs.length, pos: 0, score: 0, pts: 0, combo: 0, best: 0, answered: false };
+  S = { deck: deckId, cat: cat || null, req: n, qs, n: qs.length, pos: 0, score: 0, pts: 0, combo: 0, best: 0, answered: false, origin: meta.origin || 'train', lesson: meta.lesson || null };
   show('v-quiz'); render();
 }
 function startQuiz(deckId, n, catId) {
-  startPool(deckId, catId ? catQs(deckId, catId) : noTrace(deckQs(deckId)), n, catId);
+  startPool(deckId, catId ? catQs(deckId, catId) : noTrace(deckQs(deckId)), n, catId, { origin: 'train' });
 }
 function startWeak() {
   const p = me(), deckId = ctx.deck, dash = app.dashboards[deckId];
@@ -215,14 +280,18 @@ function startWeak() {
   dash.groups.forEach(g => g.items.forEach(it => { if (masteryLevel(st[it.g]) < 3) weak.add(it.g); }));
   const pool = noTrace(deckQs(deckId)).filter(q => skillsOf(q).some(s => weak.has(s)));
   if (pool.length < 3) return toast('Bravo, tout est déjà bien maîtrisé ! 🎉');
-  startPool(deckId, pool, 10, null);
+  startPool(deckId, pool, 10, null, { origin: 'dash' });
 }
 function practiceSkill(deckId, skill) {
   const pool = deckQs(deckId).filter(q => skillsOf(q).includes(skill));
   if (!pool.length) return toast('Pas encore de question sur cet élément');
-  startPool(deckId, pool, Math.min(10, pool.length), null);
+  startPool(deckId, pool, Math.min(10, pool.length), null, { origin: 'dash' });
 }
-function quitQuiz() { if (confirm('Quitter ? La partie ne sera pas comptée.')) goDeckBack(); }
+function leaveQuiz() {
+  const o = S ? S.origin : 'train'; S = null;
+  if (o === 'path') goPath(); else if (o === 'dash') showDash(ctx.deck); else goTrain();
+}
+function quitQuiz() { if (confirm('Quitter ? La partie ne sera pas comptée.')) leaveQuiz(); }
 const curQ = () => S.qs[S.pos];
 const typeLabel = t => t === 'm' ? 'Choix multiple' : t === 'w' ? 'À tracer' : 'À écrire';
 
@@ -358,27 +427,48 @@ function finish() {
   if (p.lastDay !== t) { p.streak = (p.lastDay && dayDiff(p.lastDay, t) === 1) ? p.streak + 1 : 1; p.lastDay = t; }
   p.bestStreak = Math.max(p.bestStreak, p.streak);
   p.history.push({ date: t, score: S.score, total: S.n, pts: total, deck: S.deck, cat: S.cat });
-  const gained = checkNew(p); save();
   const r = S.score / S.n;
+  let lessonMsg = '';
+  if (S.lesson) {                                   // validation d'une leçon du parcours
+    const cfg = PC(), rec = pathRec(p, S.deck), key = S.lesson.cat + ':' + S.lesson.i;
+    const was = unitComplete(p, S.deck, S.lesson.cat);
+    const stars = r >= 1 ? 3 : r >= .8 ? 2 : r >= cfg.passScore ? 1 : 0, old = (rec.l[key] || {}).stars || 0;
+    rec.l[key] = { stars: Math.max(stars, old), best: Math.max(S.score, (rec.l[key] || {}).best || 0) };
+    lessonMsg = stars ? '<p>Leçon validée : ' + '⭐'.repeat(stars) + '</p>' : '<p>Il faut au moins ' + Math.round(cfg.passScore * 100) + ' % pour valider la leçon. Réessaie !</p>';
+    if (!was && unitComplete(p, S.deck, S.lesson.cat)) lessonMsg += '<p>🎉 Unité terminée ! Un coffre t\'attend dans le parcours.</p>';
+  }
+  const gained = checkNew(p); save();
   $('eEmoji').textContent = r === 1 ? '🏆' : r >= .7 ? '👏' : r >= .5 ? '💪' : '📚';
   $('eTitle').textContent = r === 1 ? 'Sans faute !' : r >= .7 ? 'Bien joué !' : r >= .5 ? 'Pas mal !' : 'Continue, tu progresses !';
   $('eScore').textContent = 'Score : ' + S.score + ' / ' + S.n;
   $('ePts').innerHTML = '⭐ +' + total + ' points' + (bonus ? ' (dont +' + bonus + ' bonus sans faute)' : '') + '<br>🔥 Série : ' + p.streak + ' jour' + (p.streak > 1 ? 's' : '');
-  $('eNew').innerHTML = gained.map(b => '<p>🎉 Nouveau badge : <b>' + b.icon + ' ' + esc(b.name) + '</b></p>').join('');
+  $('eNew').innerHTML = lessonMsg + gained.map(b => '<p>🎉 Nouveau badge : <b>' + b.icon + ' ' + esc(b.name) + '</b></p>').join('');
   if (gained.length) say('profEnd', 'wow', 'Un nouveau badge !');
   else say('profEnd', r === 1 ? 'great' : r >= .7 ? 'good' : r >= .5 ? 'wow' : 'sad', r === 1 ? 'Sans faute, bravo !' : r >= .7 ? 'Très bien joué !' : r >= .5 ? 'Pas mal, on continue !' : 'On recommence, tu vas y arriver !');
   show('v-end'); audio.snd('win'); if (gained.length) setTimeout(() => audio.snd('badge'), 900);
 }
 
-/* ---------- badges ---------- */
+/* ---------- badges, profil, récompenses ---------- */
 function showBadges() {
   const p = me();
   $('bSub').textContent = p.badges.length + ' / ' + app.badges.length + ' débloqués';
   $('bList').innerHTML = app.badges.map(b => `<div class="badge${p.badges.includes(b.id) ? ' on' : ''}"><div class="ic">${b.icon}</div><b>${esc(b.name)}</b><small>${esc(b.desc)}</small></div>`).join('');
   show('v-badges');
 }
-
-/* ---------- récompenses ---------- */
+function showProfile() {
+  const p = me();
+  $('pfAv').textContent = p.avatar; $('pfName').textContent = p.name; $('pfLvl').textContent = 'Niveau ' + lvl(p) + ' · ' + p.points + ' points';
+  $('pfBar').style.width = (p.points % app.cfg.scoring.pointsPerLevel) + '%';
+  const cell = (v, l) => `<div class="stat"><b>${v}</b><small>${l}</small></div>`;
+  $('pfStats').innerHTML = cell(p.sessions, 'parties') + cell(p.totalCorrect, 'bonnes réponses') + cell(p.bestCombo, 'meilleur combo') +
+    cell(p.bestStreak, 'record de jours') + cell(p.perfect, 'sans faute') + cell(p.badges.length + '/' + app.badges.length, 'badges');
+  const h = $('pfHist'); h.innerHTML = p.history.length ? '' : '<p class="sub">Pas encore de partie.</p>';
+  p.history.slice(-8).reverse().forEach(x => {
+    const dk = deckOf(x.deck || 'hist');
+    h.insertAdjacentHTML('beforeend', `<div class="rw"><span>${x.date} · ${dk ? dk.icon + ' ' + esc(dk.name) : ''} · ${x.score}/${x.total}</span><b>+${x.pts} pts</b></div>`);
+  });
+  show('v-profile');
+}
 function showRewards() {
   const p = me(), bal = p.points - p.spent;
   $('rBal').textContent = 'Ton solde : ' + bal + ' points (tes points totaux et ton niveau ne baissent pas).';
@@ -428,15 +518,17 @@ function importText(t) {
 }
 
 /* ---------- actions (data-action) ---------- */
+const TAB_FN = { 'v-path': () => goPath(), 'v-train': () => goTrain(), 'v-badges': () => showBadges(), 'v-rewards': () => showRewards(), 'v-profile': () => showProfile() };
 const actions = {
   toggleSound: () => { audio.toggle(); updSnd(); },
-  goProfiles, goHome, goLevelBack, goSectionBack, goDeckBack, showBadges, showRewards, quitQuiz, createProfile, addReward, exportFile, exportCopy, startWeak,
+  goProfiles, goTrain, goPath, showBadges, showRewards, quitQuiz, leaveQuiz, createProfile, addReward, exportFile, exportCopy, startWeak, leaveCourses,
+  goTab: el => { audio.snd('click'); TAB_FN[el.dataset.arg](); },
   showNew: () => { $('newName').value = ''; selAv = app.cfg.avatars[0]; renderAvs(); show('v-new'); },
   pickAvatar: el => { selAv = el.dataset.arg; renderAvs(); },
-  pickProfile: el => { audio.unlock(); audio.snd('click'); DB.current = el.dataset.id; save(); goHome(); },
-  showSection: el => { audio.unlock(); audio.snd('click'); showSection(el.dataset.arg); },
-  showLevel: el => { audio.snd('click'); showLevel(el.dataset.arg); },
-  showDeck: el => { audio.snd('click'); showDeck(el.dataset.arg); },
+  pickProfile: el => { audio.unlock(); audio.snd('click'); DB.current = el.dataset.id; save(); goPath(); },
+  showCourses: el => { audio.snd('click'); showCourses(el.dataset.arg); },
+  pickCourse: el => { audio.snd('click'); pickCourse(el.dataset.arg); },
+  openNode: el => openNode(el),
   showDash: el => { audio.snd('click'); showDash(el.dataset.arg); },
   practiceSkill: el => practiceSkill(el.dataset.deck, el.dataset.skill),
   startQuiz: el => startQuiz(el.dataset.deck, +el.dataset.n, el.dataset.cat || null),
@@ -450,12 +542,12 @@ const actions = {
   pickFile: () => $('impFile').click(),
   toggleImpBox: () => $('impBox').classList.toggle('hidden'),
   importPasted: () => importText($('impText').value),
-  resetProfile: () => { if (confirm('Remettre ce profil à zéro (points, badges, historique) ?')) { store.resetProfile(me()); goHome(); } },
+  resetProfile: () => { if (confirm('Remettre ce profil à zéro (points, badges, historique, parcours) ?')) { const p = me(); store.resetProfile(p); p.path = {}; p.course = null; save(); goPath(); } },
   deleteProfile: () => { if (confirm('Supprimer définitivement ce profil ?')) { store.deleteProfile(DB.current); goProfiles(); } }
 };
 
 export function init() {
-  const st = document.createElement('style');   // styles du tracé et de l'avatar (évite de toucher à style.css)
+  const st = document.createElement('style');   // styles du tracé et de l'avatar
   st.textContent = '.trace canvas{display:block;width:100%;max-width:320px;aspect-ratio:1/1;margin:8px auto;border:2px dashed #cfd8dc;border-radius:16px;background:#fff;touch-action:none}.trace .row.center{justify-content:center}.center{text-align:center}' +
     '.prof-box{display:flex;align-items:center;gap:12px;margin-bottom:12px}.prof-box.hidden{display:none}' +
     '.prof-img{flex:none;border-radius:16px;border:2px solid #e5e5e5;background-color:#fff;background-repeat:no-repeat;overflow:hidden}' +
@@ -466,8 +558,9 @@ export function init() {
   avatarInit();
   document.addEventListener('click', e => {
     const el = e.target.closest('[data-action]');
-    if (el && actions[el.dataset.action] && !el.disabled) actions[el.dataset.action](el);
+    if (el && actions[el.dataset.action] && !(el.disabled)) actions[el.dataset.action](el);
   });
+  window.addEventListener('scroll', updBanner, { passive: true });
   $('check').onclick = check; $('skip').onclick = skip; $('next').onclick = next;
   $('answer').addEventListener('keydown', e => { if (e.key === 'Enter') S.answered ? next() : check(); });
   document.addEventListener('keydown', e => {
@@ -479,5 +572,5 @@ export function init() {
   });
   $('foot').textContent = app.cfg.name + ' · v' + app.cfg.version;
   updSnd();
-  if (DB.current && me()) goHome(); else goProfiles();
+  if (DB.current && me()) goPath(); else goProfiles();
 }

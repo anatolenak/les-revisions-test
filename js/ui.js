@@ -57,11 +57,11 @@ function avPick(id) {
   AE.sel = id; renderGallery();
 }
 function avRandom() { if (!AE) return; const id = randomAvatarId(AE.level, unlockAll()); if (id) { AE.sel = id; renderGallery(); } }
-let NEWFLOW = false;
 function avDone() {
-  const p = me(); if (AE && AE.sel) p.avatarId = AE.sel; save(); AE = null; audio.snd('ok'); toast('Personnage enregistré ✅');
+  const p = me(); if (AE.sel) p.avatarId = AE.sel; save(); AE = null; audio.snd('ok'); toast('Personnage enregistré ✅');
   NEWFLOW ? (NEWFLOW = false, goPath()) : showProfile();
 }
+let NEWFLOW = false;
 function avCancel() { AE = null; NEWFLOW ? (NEWFLOW = false, goPath()) : showProfile(); }
 function repaintAvatars() {                          // appelé quand les images sont prêtes (elles chargent un peu après l'affichage)
   const vis = id => !$(id).classList.contains('hidden');

@@ -1,0 +1,15 @@
+Mise à jour 1.6.0 : personnages manga (images) + thèmes en Histoire
+
+1) Enregistre les 2 planches générées dans la conversation sous ces noms exacts :
+     assets/avatars/sheet-1.png   (Lune, Capitaine, Idole / Pilote, Fille-chat, Ninja)
+     assets/avatars/sheet-2.png   (Écolière, Samouraï, Magicienne / Astronaute, Cuisinière, Super-héros)
+   Les planches sont découpées et détourées automatiquement par l'appli (pas de retouche à faire).
+
+2) Fichiers à REMPLACER sur GitHub :  index.html, js/ui.js, sw.js, data/config.json
+   Fichiers à AJOUTER :               js/avatars.js, data/avatars.json, assets/avatars/sheet-1.png, assets/avatars/sheet-2.png
+   Tu peux SUPPRIMER js/avatar.js (ancien dessin par le code, s'il avait été envoyé) : il n'est plus utilisé.
+
+3) Si un nom ne correspond pas à l'image, corrige-le dans data/avatars.json ("name"), ainsi que le niveau de déblocage ("lvl").
+   "cell": [colonne, ligne] en partant de 0.
+   Pour ajouter une planche : ajoute une ligne dans "sheets" et les personnages dans "characters".
+   Dans config.json, "avatarBuilder": { "unlockAll": true } débloque tout (test).

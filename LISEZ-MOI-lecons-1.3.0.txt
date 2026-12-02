@@ -1,0 +1,19 @@
+Mise à jour 1.3.0 : leçons avant les quiz, barre du haut fixe, profil via l'avatar
+
+Fichiers à REMPLACER sur GitHub (mêmes chemins) :
+  index.html
+  css/style.css
+  js/ui.js
+  js/config.js
+  sw.js
+  data/config.json
+
+Fichier à AJOUTER (nouveau dossier) :
+  data/lessons/hist.json     (le contenu des leçons d'Histoire)
+
+Ne change pas : css/theme.css, les autres fichiers js, data/badges.json, data/decks/*, data/dashboards/*, assets/ (dont prof-sheet.png).
+
+Ajouter des leçons à un autre cours (ex. maths) :
+  1. créer data/lessons/maths.json (même structure que hist.json : une entrée par identifiant de catégorie, avec des diapos)
+  2. dans data/config.json, ajouter  "lessons": "maths.json"  à la matière
+  Les catégories sans leçon n'ont pas de rond « Leçon » dans le parcours.

@@ -1,7 +1,7 @@
 // Service worker : fonctionnement hors ligne + mises à jour automatiques.
 // Stratégie « réseau d'abord » : en ligne, le téléphone récupère toujours la dernière version ;
 // hors connexion, il utilise la copie en cache. Mettre VERSION à jour à chaque publication (nettoie les anciens caches).
-const VERSION = '1.2.0';
+const VERSION = '1.3.0';
 const CACHE = 'anatole-' + VERSION;
 const CORE = [
   './', 'index.html', 'manifest.webmanifest',
@@ -15,12 +15,13 @@ self.addEventListener('install', e => {
   e.waitUntil((async () => {
     const c = await caches.open(CACHE);
     await c.addAll(CORE);
-    try { // les fichiers de questions et de tableaux de bord sont déduits de config.json : rien à maintenir ici
+    try { // questions, tableaux de bord et leçons sont déduits de config.json : rien à maintenir ici
       const cfg = await (await fetch('data/config.json', { cache: 'no-cache' })).json();
       const list = [];
       cfg.decks.forEach(d => {
         (d.files || [d.file]).forEach(f => list.push('data/decks/' + f));
         if (d.dashboard) list.push('data/dashboards/' + d.dashboard);
+        if (d.lessons) list.push('data/lessons/' + d.lessons);
       });
       await c.addAll(list);
     } catch (_) {}

@@ -16,10 +16,12 @@
 <div class="app">
 <div class="toast" id="toast"></div>
 
-<!-- BARRE DU HAUT (écrans à onglets) -->
+<!-- BARRE DU HAUT (fixe, écrans à onglets) : l'avatar + niveau ouvre le profil -->
 <div class="topbar hidden" id="topbar">
-  <span class="tav" id="tbAv"></span>
-  <div class="tlvl"><b id="tbLvl"></b><div class="lvl"><div id="tbBar"></div></div></div>
+  <button class="tprof" id="tbProf" data-action="goTab" data-arg="v-profile" aria-label="Mon profil">
+    <span class="tav" id="tbAv"></span>
+    <span class="tlvl"><b id="tbLvl"></b><span class="lvl"><span id="tbBar"></span></span></span>
+  </button>
   <span class="chip">⭐ <span id="tbPts">0</span></span>
   <span class="chip">🔥 <span id="tbStreak">0</span></span>
 </div>
@@ -53,15 +55,26 @@
   <div id="pathBox" class="path"></div>
 </div>
 
+<!-- LEÇON (lecture) -->
+<div id="v-lesson" class="hidden">
+  <div class="top"><span class="x" data-action="closeLesson">✕</span><div class="bar"><div class="fill" id="lsFill"></div></div><div class="count" id="lsCount"></div></div>
+  <div class="card lesson-card">
+    <div class="lesson-ico" id="lsIcon"></div><small class="lesson-unit" id="lsUnit"></small><h1 id="lsH"></h1>
+    <ul class="lesson-list" id="lsBody"></ul>
+    <div class="keybox hidden" id="lsKey"></div>
+    <div class="row end"><button class="s" id="lsPrev">⬅ Précédent</button><button class="p" id="lsNext">Suivant ➡</button></div>
+  </div>
+</div>
+
 <!-- CHOIX DU COURS -->
 <div id="v-courses" class="hidden">
   <div class="card"><div class="row between"><h1>📚 Choisis ton cours</h1><button class="s" data-action="leaveCourses">⬅ Retour</button></div>
   <div id="coList"></div></div>
 </div>
 
-<!-- ONGLET ENTRAÎNEMENT -->
+<!-- ONGLET S'ENTRAÎNER -->
 <div id="v-train" class="hidden">
-  <div class="card"><div class="row between"><h1>🎯 Entraînement</h1><button class="s" data-action="showCourses" data-arg="train" id="trCourse"></button></div>
+  <div class="card"><div class="row between"><h1>🎯 S'entraîner</h1><button class="s" data-action="showCourses" data-arg="train" id="trCourse"></button></div>
   <div class="prog"><div id="trBar"></div></div><small class="sub" id="trProg"></small>
   <div id="trDash"></div>
   <h2 class="mt">🎲 Tout mélanger</h2><div id="trSessions"></div></div>
@@ -90,7 +103,7 @@
     <button class="d full" data-action="resetProfile">Réinitialiser ce profil</button>
     <button class="d full" data-action="deleteProfile">Supprimer ce profil</button></div></div>
 
-<!-- ONGLET PROFIL -->
+<!-- PROFIL (ouvert depuis l'avatar de la barre du haut) -->
 <div id="v-profile" class="hidden">
   <div class="card center"><div class="bigemoji" id="pfAv"></div><h1 id="pfName"></h1><p class="sub flat" id="pfLvl"></p>
     <div class="lvl"><div id="pfBar"></div></div>
@@ -126,7 +139,6 @@
   <button class="tab" data-action="goTab" data-arg="v-train"><span class="ti">🎯</span>S'entraîner</button>
   <button class="tab" data-action="goTab" data-arg="v-badges"><span class="ti">🏅</span>Badges</button>
   <button class="tab" data-action="goTab" data-arg="v-rewards"><span class="ti">🎁</span>Cadeaux</button>
-  <button class="tab" data-action="goTab" data-arg="v-profile"><span class="ti">👤</span>Profil</button>
 </div></nav>
 
 <script>

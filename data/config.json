@@ -1,7 +1,7 @@
 {
- "version": "1.2.0",
+ "version": "1.3.0",
  "name": "Les révisions d'Anatole",
- "news": "Nouveau : un parcours de leçons avec une barre d'onglets en bas !",
+ "news": "Nouveau : des leçons avant les quiz, et une barre du haut qui reste visible !",
  "storageKey": "quizHistoire6e",
  "avatar": {
   "enabled": true,
@@ -43,6 +43,7 @@
   "passScore": 0.6,
   "chestBonus": 30,
   "reviewSize": 10,
+  "lessonPoints": 10,
   "locked": true
  },
  "scoring": {
@@ -150,6 +151,7 @@
    "files": [
     "hist.json"
    ],
+   "lessons": "hist.json",
    "typedHint": "Écris ta réponse, avec les accents",
    "categories": [
     {

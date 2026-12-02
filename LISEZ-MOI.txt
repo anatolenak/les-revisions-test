@@ -1,0 +1,20 @@
+Mise à jour 1.6.0 (à installer par-dessus la 1.4.0) : personnages manga pré-faits + thèmes en Histoire
+
+Fichiers à REMPLACER (mêmes chemins) :
+  index.html
+  js/ui.js
+  sw.js
+  data/config.json
+
+Fichiers à AJOUTER :
+  js/avatars.js
+  data/avatars.json
+  assets/avatars/sheet-1.png
+  assets/avatars/sheet-2.png
+
+Fichier à SUPPRIMER (ancien créateur dessiné par le code, devenu inutile) :
+  js/avatar.js
+
+Ne touche à rien d'autre. Les profils sont conservés.
+Si un nom de personnage ne correspond pas à son image : data/avatars.json -> "name".
+Niveau de déblocage : "lvl". Tout débloquer pour tester : data/config.json -> "avatarBuilder": { "unlockAll": true }.

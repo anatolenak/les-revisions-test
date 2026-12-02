@@ -1,7 +1,8 @@
-// Interface : écrans à onglets (Parcours · S'entraîner · Badges · Cadeaux) + profil (via l'avatar) + créateur de personnage + leçons + quiz.
+// Interface : écrans à onglets (Parcours · S'entraîner · Badges · Cadeaux) + profil (via l'avatar) + choix du personnage + leçons + quiz.
 // Types de questions : m (choix multiple) · t (saisie) · w (tracé au doigt, auto-évaluation)
 // Parcours : chaque catégorie d'un cours = une « unité » ; une unité = [leçon à lire] + quiz + révision + coffre (config.json → path)
 // Matières et thèmes : config.json → subjects (ex. « Histoire ») ; chaque thème est un « deck » avec "subject": "<id de la matière>".
+// Personnages : js/avatars.js + data/avatars.json (images en grille dans assets/avatars/).
 import { app, deckQs, catQs } from './config.js';
 import * as store from './store.js';
 import { DB, me, save, today, dayDiff } from './store.js';
@@ -9,14 +10,14 @@ import { judge, pick, shuffle, gain } from './engine.js';
 import { checkNew, distinct } from './badges.js';
 import { MASTERY, skillsOf, skillStats, masteryLevel, groupLevels } from './mastery.js';
 import * as audio from './audio.js';
-import { avatarSvg, defaultAvatar, randomAvatar, Editor, AVATAR_CSS } from './avatar.js';
+import { loadAvatars, avatarList, avatarById, avatarImg, avatarLocked, defaultAvatarId, randomAvatarId, AVATARS_CSS } from './avatars.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; };
 const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>');   // **gras** et *italique* dans les leçons
 const lvl = p => store.level(p, app.cfg.scoring.pointsPerLevel);
 const ctx = { deck: null, from: 'path' };
-let S = null, LS = null, AE = null, NEWAV = null, avFrom = 'profile';
+let S = null, LS = null, AE = null, NEWAV = '';
 
 const deckOf = id => app.cfg.decks.find(d => d.id === id);
 const levelOf = id => app.cfg.levels.find(l => l.id === id);
@@ -27,21 +28,50 @@ const themeName = d => d.subject && d.theme ? d.theme : d.name;      // nom cour
 const progressTxt = (p, qs) => done(p, qs) + ' / ' + qs.length + ' questions réussies';
 const noTrace = qs => qs.filter(q => q.t !== 'w');   // le tracé n'est proposé que dans sa catégorie / ses quiz
 
-/* ---------- personnage (avatar chibi) ---------- */
-const avSvg = (p, mode) => { if (!p.avatarCfg) p.avatarCfg = defaultAvatar(p.name); return avatarSvg(p.avatarCfg, mode || 'head'); };
+/* ---------- personnage (images manga) ---------- */
 const unlockAll = () => !!(app.cfg.avatarBuilder && app.cfg.avatarBuilder.unlockAll);
+const avImg = (id, kind, emoji) => {                 // image du personnage, ou petit emoji tant que les planches ne sont pas en ligne
+  const src = id ? avatarImg(id, kind === 'full' ? 'full' : 'head') : '';
+  return src ? `<img class="avimg ${kind}" src="${src}" alt="">` : `<span class="avemoji">${esc(emoji || '🙂')}</span>`;
+};
+function avId(p) { if (!p.avatarId) { const id = defaultAvatarId(p.name); if (id) p.avatarId = id; } return p.avatarId || ''; }
+const avHtml = (p, kind) => avImg(avId(p), kind, p.avatar);
 function openAvatar(from) {
-  const p = me(); if (!p.avatarCfg) p.avatarCfg = defaultAvatar(p.name);
-  avFrom = from;
-  AE = new Editor({ cfg: p.avatarCfg, level: lvl(p), unlockAll: unlockAll(), toast,
-    els: { prev: $('avPrev'), tabs: $('avTabs'), grid: $('avGrid'), presets: $('avPresets') } });
-  show('v-avatar');
+  const p = me();
+  AE = { from, sel: avId(p), level: lvl(p) };
+  renderGallery(); show('v-avatar');
 }
+function renderGallery() {
+  const list = avatarList(), cur = avatarById(AE.sel);
+  $('avPrev').innerHTML = cur ? `<img class="avimg full" src="${cur.img.full}" alt="">` : '<span class="avemoji">🙂</span>';
+  $('avName').textContent = cur ? cur.name : '';
+  $('avGrid').innerHTML = list.map(a => {
+    const lock = avatarLocked(a, AE.level, unlockAll());
+    return `<button class="av-ch${a.id === AE.sel ? ' sel' : ''}${lock ? ' locked' : ''}" data-action="avPick" data-arg="${esc(a.id)}"><span class="th"><img class="avimg" src="${a.img.thumb}" alt=""></span><small>${esc(a.name)}${lock ? '<br>🔒 Niv. ' + (a.lvl || 1) : ''}</small></button>`;
+  }).join('');
+  $('avInfo').textContent = list.length ? '' : 'Les images des personnages ne sont pas encore en ligne (dossier assets/avatars/).';
+}
+function avPick(id) {
+  const a = avatarById(id); if (!a || !AE) return;
+  if (avatarLocked(a, AE.level, unlockAll())) return toast('🔒 Ce personnage se débloque au niveau ' + (a.lvl || 1) + ' !');
+  AE.sel = id; renderGallery();
+}
+function avRandom() { if (!AE) return; const id = randomAvatarId(AE.level, unlockAll()); if (id) { AE.sel = id; renderGallery(); } }
+let NEWFLOW = false;
 function avDone() {
-  const p = me(); p.avatarCfg = { ...AE.cfg }; save(); AE = null; audio.snd('ok'); toast('Personnage enregistré ✅');
-  avFrom === 'new' ? goPath() : showProfile();
+  const p = me(); if (AE && AE.sel) p.avatarId = AE.sel; save(); AE = null; audio.snd('ok'); toast('Personnage enregistré ✅');
+  NEWFLOW ? (NEWFLOW = false, goPath()) : showProfile();
 }
-function avCancel() { AE = null; avFrom === 'new' ? goPath() : showProfile(); }
+function avCancel() { AE = null; NEWFLOW ? (NEWFLOW = false, goPath()) : showProfile(); }
+function repaintAvatars() {                          // appelé quand les images sont prêtes (elles chargent un peu après l'affichage)
+  const vis = id => !$(id).classList.contains('hidden');
+  if (vis('v-profiles')) renderPlist();
+  if (vis('v-new')) newRandom();
+  if (!me()) return;
+  if (TAB_VIEWS.some(vis)) updTopbar();
+  if (vis('v-profile')) showProfile();
+  if (vis('v-avatar') && AE) { if (!AE.sel) AE.sel = avId(me()); renderGallery(); }
+}
 
 /* ---------- réglages du parcours ---------- */
 const PC = () => ({ lessonSize: 10, passScore: 0.6, chestBonus: 30, reviewSize: 10, lessonPoints: 10, locked: true, ...(app.cfg.path || {}) });
@@ -142,7 +172,7 @@ const reactAnswer = (good, combo) => say('profQuiz', good ? (combo >= 3 ? 'great
 const TAB_VIEWS = ['v-path', 'v-train', 'v-badges', 'v-rewards', 'v-profile'];   // écrans avec barre du haut et barre d'onglets
 function updTopbar() {
   const p = me(); if (!p) return;
-  $('tbAv').innerHTML = avSvg(p, 'head'); $('tbPts').textContent = p.points; $('tbLvl').textContent = 'Niveau ' + lvl(p);
+  $('tbAv').innerHTML = avHtml(p, 'head'); $('tbPts').textContent = p.points; $('tbLvl').textContent = 'Niveau ' + lvl(p);
   $('tbBar').style.width = (p.points % app.cfg.scoring.pointsPerLevel) + '%';
   let st = p.streak; if (p.lastDay && dayDiff(p.lastDay, today()) > 1) st = 0;
   $('tbStreak').textContent = st;
@@ -168,26 +198,28 @@ const card = (action, attrs, icon, title, sub, cls) =>
   `<button class="lvcard${cls ? ' ' + cls : ''}" data-action="${action}" ${attrs}><span class="ic">${icon}</span><span><b>${title}</b><small>${sub}</small></span></button>`;
 
 /* ---------- profils ---------- */
-function goProfiles() {
-  DB.current = null; save();
+function renderPlist() {
   $('nbq').textContent = app.questions.length;
   const l = $('plist');
   l.innerHTML = DB.profiles.length ? '' : '<p class="sub">Aucun profil pour l\'instant. Crée le premier !</p>';
   DB.profiles.forEach(p => {
     l.insertAdjacentHTML('beforeend',
-      `<button class="prof" data-action="pickProfile" data-id="${esc(p.id)}"><span class="av">${avSvg(p, 'head')}</span><span>${esc(p.name)}<br><small>Niveau ${lvl(p)} · ${p.points} pts</small></span></button>`);
+      `<button class="prof" data-action="pickProfile" data-id="${esc(p.id)}"><span class="av">${avHtml(p, 'head')}</span><span>${esc(p.name)}<br><small>Niveau ${lvl(p)} · ${p.points} pts</small></span></button>`);
   });
-  updSnd(); show('v-profiles');
 }
-function showNew() { $('newName').value = ''; NEWAV = randomAvatar(1); $('newAv').innerHTML = avatarSvg(NEWAV, 'full'); show('v-new'); }
-function newRandom() { NEWAV = randomAvatar(1); $('newAv').innerHTML = avatarSvg(NEWAV, 'full'); }
+function goProfiles() {
+  DB.current = null; save();
+  renderPlist(); updSnd(); show('v-profiles');
+}
+function showNew() { $('newName').value = ''; newRandom(); show('v-new'); }
+function newRandom() { NEWAV = randomAvatarId(1, false); $('newAv').innerHTML = avImg(NEWAV, 'full', '🙂'); }
 function createProfile() {
   const n = $('newName').value.trim();
   if (!n) return toast('Écris un prénom');
   audio.unlock();
   const p = store.newProfile(n, '🙂', app.cfg.defaultRewards);
-  p.avatarCfg = NEWAV || defaultAvatar(n); save();
-  audio.snd('ok'); openAvatar('new');
+  p.avatarId = NEWAV || defaultAvatarId(n) || ''; save();
+  audio.snd('ok'); NEWFLOW = true; openAvatar('new');
 }
 
 /* ---------- onglet PARCOURS ---------- */
@@ -519,7 +551,10 @@ function finish() {
     lessonMsg = stars ? '<p>Quiz validé : ' + '⭐'.repeat(stars) + '</p>' : '<p>Il faut au moins ' + Math.round(cfg.passScore * 100) + ' % pour valider le quiz. Réessaie !</p>';
     if (!was && unitComplete(p, S.deck, S.lesson.cat)) lessonMsg += '<p>🎉 Unité terminée ! Un coffre t\'attend dans le parcours.</p>';
   }
-  if (lvl(p) > lvBefore) lessonMsg += '<p>🆙 Niveau ' + lvl(p) + ' ! De nouveaux costumes sont peut-être débloqués dans « Mon personnage » 👕</p>';
+  if (lvl(p) > lvBefore) {
+    const nw = avatarList().filter(a => (a.lvl || 1) === lvl(p));
+    lessonMsg += '<p>🆙 Niveau ' + lvl(p) + ' !' + (nw.length ? ' Nouveau personnage débloqué : <b>' + nw.map(a => esc(a.name)).join(', ') + '</b> 🎉' : '') + '</p>';
+  }
   const gained = checkNew(p); save();
   $('eEmoji').textContent = r === 1 ? '🏆' : r >= .7 ? '👏' : r >= .5 ? '💪' : '📚';
   $('eTitle').textContent = r === 1 ? 'Sans faute !' : r >= .7 ? 'Bien joué !' : r >= .5 ? 'Pas mal !' : 'Continue, tu progresses !';
@@ -540,7 +575,7 @@ function showBadges() {
 }
 function showProfile() {
   const p = me();
-  $('pfAv').innerHTML = avSvg(p, 'full'); $('pfName').textContent = p.name; $('pfLvl').textContent = 'Niveau ' + lvl(p) + ' · ' + p.points + ' points';
+  $('pfAv').innerHTML = avHtml(p, 'full'); $('pfName').textContent = p.name; $('pfLvl').textContent = 'Niveau ' + lvl(p) + ' · ' + p.points + ' points';
   $('pfBar').style.width = (p.points % app.cfg.scoring.pointsPerLevel) + '%';
   const cell = (v, l) => `<div class="stat"><b>${v}</b><small>${l}</small></div>`;
   $('pfStats').innerHTML = cell(p.sessions, 'parties') + cell(p.totalCorrect, 'bonnes réponses') + cell(p.bestCombo, 'meilleur combo') +
@@ -604,13 +639,10 @@ function importText(t) {
 const TAB_FN = { 'v-path': () => goPath(), 'v-train': () => goTrain(), 'v-badges': () => showBadges(), 'v-rewards': () => showRewards(), 'v-profile': () => showProfile() };
 const actions = {
   toggleSound: () => { audio.toggle(); updSnd(); },
-  goProfiles, goTrain, goPath, showBadges, showRewards, quitQuiz, leaveQuiz, createProfile, addReward, exportFile, exportCopy, startWeak, leaveCourses, closeLesson, showNew, newRandom, avDone, avCancel,
+  goProfiles, goTrain, goPath, showBadges, showRewards, quitQuiz, leaveQuiz, createProfile, addReward, exportFile, exportCopy, startWeak, leaveCourses, closeLesson, showNew, newRandom, avDone, avCancel, avRandom,
   goTab: el => { audio.snd('click'); TAB_FN[el.dataset.arg](); },
-  avEdit: () => openAvatar('profile'),
-  avTab: el => AE && AE.setTab(el.dataset.arg),
-  avPick: el => { if (AE) { AE.pick(el.dataset.arg); audio.snd('click'); } },
-  avPreset: el => { if (AE) { AE.preset(+el.dataset.arg); audio.snd('click'); } },
-  avRandom: () => { if (AE) { AE.randomize(); audio.snd('click'); } },
+  avEdit: () => { NEWFLOW = false; openAvatar('profile'); },
+  avPick: el => { avPick(el.dataset.arg); audio.snd('click'); },
   pickProfile: el => { audio.unlock(); audio.snd('click'); DB.current = el.dataset.id; save(); goPath(); },
   showCourses: el => { audio.snd('click'); showCourses(el.dataset.arg); },
   openSubject: el => { audio.snd('click'); showThemes(el.dataset.arg); },
@@ -629,13 +661,13 @@ const actions = {
   pickFile: () => $('impFile').click(),
   toggleImpBox: () => $('impBox').classList.toggle('hidden'),
   importPasted: () => importText($('impText').value),
-  resetProfile: () => { if (confirm('Remettre ce profil à zéro (points, badges, historique, parcours) ?')) { const p = me(), av = p.avatarCfg; store.resetProfile(p); p.path = {}; p.course = null; p.avatarCfg = av; save(); goPath(); } },
+  resetProfile: () => { if (confirm('Remettre ce profil à zéro (points, badges, historique, parcours) ?')) { const p = me(), av = p.avatarId; store.resetProfile(p); p.path = {}; p.course = null; if (av) p.avatarId = av; save(); goPath(); } },
   deleteProfile: () => { if (confirm('Supprimer définitivement ce profil ?')) { store.deleteProfile(DB.current); goProfiles(); } }
 };
 
 export function init() {
-  const st = document.createElement('style');   // styles du tracé, de l'avatar « professeur » et du créateur de personnage
-  st.textContent = AVATAR_CSS + '.trace canvas{display:block;width:100%;max-width:320px;aspect-ratio:1/1;margin:8px auto;border:2px dashed #cfd8dc;border-radius:16px;background:#fff;touch-action:none}.trace .row.center{justify-content:center}.center{text-align:center}' +
+  const st = document.createElement('style');   // styles des personnages, du tracé et de l'avatar « professeur »
+  st.textContent = AVATARS_CSS + '.trace canvas{display:block;width:100%;max-width:320px;aspect-ratio:1/1;margin:8px auto;border:2px dashed #cfd8dc;border-radius:16px;background:#fff;touch-action:none}.trace .row.center{justify-content:center}.center{text-align:center}' +
     '.prof-box{display:flex;align-items:center;gap:12px;margin-bottom:12px}.prof-box.hidden{display:none}' +
     '.prof-img{flex:none;border-radius:16px;border:2px solid #e5e5e5;background-color:#fff;background-repeat:no-repeat;overflow:hidden}' +
     '.prof-img.pop{animation:profpop .35s ease-out}@keyframes profpop{0%{transform:scale(.85)}60%{transform:scale(1.1)}100%{transform:scale(1)}}' +
@@ -660,5 +692,6 @@ export function init() {
   });
   $('foot').textContent = app.cfg.name + ' · v' + app.cfg.version;
   updSnd();
+  loadAvatars().then(repaintAvatars);          // les images des personnages se préparent en arrière-plan
   if (DB.current && me()) goPath(); else goProfiles();
 }

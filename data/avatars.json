@@ -1,0 +1,137 @@
+{
+ "_aide": "Une planche = une image en grille. 'cell' = [colonne, ligne] en partant de 0. 'lvl' = niveau qui débloque le personnage. Change les noms ici si besoin.",
+ "sheets": [
+  {
+   "file": "assets/avatars/sheet-1.png",
+   "cols": 3,
+   "rows": 2
+  },
+  {
+   "file": "assets/avatars/sheet-2.png",
+   "cols": 3,
+   "rows": 2
+  }
+ ],
+ "characters": [
+  {
+   "id": "lune",
+   "name": "Lune",
+   "sheet": 0,
+   "cell": [
+    0,
+    0
+   ],
+   "lvl": 1
+  },
+  {
+   "id": "capitaine",
+   "name": "Capitaine",
+   "sheet": 0,
+   "cell": [
+    1,
+    0
+   ],
+   "lvl": 2
+  },
+  {
+   "id": "idole",
+   "name": "Idole",
+   "sheet": 0,
+   "cell": [
+    2,
+    0
+   ],
+   "lvl": 2
+  },
+  {
+   "id": "pilote",
+   "name": "Pilote",
+   "sheet": 0,
+   "cell": [
+    0,
+    1
+   ],
+   "lvl": 3
+  },
+  {
+   "id": "nekomimi",
+   "name": "Fille-chat",
+   "sheet": 0,
+   "cell": [
+    1,
+    1
+   ],
+   "lvl": 1
+  },
+  {
+   "id": "ninja",
+   "name": "Ninja",
+   "sheet": 0,
+   "cell": [
+    2,
+    1
+   ],
+   "lvl": 3
+  },
+  {
+   "id": "ecoliere",
+   "name": "Écolière",
+   "sheet": 1,
+   "cell": [
+    0,
+    0
+   ],
+   "lvl": 1
+  },
+  {
+   "id": "samourai",
+   "name": "Samouraï",
+   "sheet": 1,
+   "cell": [
+    1,
+    0
+   ],
+   "lvl": 3
+  },
+  {
+   "id": "magicienne",
+   "name": "Magicienne",
+   "sheet": 1,
+   "cell": [
+    2,
+    0
+   ],
+   "lvl": 4
+  },
+  {
+   "id": "astronaute",
+   "name": "Astronaute",
+   "sheet": 1,
+   "cell": [
+    0,
+    1
+   ],
+   "lvl": 5
+  },
+  {
+   "id": "cuisiniere",
+   "name": "Cuisinière",
+   "sheet": 1,
+   "cell": [
+    1,
+    1
+   ],
+   "lvl": 2
+  },
+  {
+   "id": "hero",
+   "name": "Super-héros",
+   "sheet": 1,
+   "cell": [
+    2,
+    1
+   ],
+   "lvl": 4
+  }
+ ]
+}

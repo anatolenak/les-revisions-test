@@ -1,7 +1,7 @@
 {
- "version": "1.6.0",
+ "version": "1.7.0",
  "name": "Les révisions d'Anatole",
- "news": "Nouveau : choisis ton personnage manga et débloque-en de nouveaux !",
+ "news": "Nouveau : cours d'anglais (chambre, loisirs, présent simple, routines, Thanksgiving) !",
  "storageKey": "quizHistoire6e",
  "avatarBuilder": {
   "unlockAll": false
@@ -116,9 +116,10 @@
   {
    "id": "lang",
    "icon": "🌏",
-   "name": "Langue",
-   "sub": "Le khmer : lettres, voyelles et chiffres",
+   "name": "Langues",
+   "sub": "Anglais et khmer",
    "levels": [
+    "anglais",
     "khmer"
    ]
   }
@@ -135,6 +136,12 @@
    "icon": "✏️",
    "name": "CM1",
    "sub": "Mathématiques"
+  },
+  {
+   "id": "anglais",
+   "icon": "🇬🇧",
+   "name": "Anglais",
+   "sub": "Leçons et vocabulaire"
   },
   {
    "id": "khmer",
@@ -251,6 +258,45 @@
      "id": "problemes",
      "icon": "🧩",
      "name": "Problèmes"
+    }
+   ]
+  },
+  {
+   "id": "anglais",
+   "level": "anglais",
+   "icon": "🇬🇧",
+   "name": "Anglais",
+   "desc": "La chambre, les loisirs, le présent simple, les routines, Thanksgiving",
+   "files": [
+    "anglais.json"
+   ],
+   "lessons": "anglais.json",
+   "typedHint": "Écris ta réponse (en anglais si on te le demande)",
+   "categories": [
+    {
+     "id": "bedroom",
+     "icon": "🛏️",
+     "name": "La chambre de Julie"
+    },
+    {
+     "id": "hobbies",
+     "icon": "🎨",
+     "name": "Les loisirs"
+    },
+    {
+     "id": "present",
+     "icon": "⏱️",
+     "name": "Le présent simple"
+    },
+    {
+     "id": "routine",
+     "icon": "🌅",
+     "name": "Les routines"
+    },
+    {
+     "id": "thanksgiving",
+     "icon": "🦃",
+     "name": "Thanksgiving"
     }
    ]
   },

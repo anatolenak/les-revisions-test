@@ -1,0 +1,286 @@
+{
+ "bedroom": {
+  "title": "La chambre de Julie",
+  "slides": [
+   {
+    "icon": "🛏️",
+    "h": "In Julie's bedroom",
+    "p": [
+     "*Julie's bedroom's messy.* It's colourful and big.",
+     "*I can see a garden.*",
+     "*She has a cat.* It's on the closet.",
+     "**messy** = en désordre · **colourful** = coloré · **big** = grand"
+    ],
+    "key": "Pour décrire une pièce : messy, colourful, big…"
+   },
+   {
+    "icon": "🪑",
+    "h": "Le mobilier (vocabulary)",
+    "p": [
+     "**a cupboard / a closet** = une armoire, un placard",
+     "**shelves** = des étagères · **a lamp** = une lampe",
+     "**a desk** = un bureau · **a computer** = un ordinateur · **a bed** = un lit",
+     "**a night table** = une table de nuit · **a coffee table** = une table basse",
+     "**soft toys** = des peluches · **a carpet / a rug** = un tapis · **the floor** = le sol"
+    ]
+   },
+   {
+    "icon": "👉",
+    "h": "There is / There are",
+    "p": [
+     "**There's** a desk. **There's** a computer. **There's** a bed. **There's** a night table.",
+     "**There are** books on the shelves. **There are** cds on the floor.",
+     "On parle d'un seul objet → **There is** (There's). De plusieurs → **There are**."
+    ],
+    "key": "Singulier → There is · Pluriel → There are"
+   },
+   {
+    "icon": "📍",
+    "h": "Où sont les choses ? (prepositions)",
+    "p": [
+     "**on** = sur · **in** = dans · **under** = sous",
+     "**next to** = à côté de · **between** = entre",
+     "**on the left** = à gauche · **on the right** = à droite · **on the floor** = par terre",
+     "*There's a coffee table next to the desk.* · *The cat is on the closet.*"
+    ]
+   }
+  ]
+ },
+ "hobbies": {
+  "title": "Les loisirs",
+  "slides": [
+   {
+    "icon": "🐴",
+    "h": "Julie's hobbies",
+    "p": [
+     "*Julie has many hobbies.*",
+     "She **likes** horse riding. She **loves** animals (pets). She **enjoys** reading.",
+     "She **dislikes** playing volleyball. She **hates** sports. She **doesn't like** swimming."
+    ]
+   },
+   {
+    "icon": "❤️",
+    "h": "Aimer ou ne pas aimer",
+    "p": [
+     "👍 **like** = aimer · **love** = adorer · **enjoy** = apprécier, prendre plaisir à",
+     "👎 **don't like / dislike** = ne pas aimer · **hate** = détester",
+     "Après ces verbes, le verbe d'action se termine par **-ing** : *I like reading.*"
+    ],
+    "key": "like / love / enjoy / hate + verbe en -ing"
+   },
+   {
+    "icon": "🎧",
+    "h": "Audrey's hobbies",
+    "p": [
+     "Audrey **enjoys** listening to music, playing football and playing video games.",
+     "She **dislikes** riding a bike (= cycling). She **likes** painting and drawing.",
+     "She **hates** reading. She **doesn't like** swimming."
+    ]
+   },
+   {
+    "icon": "🏇",
+    "h": "Vocabulaire : les loisirs (1)",
+    "p": [
+     "**reading** = lire · **horse riding** = faire du cheval",
+     "**playing video games** = jouer aux jeux vidéo · **listening to music** = écouter de la musique",
+     "**singing** = chanter · **painting / drawing** = peindre / dessiner",
+     "**riding a bike = cycling** = faire du vélo · **swimming** = nager"
+    ]
+   },
+   {
+    "icon": "🎬",
+    "h": "Vocabulaire : les loisirs (2)",
+    "p": [
+     "**taking photos** = prendre des photos · **running** = courir",
+     "**dancing** = danser · **watching series** = regarder des séries",
+     "**going out** = sortir · **going to the cinema** = aller au cinéma",
+     "**skateboarding** = faire du skate · **ICT** = l'informatique"
+    ]
+   },
+   {
+    "icon": "💬",
+    "h": "What are your hobbies?",
+    "p": [
+     "*I love running.* · *I like eating Italian food.* · *I don't like reading.*",
+     "**Do you like dancing?** → **Yes, I do.** / **No, I don't.**",
+     "Pour poser la question : *Do you like…?*"
+    ],
+    "key": "Do you like… ? → Yes, I do. / No, I don't."
+   }
+  ]
+ },
+ "present": {
+  "title": "Le présent simple",
+  "slides": [
+   {
+    "icon": "⏱️",
+    "h": "À quoi sert le présent simple ?",
+    "p": [
+     "On l'utilise pour parler de ses **habitudes** et de ses **goûts**.",
+     "*I like pizza.* · *She goes to school every day.*"
+    ],
+    "key": "Présent simple = habitudes et goûts"
+   },
+   {
+    "icon": "➕",
+    "h": "Phrases affirmatives (+)",
+    "p": [
+     "**I** like · **you** like",
+     "**She / he / it likes** (on ajoute un -s)",
+     "**We / you / they** like"
+    ],
+    "key": "3e personne du singulier : verbe + s"
+   },
+   {
+    "icon": "➖",
+    "h": "Phrases négatives (−)",
+    "p": [
+     "**I don't** like · **you don't** like",
+     "**She doesn't** like (he / it aussi)",
+     "**We / you / they don't** like",
+     "Après **don't / doesn't**, le verbe reste **sans -s** : *She doesn't like swimming.*"
+    ],
+    "key": "don't / doesn't + verbe de base"
+   },
+   {
+    "icon": "❓",
+    "h": "Questions (?)",
+    "p": [
+     "**Do** I like ? · **Do** you like ?",
+     "**Does** she like ? (he / it aussi)",
+     "**Do** we / you / they like ?",
+     "*Does Kevin like playing video games?* → **Yes, he does.** / **No, he doesn't.**"
+    ],
+    "key": "Do / Does + sujet + verbe de base"
+   },
+   {
+    "icon": "✏️",
+    "h": "Orthographe à la 3e personne",
+    "p": [
+     "La plupart des verbes : + **s** → likes, loves, enjoys, gets, makes",
+     "**go → goes** · **do → does** · **have → has**",
+     "Verbes en -sh, -ch : + **es** → brushes, watches"
+    ]
+   }
+  ]
+ },
+ "routine": {
+  "title": "Les routines",
+  "slides": [
+   {
+    "icon": "🌅",
+    "h": "Sam's routine (1)",
+    "p": [
+     "**First**, she wakes up / gets up. She takes a shower. She has breakfast.",
+     "She has cereal, orange juice and toasts.",
+     "**After** (après), she brushes her teeth. She gets dressed."
+    ]
+   },
+   {
+    "icon": "🏫",
+    "h": "Sam's routine (2)",
+    "p": [
+     "She goes to school. She has lunch at school. She **doesn't take the bus**.",
+     "**Then** (ensuite), she goes back home. She does her homework.",
+     "She has dinner with her family, she reads. **Finally**, she goes to bed."
+    ]
+   },
+   {
+    "icon": "🔗",
+    "h": "Les mots pour enchaîner",
+    "p": [
+     "**First** = d'abord, en premier",
+     "**After** = après · **Then** = ensuite",
+     "**Finally** = enfin, pour finir"
+    ],
+    "key": "First → After / Then → Finally"
+   },
+   {
+    "icon": "👩",
+    "h": "My Mum's routine",
+    "p": [
+     "**On Mondays / weekdays**, my mum gets up at 4:45. She gets ready, she makes breakfast.",
+     "She cleans the house, she goes to work **by car**.",
+     "In the evening, my parents make dinner. She doesn't have lunch ! They don't watch T.V."
+    ]
+   },
+   {
+    "icon": "🧹",
+    "h": "Vocabulaire des routines",
+    "p": [
+     "**clean the house** = nettoyer la maison · **go shopping** = faire les courses",
+     "**make / prepare breakfast** = préparer le petit déjeuner",
+     "**go to work** = aller travailler · **get ready** = se préparer",
+     "**weekdays** = jours de semaine · **by car** = en voiture"
+    ]
+   },
+   {
+    "icon": "🔁",
+    "h": "S'entraîner : + / − / ?",
+    "p": [
+     "⊕ *I go to school.* → ⊖ *I don't go to school.* → ? *Do you go to school?*",
+     "⊕ *My mum gets up at 7:00.* → ⊖ *She doesn't get up.* → ? *Does she get up at 7:00?*",
+     "⊕ *We have breakfast.* → ⊖ *We don't have breakfast.* → ? *Do we have breakfast?*"
+    ]
+   },
+   {
+    "icon": "🔤",
+    "h": "Verbes irréguliers à retenir",
+    "p": [
+     "**go → goes** · **have → has** · **do → does**",
+     "*She goes to school. She has lunch. She does her homework.*"
+    ]
+   }
+  ]
+ },
+ "thanksgiving": {
+  "title": "Thanksgiving",
+  "slides": [
+   {
+    "icon": "📅",
+    "h": "When? Quand ?",
+    "p": [
+     "Thanksgiving is celebrated on the **fourth Thursday in November** in the USA.",
+     "C'est le quatrième jeudi de novembre."
+    ],
+    "key": "fourth Thursday in November"
+   },
+   {
+    "icon": "⛵",
+    "h": "History : 1621",
+    "p": [
+     "**1621** : the first feast between the English (the **Pilgrims**) and the Native Americans.",
+     "They celebrated a good **harvest** together."
+    ]
+   },
+   {
+    "icon": "🦃",
+    "h": "Food : le repas traditionnel",
+    "p": [
+     "**Roast turkey** = dinde rôtie · **corn** = maïs",
+     "**potatoes** / **sweet potatoes** = pommes de terre / patates douces",
+     "**bread** = pain · **pumpkin pie** = tarte à la citrouille"
+    ]
+   },
+   {
+    "icon": "🎉",
+    "h": "Traditions",
+    "p": [
+     "**Family dinner** = dîner en famille",
+     "**Giving thanks** = dire merci ('Thank you')",
+     "**Parade** = défilé · **Football** games = matchs de football",
+     "*What we do : family dinner, say 'Thank you', watch parades and football games.*"
+    ]
+   },
+   {
+    "icon": "📖",
+    "h": "Vocabulary / lexique",
+    "p": [
+     "**Turkey** = dinde · **Harvest** = récolte",
+     "**Pilgrims** = pèlerins · **Thankful** = reconnaissant",
+     "**Pumpkin pie** = tarte à la citrouille"
+    ]
+   }
+  ]
+ }
+}

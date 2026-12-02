@@ -1,20 +1,9 @@
-Mise à jour 1.6.0 (à installer par-dessus la 1.4.0) : personnages manga pré-faits + thèmes en Histoire
+Mise à jour 1.7.0 : cours d'anglais (section Langues)
 
-Fichiers à REMPLACER (mêmes chemins) :
-  index.html
-  js/ui.js
-  sw.js
-  data/config.json
+Fichiers à REMPLACER :  data/config.json , data/ids.lock.json
+Fichiers à AJOUTER   :  data/decks/anglais.json , data/lessons/anglais.json
+Aucun autre fichier à toucher (pas de changement de code).
 
-Fichiers à AJOUTER :
-  js/avatars.js
-  data/avatars.json
-  assets/avatars/sheet-1.png
-  assets/avatars/sheet-2.png
-
-Fichier à SUPPRIMER (ancien créateur dessiné par le code, devenu inutile) :
-  js/avatar.js
-
-Ne touche à rien d'autre. Les profils sont conservés.
-Si un nom de personnage ne correspond pas à son image : data/avatars.json -> "name".
-Niveau de déblocage : "lvl". Tout débloquer pour tester : data/config.json -> "avatarBuilder": { "unlockAll": true }.
+Dans l'appli : onglet Parcours > bouton cours (📚) > Langues > Anglais.
+5 unités : La chambre de Julie, Les loisirs, Le présent simple, Les routines, Thanksgiving.
+Chaque unité = leçon à lire + quiz + révision + coffre.

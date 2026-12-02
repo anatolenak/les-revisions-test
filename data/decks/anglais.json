@@ -1,0 +1,1713 @@
+[
+ {
+  "id": "e001",
+  "t": "m",
+  "cat": "bedroom",
+  "q": "Comment dit-on « une armoire, un placard » en anglais ?",
+  "c": [
+   "a closet",
+   "a carpet",
+   "a lamp",
+   "a night table"
+  ],
+  "why": "A cupboard ou a closet : une armoire, un placard."
+ },
+ {
+  "id": "e002",
+  "t": "m",
+  "cat": "bedroom",
+  "q": "Que signifie « shelves » ?",
+  "c": [
+   "des étagères",
+   "des lampes",
+   "des tapis",
+   "des peluches"
+  ],
+  "why": "Shelves = étagères (pluriel de shelf)."
+ },
+ {
+  "id": "e003",
+  "t": "m",
+  "cat": "bedroom",
+  "q": "Que signifie « a rug » ?",
+  "c": [
+   "un tapis",
+   "une lampe",
+   "un bureau",
+   "une table basse"
+  ],
+  "why": "A carpet ou a rug : un tapis."
+ },
+ {
+  "id": "e004",
+  "t": "m",
+  "cat": "bedroom",
+  "q": "Comment dit-on « une table de nuit » ?",
+  "c": [
+   "a night table",
+   "a coffee table",
+   "a desk",
+   "a cupboard"
+  ],
+  "why": "A night table : à côté du lit."
+ },
+ {
+  "id": "e005",
+  "t": "m",
+  "cat": "bedroom",
+  "q": "Comment dit-on « des peluches » ?",
+  "c": [
+   "soft toys",
+   "shelves",
+   "books",
+   "cds"
+  ],
+  "why": "Soft toys = peluches."
+ },
+ {
+  "id": "e006",
+  "t": "m",
+  "cat": "bedroom",
+  "q": "Que signifie « a lamp » ?",
+  "c": [
+   "une lampe",
+   "une armoire",
+   "un tapis",
+   "un lit"
+  ],
+  "why": "A lamp = une lampe."
+ },
+ {
+  "id": "e007",
+  "t": "m",
+  "cat": "bedroom",
+  "q": "Que signifie « the floor » ?",
+  "c": [
+   "le sol",
+   "le plafond",
+   "la fenêtre",
+   "le jardin"
+  ],
+  "why": "On the floor = par terre, sur le sol."
+ },
+ {
+  "id": "e008",
+  "t": "m",
+  "cat": "bedroom",
+  "q": "Que signifie « a coffee table » ?",
+  "c": [
+   "une table basse",
+   "une table de nuit",
+   "un bureau",
+   "une étagère"
+  ],
+  "why": "A coffee table = une table basse."
+ },
+ {
+  "id": "e009",
+  "t": "m",
+  "cat": "bedroom",
+  "q": "Que signifie « messy » ?",
+  "c": [
+   "en désordre",
+   "propre",
+   "coloré",
+   "grand"
+  ],
+  "why": "Julie's bedroom's messy : la chambre de Julie est en désordre."
+ },
+ {
+  "id": "e010",
+  "t": "m",
+  "cat": "bedroom",
+  "q": "Que signifie « colourful » ?",
+  "c": [
+   "coloré",
+   "en désordre",
+   "petit",
+   "sombre"
+  ],
+  "why": "Colourful = coloré."
+ },
+ {
+  "id": "e011",
+  "t": "m",
+  "cat": "bedroom",
+  "q": "Complète : There ___ a desk in the bedroom.",
+  "c": [
+   "is",
+   "are",
+   "am",
+   "be"
+  ],
+  "why": "Un seul objet → There is (There's)."
+ },
+ {
+  "id": "e012",
+  "t": "m",
+  "cat": "bedroom",
+  "q": "Complète : There ___ books on the shelves.",
+  "c": [
+   "are",
+   "is",
+   "am",
+   "be"
+  ],
+  "why": "Plusieurs objets → There are."
+ },
+ {
+  "id": "e013",
+  "t": "m",
+  "cat": "bedroom",
+  "q": "Complète : There ___ cds on the floor.",
+  "c": [
+   "are",
+   "is",
+   "am",
+   "be"
+  ],
+  "why": "Cds est un pluriel → There are."
+ },
+ {
+  "id": "e014",
+  "t": "m",
+  "cat": "bedroom",
+  "q": "« on the left » signifie…",
+  "c": [
+   "à gauche",
+   "à droite",
+   "sous",
+   "entre"
+  ],
+  "why": "On the left = à gauche."
+ },
+ {
+  "id": "e015",
+  "t": "m",
+  "cat": "bedroom",
+  "q": "« on the right » signifie…",
+  "c": [
+   "à droite",
+   "à gauche",
+   "sur",
+   "à côté de"
+  ],
+  "why": "On the right = à droite."
+ },
+ {
+  "id": "e016",
+  "t": "m",
+  "cat": "bedroom",
+  "q": "« next to » signifie…",
+  "c": [
+   "à côté de",
+   "sous",
+   "entre",
+   "dans"
+  ],
+  "why": "Next to = à côté de."
+ },
+ {
+  "id": "e017",
+  "t": "m",
+  "cat": "bedroom",
+  "q": "« under » signifie…",
+  "c": [
+   "sous",
+   "sur",
+   "entre",
+   "à côté de"
+  ],
+  "why": "Under = sous."
+ },
+ {
+  "id": "e018",
+  "t": "m",
+  "cat": "bedroom",
+  "q": "« between » signifie…",
+  "c": [
+   "entre",
+   "sous",
+   "sur",
+   "dans"
+  ],
+  "why": "Between = entre."
+ },
+ {
+  "id": "e019",
+  "t": "m",
+  "cat": "bedroom",
+  "q": "Comment est la chambre de Julie ?",
+  "c": [
+   "messy, colourful and big",
+   "tidy and small",
+   "dark and tiny",
+   "empty and white"
+  ],
+  "why": "Julie's bedroom's messy. It's colourful and big."
+ },
+ {
+  "id": "e020",
+  "t": "m",
+  "cat": "bedroom",
+  "q": "Où est le chat de Julie ?",
+  "c": [
+   "on the closet",
+   "under the bed",
+   "in the garden",
+   "next to the desk"
+  ],
+  "why": "She has a cat. It's on the closet."
+ },
+ {
+  "id": "e021",
+  "t": "m",
+  "cat": "bedroom",
+  "q": "Où est la table basse ?",
+  "c": [
+   "next to the desk",
+   "on the floor",
+   "on the shelves",
+   "under the bed"
+  ],
+  "why": "There's a coffee table next to the desk."
+ },
+ {
+  "id": "e022",
+  "t": "m",
+  "cat": "bedroom",
+  "q": "Où sont les livres ?",
+  "c": [
+   "on the shelves",
+   "on the floor",
+   "in the garden",
+   "next to the lamp"
+  ],
+  "why": "There are books on the shelves."
+ },
+ {
+  "id": "e023",
+  "t": "m",
+  "cat": "bedroom",
+  "q": "Où sont les cds ?",
+  "c": [
+   "on the floor",
+   "on the shelves",
+   "on the closet",
+   "in the garden"
+  ],
+  "why": "There are cds on the floor."
+ },
+ {
+  "id": "e024",
+  "t": "m",
+  "cat": "bedroom",
+  "q": "Que voit Julie depuis sa chambre ?",
+  "c": [
+   "a garden",
+   "a street",
+   "a park",
+   "a river"
+  ],
+  "why": "I can see a garden."
+ },
+ {
+  "id": "e025",
+  "t": "t",
+  "cat": "bedroom",
+  "q": "Traduis en anglais : un bureau",
+  "a": [
+   "desk",
+   "a desk"
+  ],
+  "show": "a desk",
+  "why": "Un bureau = a desk."
+ },
+ {
+  "id": "e026",
+  "t": "t",
+  "cat": "bedroom",
+  "q": "Traduis en anglais : un lit",
+  "a": [
+   "bed",
+   "a bed"
+  ],
+  "show": "a bed",
+  "why": "Un lit = a bed."
+ },
+ {
+  "id": "e027",
+  "t": "t",
+  "cat": "bedroom",
+  "q": "Complète : There ___ a computer. (is / are)",
+  "a": [
+   "is"
+  ],
+  "show": "is",
+  "why": "Un seul ordinateur → There is."
+ },
+ {
+  "id": "e028",
+  "t": "t",
+  "cat": "bedroom",
+  "q": "Complète : There ___ soft toys on the bed. (is / are)",
+  "a": [
+   "are"
+  ],
+  "show": "are",
+  "why": "Soft toys est un pluriel → There are."
+ },
+ {
+  "id": "e029",
+  "t": "t",
+  "cat": "bedroom",
+  "q": "Complète : The coffee table is ___ to the desk. (à côté)",
+  "a": [
+   "next"
+  ],
+  "show": "next",
+  "why": "Next to = à côté de."
+ },
+ {
+  "id": "e030",
+  "t": "m",
+  "cat": "hobbies",
+  "q": "« I love animals » signifie…",
+  "c": [
+   "J'adore les animaux",
+   "Je déteste les animaux",
+   "Je n'aime pas les animaux",
+   "J'ai peur des animaux"
+  ],
+  "why": "Love = adorer."
+ },
+ {
+  "id": "e031",
+  "t": "m",
+  "cat": "hobbies",
+  "q": "« She hates sports » signifie…",
+  "c": [
+   "Elle déteste le sport",
+   "Elle adore le sport",
+   "Elle apprécie le sport",
+   "Elle fait du sport"
+  ],
+  "why": "Hate = détester."
+ },
+ {
+  "id": "e032",
+  "t": "m",
+  "cat": "hobbies",
+  "q": "« dislike » signifie…",
+  "c": [
+   "ne pas aimer",
+   "adorer",
+   "apprécier",
+   "aimer bien"
+  ],
+  "why": "Dislike = ne pas aimer (≈ don't like)."
+ },
+ {
+  "id": "e033",
+  "t": "m",
+  "cat": "hobbies",
+  "q": "« enjoy » signifie…",
+  "c": [
+   "apprécier, prendre plaisir à",
+   "détester",
+   "ne pas aimer",
+   "oublier"
+  ],
+  "why": "Enjoy = apprécier."
+ },
+ {
+  "id": "e034",
+  "t": "m",
+  "cat": "hobbies",
+  "q": "Après like, love, enjoy, hate… le verbe se termine par…",
+  "c": [
+   "-ing",
+   "-ed",
+   "-s",
+   "rien du tout"
+  ],
+  "why": "I like reading. She enjoys playing football."
+ },
+ {
+  "id": "e035",
+  "t": "m",
+  "cat": "hobbies",
+  "q": "Quelle phrase est correcte ?",
+  "c": [
+   "She enjoys reading.",
+   "She enjoys read.",
+   "She enjoy reading.",
+   "She enjoys to reading."
+  ],
+  "why": "3e personne : enjoys + verbe en -ing."
+ },
+ {
+  "id": "e036",
+  "t": "m",
+  "cat": "hobbies",
+  "q": "Quelle phrase est correcte ?",
+  "c": [
+   "He likes playing football.",
+   "He like playing football.",
+   "He likes play football.",
+   "He likes plays football."
+  ],
+  "why": "He likes + verbe en -ing."
+ },
+ {
+  "id": "e037",
+  "t": "m",
+  "cat": "hobbies",
+  "q": "Que signifie « horse riding » ?",
+  "c": [
+   "l'équitation",
+   "la natation",
+   "la peinture",
+   "la danse"
+  ],
+  "why": "Horse riding = faire du cheval, équitation."
+ },
+ {
+  "id": "e038",
+  "t": "m",
+  "cat": "hobbies",
+  "q": "Que signifie « listening to music » ?",
+  "c": [
+   "écouter de la musique",
+   "chanter",
+   "jouer de la musique",
+   "danser"
+  ],
+  "why": "Listening to music."
+ },
+ {
+  "id": "e039",
+  "t": "m",
+  "cat": "hobbies",
+  "q": "Que signifie « playing video games » ?",
+  "c": [
+   "jouer aux jeux vidéo",
+   "regarder la télé",
+   "lire des livres",
+   "faire du sport"
+  ],
+  "why": "Playing video games."
+ },
+ {
+  "id": "e040",
+  "t": "m",
+  "cat": "hobbies",
+  "q": "Quel mot veut dire à peu près la même chose que « riding a bike » ?",
+  "c": [
+   "cycling",
+   "running",
+   "dancing",
+   "singing"
+  ],
+  "why": "Riding a bike = cycling = faire du vélo."
+ },
+ {
+  "id": "e041",
+  "t": "m",
+  "cat": "hobbies",
+  "q": "Que signifie « taking photos » ?",
+  "c": [
+   "prendre des photos",
+   "regarder des films",
+   "dessiner",
+   "voyager"
+  ],
+  "why": "Taking photos."
+ },
+ {
+  "id": "e042",
+  "t": "m",
+  "cat": "hobbies",
+  "q": "Que signifie « watching series » ?",
+  "c": [
+   "regarder des séries",
+   "lire des séries",
+   "écouter des séries",
+   "jouer à des séries"
+  ],
+  "why": "Watching series."
+ },
+ {
+  "id": "e043",
+  "t": "m",
+  "cat": "hobbies",
+  "q": "Que signifie « going to the cinema » ?",
+  "c": [
+   "aller au cinéma",
+   "aller à l'école",
+   "aller au parc",
+   "aller au restaurant"
+  ],
+  "why": "Going to the cinema."
+ },
+ {
+  "id": "e044",
+  "t": "m",
+  "cat": "hobbies",
+  "q": "Que signifie « skateboarding » ?",
+  "c": [
+   "faire du skate",
+   "faire du ski",
+   "faire du surf",
+   "faire du vélo"
+  ],
+  "why": "Skateboarding = faire du skate."
+ },
+ {
+  "id": "e045",
+  "t": "m",
+  "cat": "hobbies",
+  "q": "Que signifie « swimming » ?",
+  "c": [
+   "nager, la natation",
+   "courir",
+   "danser",
+   "chanter"
+  ],
+  "why": "Swimming = la natation."
+ },
+ {
+  "id": "e046",
+  "t": "m",
+  "cat": "hobbies",
+  "q": "Quelle activité Julie aime-t-elle ?",
+  "c": [
+   "horse riding",
+   "playing volleyball",
+   "swimming",
+   "sports"
+  ],
+  "why": "She likes horse riding."
+ },
+ {
+  "id": "e047",
+  "t": "m",
+  "cat": "hobbies",
+  "q": "Quelle activité Julie n'aime pas ?",
+  "c": [
+   "swimming",
+   "reading",
+   "horse riding",
+   "animals"
+  ],
+  "why": "She doesn't like swimming."
+ },
+ {
+  "id": "e048",
+  "t": "m",
+  "cat": "hobbies",
+  "q": "Que pense Julie de la lecture ?",
+  "c": [
+   "She enjoys reading.",
+   "She hates reading.",
+   "She dislikes reading.",
+   "She doesn't like reading."
+  ],
+  "why": "Julie enjoys reading."
+ },
+ {
+  "id": "e049",
+  "t": "m",
+  "cat": "hobbies",
+  "q": "Que pense Audrey de la lecture ?",
+  "c": [
+   "She hates reading.",
+   "She loves reading.",
+   "She enjoys reading.",
+   "She likes reading."
+  ],
+  "why": "Audrey hates reading."
+ },
+ {
+  "id": "e050",
+  "t": "m",
+  "cat": "hobbies",
+  "q": "Quelle activité Audrey aime-t-elle ?",
+  "c": [
+   "listening to music",
+   "reading",
+   "swimming",
+   "riding a bike"
+  ],
+  "why": "Audrey enjoys listening to music."
+ },
+ {
+  "id": "e051",
+  "t": "m",
+  "cat": "hobbies",
+  "q": "Que pense Audrey de la natation ?",
+  "c": [
+   "She doesn't like swimming.",
+   "She loves swimming.",
+   "She enjoys swimming.",
+   "She likes swimming."
+  ],
+  "why": "She doesn't like swimming."
+ },
+ {
+  "id": "e052",
+  "t": "m",
+  "cat": "hobbies",
+  "q": "Que pense Audrey de faire du vélo ?",
+  "c": [
+   "She dislikes riding a bike.",
+   "She loves riding a bike.",
+   "She enjoys riding a bike.",
+   "She likes riding a bike."
+  ],
+  "why": "She dislikes riding a bike."
+ },
+ {
+  "id": "e053",
+  "t": "t",
+  "cat": "hobbies",
+  "q": "Complète : Julie ___ animals. (love)",
+  "a": [
+   "loves"
+  ],
+  "show": "loves",
+  "why": "3e personne du singulier : loves."
+ },
+ {
+  "id": "e054",
+  "t": "t",
+  "cat": "hobbies",
+  "q": "Complète : Audrey ___ playing video games. (enjoy)",
+  "a": [
+   "enjoys"
+  ],
+  "show": "enjoys",
+  "why": "3e personne du singulier : enjoys."
+ },
+ {
+  "id": "e055",
+  "t": "t",
+  "cat": "hobbies",
+  "q": "Complète : I like ___. (read)",
+  "a": [
+   "reading"
+  ],
+  "show": "reading",
+  "why": "Après like : verbe en -ing."
+ },
+ {
+  "id": "e056",
+  "t": "t",
+  "cat": "hobbies",
+  "q": "Réponds oui : Do you like dancing ?",
+  "a": [
+   "yes i do",
+   "yes, i do"
+  ],
+  "show": "Yes, I do.",
+  "why": "Réponse courte : Yes, I do."
+ },
+ {
+  "id": "e057",
+  "t": "t",
+  "cat": "hobbies",
+  "q": "Réponds non : Do you like reading ?",
+  "a": [
+   "no i dont",
+   "no, i don't",
+   "no i do not",
+   "no, i do not",
+   "no, i dont"
+  ],
+  "show": "No, I don't.",
+  "why": "Réponse courte : No, I don't."
+ },
+ {
+  "id": "e058",
+  "t": "m",
+  "cat": "present",
+  "q": "Le présent simple sert à parler…",
+  "c": [
+   "d'habitudes et de goûts",
+   "d'une action en cours",
+   "du passé",
+   "du futur proche"
+  ],
+  "why": "Le présent simple : ce qu'on fait ou aime d'habitude."
+ },
+ {
+  "id": "e059",
+  "t": "m",
+  "cat": "present",
+  "q": "Complète : I ___ pizza.",
+  "c": [
+   "like",
+   "likes",
+   "liking",
+   "am like"
+  ],
+  "why": "I + verbe de base."
+ },
+ {
+  "id": "e060",
+  "t": "m",
+  "cat": "present",
+  "q": "Complète : She ___ pizza.",
+  "c": [
+   "likes",
+   "like",
+   "liking",
+   "do like"
+  ],
+  "why": "She/he/it : on ajoute -s."
+ },
+ {
+  "id": "e061",
+  "t": "m",
+  "cat": "present",
+  "q": "Complète : They ___ football.",
+  "c": [
+   "like",
+   "likes",
+   "liking",
+   "does like"
+  ],
+  "why": "They + verbe sans -s."
+ },
+ {
+  "id": "e062",
+  "t": "m",
+  "cat": "present",
+  "q": "Complète : She ___ like swimming.",
+  "c": [
+   "doesn't",
+   "don't",
+   "isn't",
+   "not"
+  ],
+  "why": "She doesn't like (3e personne)."
+ },
+ {
+  "id": "e063",
+  "t": "m",
+  "cat": "present",
+  "q": "Complète : I ___ like reading.",
+  "c": [
+   "don't",
+   "doesn't",
+   "isn't",
+   "not"
+  ],
+  "why": "I don't like."
+ },
+ {
+  "id": "e064",
+  "t": "m",
+  "cat": "present",
+  "q": "Complète : ___ you like dancing ?",
+  "c": [
+   "Do",
+   "Does",
+   "Are",
+   "Is"
+  ],
+  "why": "Do you like… ?"
+ },
+ {
+  "id": "e065",
+  "t": "m",
+  "cat": "present",
+  "q": "Complète : ___ she like swimming ?",
+  "c": [
+   "Does",
+   "Do",
+   "Is",
+   "Are"
+  ],
+  "why": "Does she like… ?"
+ },
+ {
+  "id": "e066",
+  "t": "m",
+  "cat": "present",
+  "q": "Quelle phrase est correcte ?",
+  "c": [
+   "Does she like music?",
+   "Do she like music?",
+   "Does she likes music?",
+   "She does like music?"
+  ],
+  "why": "Does + sujet + verbe sans -s."
+ },
+ {
+  "id": "e067",
+  "t": "m",
+  "cat": "present",
+  "q": "Quelle phrase est correcte ?",
+  "c": [
+   "She doesn't like swimming.",
+   "She don't like swimming.",
+   "She doesn't likes swimming.",
+   "She not like swimming."
+  ],
+  "why": "Doesn't + verbe sans -s."
+ },
+ {
+  "id": "e068",
+  "t": "m",
+  "cat": "present",
+  "q": "Réponds oui à : Does Kevin like playing video games ?",
+  "c": [
+   "Yes, he does.",
+   "Yes, he is.",
+   "Yes, he likes.",
+   "Yes, he do."
+  ],
+  "why": "Yes, he does."
+ },
+ {
+  "id": "e069",
+  "t": "m",
+  "cat": "present",
+  "q": "Réponds non à : Does Kevin like playing video games ?",
+  "c": [
+   "No, he doesn't.",
+   "No, he don't.",
+   "No, he isn't.",
+   "No, he not."
+  ],
+  "why": "No, he doesn't."
+ },
+ {
+  "id": "e070",
+  "t": "m",
+  "cat": "present",
+  "q": "Réponds oui à : Do you like dancing ?",
+  "c": [
+   "Yes, I do.",
+   "Yes, I am.",
+   "Yes, I like.",
+   "Yes, I does."
+  ],
+  "why": "Yes, I do."
+ },
+ {
+  "id": "e071",
+  "t": "m",
+  "cat": "present",
+  "q": "À la 3e personne du singulier (he, she, it), on ajoute…",
+  "c": [
+   "un -s au verbe",
+   "-ing",
+   "-ed",
+   "rien"
+  ],
+  "why": "He likes, she loves, it works."
+ },
+ {
+  "id": "e072",
+  "t": "m",
+  "cat": "present",
+  "q": "Après do / does / don't / doesn't, le verbe est…",
+  "c": [
+   "à la forme de base, sans -s",
+   "avec un -s",
+   "en -ing",
+   "au passé"
+  ],
+  "why": "Does she like ? (pas likes)."
+ },
+ {
+  "id": "e073",
+  "t": "m",
+  "cat": "present",
+  "q": "Quelle est la forme négative de « I like » ?",
+  "c": [
+   "I don't like",
+   "I doesn't like",
+   "I not like",
+   "I am not like"
+  ],
+  "why": "I don't like."
+ },
+ {
+  "id": "e074",
+  "t": "m",
+  "cat": "present",
+  "q": "Quelle est la forme interrogative de « You like » ?",
+  "c": [
+   "Do you like ?",
+   "Does you like ?",
+   "You do like ?",
+   "Are you like ?"
+  ],
+  "why": "Do you like… ?"
+ },
+ {
+  "id": "e075",
+  "t": "m",
+  "cat": "present",
+  "q": "Avec quel sujet utilise-t-on « Does » dans une question ?",
+  "c": [
+   "she, he, it",
+   "I",
+   "you",
+   "we, you, they"
+  ],
+  "why": "Does she / he / it…"
+ },
+ {
+  "id": "e076",
+  "t": "m",
+  "cat": "present",
+  "q": "Avec quels sujets utilise-t-on « don't » ?",
+  "c": [
+   "I, you, we, they",
+   "she, he, it",
+   "seulement he",
+   "seulement it"
+  ],
+  "why": "I / you / we / they don't."
+ },
+ {
+  "id": "e077",
+  "t": "t",
+  "cat": "present",
+  "q": "Complète : He ___ music. (like)",
+  "a": [
+   "likes"
+  ],
+  "show": "likes",
+  "why": "He + likes (s à la 3e personne)."
+ },
+ {
+  "id": "e078",
+  "t": "t",
+  "cat": "present",
+  "q": "Complète : She ___ like spiders. (doesn't)",
+  "a": [
+   "doesnt",
+   "doesn't",
+   "does not"
+  ],
+  "show": "doesn't",
+  "why": "She doesn't like spiders."
+ },
+ {
+  "id": "e079",
+  "t": "t",
+  "cat": "present",
+  "q": "Complète : ___ they like pizza ? (Do / Does)",
+  "a": [
+   "do"
+  ],
+  "show": "Do",
+  "why": "They → Do."
+ },
+ {
+  "id": "e080",
+  "t": "t",
+  "cat": "present",
+  "q": "Complète : ___ Kevin like football ? (Do / Does)",
+  "a": [
+   "does"
+  ],
+  "show": "Does",
+  "why": "Kevin = he → Does."
+ },
+ {
+  "id": "e081",
+  "t": "t",
+  "cat": "present",
+  "q": "Complète : We ___ like swimming. (négation)",
+  "a": [
+   "dont",
+   "don't",
+   "do not"
+  ],
+  "show": "don't",
+  "why": "We don't like."
+ },
+ {
+  "id": "e082",
+  "t": "m",
+  "cat": "routine",
+  "q": "Comment dit-on « d'abord, en premier » ?",
+  "c": [
+   "First",
+   "Then",
+   "After",
+   "Finally"
+  ],
+  "why": "First = d'abord."
+ },
+ {
+  "id": "e083",
+  "t": "m",
+  "cat": "routine",
+  "q": "« Then » signifie…",
+  "c": [
+   "ensuite",
+   "d'abord",
+   "finalement",
+   "hier"
+  ],
+  "why": "Then = ensuite."
+ },
+ {
+  "id": "e084",
+  "t": "m",
+  "cat": "routine",
+  "q": "« After » signifie…",
+  "c": [
+   "après",
+   "avant",
+   "ensuite",
+   "enfin"
+  ],
+  "why": "After = après."
+ },
+ {
+  "id": "e085",
+  "t": "m",
+  "cat": "routine",
+  "q": "« Finally » signifie…",
+  "c": [
+   "enfin, pour finir",
+   "d'abord",
+   "ensuite",
+   "après"
+  ],
+  "why": "Finally = enfin."
+ },
+ {
+  "id": "e086",
+  "t": "m",
+  "cat": "routine",
+  "q": "Par quel mot commence la routine de Sam ?",
+  "c": [
+   "First",
+   "Finally",
+   "Then",
+   "After"
+  ],
+  "why": "First, she wakes up / gets up."
+ },
+ {
+  "id": "e087",
+  "t": "m",
+  "cat": "routine",
+  "q": "« get up » signifie…",
+  "c": [
+   "se lever",
+   "se coucher",
+   "s'habiller",
+   "se laver"
+  ],
+  "why": "Get up = se lever."
+ },
+ {
+  "id": "e088",
+  "t": "m",
+  "cat": "routine",
+  "q": "« take a shower » signifie…",
+  "c": [
+   "prendre une douche",
+   "prendre un bain",
+   "prendre le bus",
+   "prendre un livre"
+  ],
+  "why": "Take a shower."
+ },
+ {
+  "id": "e089",
+  "t": "m",
+  "cat": "routine",
+  "q": "« have breakfast » signifie…",
+  "c": [
+   "prendre le petit déjeuner",
+   "prendre le déjeuner",
+   "prendre le dîner",
+   "faire à manger"
+  ],
+  "why": "Have breakfast."
+ },
+ {
+  "id": "e090",
+  "t": "m",
+  "cat": "routine",
+  "q": "« brush her teeth » signifie…",
+  "c": [
+   "se brosser les dents",
+   "se laver les mains",
+   "se coiffer",
+   "se maquiller"
+  ],
+  "why": "Brush her teeth."
+ },
+ {
+  "id": "e091",
+  "t": "m",
+  "cat": "routine",
+  "q": "« get dressed » signifie…",
+  "c": [
+   "s'habiller",
+   "se lever",
+   "se déshabiller",
+   "se coucher"
+  ],
+  "why": "Get dressed."
+ },
+ {
+  "id": "e092",
+  "t": "m",
+  "cat": "routine",
+  "q": "« do her homework » signifie…",
+  "c": [
+   "faire ses devoirs",
+   "faire le ménage",
+   "faire du sport",
+   "faire les courses"
+  ],
+  "why": "Do her homework."
+ },
+ {
+  "id": "e093",
+  "t": "m",
+  "cat": "routine",
+  "q": "« go to bed » signifie…",
+  "c": [
+   "aller se coucher",
+   "aller au travail",
+   "aller à l'école",
+   "aller au lit de sa mère"
+  ],
+  "why": "Go to bed."
+ },
+ {
+  "id": "e094",
+  "t": "m",
+  "cat": "routine",
+  "q": "« get ready » signifie…",
+  "c": [
+   "se préparer",
+   "se lever",
+   "se promener",
+   "se reposer"
+  ],
+  "why": "Get ready."
+ },
+ {
+  "id": "e095",
+  "t": "m",
+  "cat": "routine",
+  "q": "« clean the house » signifie…",
+  "c": [
+   "nettoyer la maison",
+   "acheter une maison",
+   "quitter la maison",
+   "construire une maison"
+  ],
+  "why": "Clean the house."
+ },
+ {
+  "id": "e096",
+  "t": "m",
+  "cat": "routine",
+  "q": "« go shopping » signifie…",
+  "c": [
+   "faire les courses",
+   "aller à l'école",
+   "aller au travail",
+   "aller se coucher"
+  ],
+  "why": "Go shopping."
+ },
+ {
+  "id": "e097",
+  "t": "m",
+  "cat": "routine",
+  "q": "« go to work » signifie…",
+  "c": [
+   "aller travailler",
+   "aller à l'école",
+   "aller dormir",
+   "aller au cinéma"
+  ],
+  "why": "Go to work."
+ },
+ {
+  "id": "e098",
+  "t": "m",
+  "cat": "routine",
+  "q": "Complète : She ___ to school.",
+  "c": [
+   "goes",
+   "go",
+   "gos",
+   "going"
+  ],
+  "why": "Go → goes à la 3e personne."
+ },
+ {
+  "id": "e099",
+  "t": "m",
+  "cat": "routine",
+  "q": "Complète : She ___ breakfast.",
+  "c": [
+   "has",
+   "have",
+   "haves",
+   "having"
+  ],
+  "why": "Have → has."
+ },
+ {
+  "id": "e100",
+  "t": "m",
+  "cat": "routine",
+  "q": "Complète : She ___ her homework.",
+  "c": [
+   "does",
+   "do",
+   "dos",
+   "doing"
+  ],
+  "why": "Do → does."
+ },
+ {
+  "id": "e101",
+  "t": "m",
+  "cat": "routine",
+  "q": "Complète : She ___ take the bus.",
+  "c": [
+   "doesn't",
+   "don't",
+   "isn't",
+   "not"
+  ],
+  "why": "She doesn't take the bus."
+ },
+ {
+  "id": "e102",
+  "t": "m",
+  "cat": "routine",
+  "q": "Complète : They ___ watch T.V.",
+  "c": [
+   "don't",
+   "doesn't",
+   "isn't",
+   "not"
+  ],
+  "why": "They don't watch T.V."
+ },
+ {
+  "id": "e103",
+  "t": "m",
+  "cat": "routine",
+  "q": "À quelle heure la maman se lève-t-elle en semaine ?",
+  "c": [
+   "at 4:45",
+   "at 7:00",
+   "at 9:15",
+   "at 12:00"
+  ],
+  "why": "On weekdays, my mum gets up at 4:45."
+ },
+ {
+  "id": "e104",
+  "t": "m",
+  "cat": "routine",
+  "q": "Comment la maman va-t-elle au travail ?",
+  "c": [
+   "by car",
+   "by bus",
+   "on foot",
+   "by bike"
+  ],
+  "why": "She goes to work by car."
+ },
+ {
+  "id": "e105",
+  "t": "m",
+  "cat": "routine",
+  "q": "Que fait Sam après l'école ?",
+  "c": [
+   "She goes back home.",
+   "She goes to bed.",
+   "She has breakfast.",
+   "She takes a shower."
+  ],
+  "why": "Then she goes back home."
+ },
+ {
+  "id": "e106",
+  "t": "m",
+  "cat": "routine",
+  "q": "Que fait Sam en dernier ?",
+  "c": [
+   "She goes to bed.",
+   "She does her homework.",
+   "She has lunch.",
+   "She wakes up."
+  ],
+  "why": "Finally, she goes to bed."
+ },
+ {
+  "id": "e107",
+  "t": "m",
+  "cat": "routine",
+  "q": "Sam prend-elle le bus ?",
+  "c": [
+   "No, she doesn't.",
+   "Yes, she does.",
+   "Yes, she is.",
+   "No, she isn't."
+  ],
+  "why": "She doesn't take the bus."
+ },
+ {
+  "id": "e108",
+  "t": "m",
+  "cat": "routine",
+  "q": "Que mange Sam au petit déjeuner ?",
+  "c": [
+   "cereal, orange juice and toasts",
+   "fish and rice",
+   "pizza and soda",
+   "eggs and bacon"
+  ],
+  "why": "She has cereal, orange juice and toasts."
+ },
+ {
+  "id": "e109",
+  "t": "m",
+  "cat": "routine",
+  "q": "Que signifie « weekdays » ?",
+  "c": [
+   "les jours de semaine",
+   "le week-end",
+   "les vacances",
+   "les jours fériés"
+  ],
+  "why": "Weekdays = du lundi au vendredi."
+ },
+ {
+  "id": "e110",
+  "t": "m",
+  "cat": "routine",
+  "q": "Mets à la forme négative : « We have breakfast. »",
+  "c": [
+   "We don't have breakfast.",
+   "We doesn't have breakfast.",
+   "We not have breakfast.",
+   "We haven't breakfast."
+  ],
+  "why": "We don't have breakfast."
+ },
+ {
+  "id": "e111",
+  "t": "m",
+  "cat": "routine",
+  "q": "Mets à la forme interrogative : « We have breakfast. »",
+  "c": [
+   "Do we have breakfast?",
+   "Does we have breakfast?",
+   "We do have breakfast?",
+   "Have we breakfast?"
+  ],
+  "why": "Do we have breakfast?"
+ },
+ {
+  "id": "e112",
+  "t": "m",
+  "cat": "routine",
+  "q": "Mets à la forme interrogative : « She gets up at 7:00. »",
+  "c": [
+   "Does she get up at 7:00?",
+   "Do she get up at 7:00?",
+   "Does she gets up at 7:00?",
+   "She does get up at 7:00?"
+  ],
+  "why": "Does + verbe sans -s."
+ },
+ {
+  "id": "e113",
+  "t": "t",
+  "cat": "routine",
+  "q": "Complète : She ___ up at 7:00. (get)",
+  "a": [
+   "gets"
+  ],
+  "show": "gets",
+  "why": "She gets up."
+ },
+ {
+  "id": "e114",
+  "t": "t",
+  "cat": "routine",
+  "q": "Complète : My mum ___ to work by car. (go)",
+  "a": [
+   "goes"
+  ],
+  "show": "goes",
+  "why": "My mum = she → goes."
+ },
+ {
+  "id": "e115",
+  "t": "t",
+  "cat": "routine",
+  "q": "Complète : She ___ dinner with her family. (have)",
+  "a": [
+   "has"
+  ],
+  "show": "has",
+  "why": "She has dinner."
+ },
+ {
+  "id": "e116",
+  "t": "t",
+  "cat": "routine",
+  "q": "Complète : I ___ go to school. (négation)",
+  "a": [
+   "dont",
+   "don't",
+   "do not"
+  ],
+  "show": "don't",
+  "why": "I don't go to school."
+ },
+ {
+  "id": "e117",
+  "t": "t",
+  "cat": "routine",
+  "q": "Complète : ___ you go to school ? (Do / Does)",
+  "a": [
+   "do"
+  ],
+  "show": "Do",
+  "why": "Do you go to school ?"
+ },
+ {
+  "id": "e118",
+  "t": "m",
+  "cat": "thanksgiving",
+  "q": "Quand célèbre-t-on Thanksgiving aux États-Unis ?",
+  "c": [
+   "le quatrième jeudi de novembre",
+   "le 4 novembre",
+   "le 25 décembre",
+   "le 4 juillet"
+  ],
+  "why": "It is celebrated on the fourth Thursday in November."
+ },
+ {
+  "id": "e119",
+  "t": "m",
+  "cat": "thanksgiving",
+  "q": "En quelle année a eu lieu le premier festin de Thanksgiving ?",
+  "c": [
+   "1621",
+   "1492",
+   "1776",
+   "1945"
+  ],
+  "why": "1621 : the first feast."
+ },
+ {
+  "id": "e120",
+  "t": "m",
+  "cat": "thanksgiving",
+  "q": "Entre qui a eu lieu le premier festin ?",
+  "c": [
+   "les colons anglais (pèlerins) et les Amérindiens",
+   "les Français et les Espagnols",
+   "les Américains et les Mexicains",
+   "les Anglais et les habitants de l'Inde"
+  ],
+  "why": "English settlers (Pilgrims) and Native Americans."
+ },
+ {
+  "id": "e121",
+  "t": "m",
+  "cat": "thanksgiving",
+  "q": "Qu'ont-ils célébré ensemble ?",
+  "c": [
+   "une bonne récolte",
+   "la fin d'une guerre",
+   "Noël",
+   "un mariage"
+  ],
+  "why": "They celebrated a good harvest together."
+ },
+ {
+  "id": "e122",
+  "t": "m",
+  "cat": "thanksgiving",
+  "q": "Quel est le plat principal du repas traditionnel ?",
+  "c": [
+   "roast turkey",
+   "fish and chips",
+   "pizza",
+   "hamburger"
+  ],
+  "why": "Traditional meal : roast turkey, corn, potatoes, sweet potatoes, bread, pumpkin pie."
+ },
+ {
+  "id": "e123",
+  "t": "m",
+  "cat": "thanksgiving",
+  "q": "Quel dessert mange-t-on traditionnellement ?",
+  "c": [
+   "pumpkin pie",
+   "chocolate cake",
+   "apple crumble",
+   "ice cream"
+  ],
+  "why": "Pumpkin pie = tarte à la citrouille."
+ },
+ {
+  "id": "e124",
+  "t": "m",
+  "cat": "thanksgiving",
+  "q": "Que signifie « turkey » ?",
+  "c": [
+   "dinde",
+   "poulet",
+   "canard",
+   "oie"
+  ],
+  "why": "Turkey = dinde."
+ },
+ {
+  "id": "e125",
+  "t": "m",
+  "cat": "thanksgiving",
+  "q": "Que signifie « harvest » ?",
+  "c": [
+   "récolte",
+   "fête",
+   "repas",
+   "défilé"
+  ],
+  "why": "Harvest = récolte."
+ },
+ {
+  "id": "e126",
+  "t": "m",
+  "cat": "thanksgiving",
+  "q": "Que signifie « pilgrims » ?",
+  "c": [
+   "pèlerins",
+   "indiens",
+   "marins",
+   "fermiers"
+  ],
+  "why": "Pilgrims = pèlerins."
+ },
+ {
+  "id": "e127",
+  "t": "m",
+  "cat": "thanksgiving",
+  "q": "Que signifie « thankful » ?",
+  "c": [
+   "reconnaissant",
+   "affamé",
+   "fatigué",
+   "joyeux"
+  ],
+  "why": "Thankful = reconnaissant."
+ },
+ {
+  "id": "e128",
+  "t": "m",
+  "cat": "thanksgiving",
+  "q": "Que signifie « pumpkin pie » ?",
+  "c": [
+   "tarte à la citrouille",
+   "tarte aux pommes",
+   "gâteau au chocolat",
+   "soupe de citrouille"
+  ],
+  "why": "Pumpkin pie."
+ },
+ {
+  "id": "e129",
+  "t": "m",
+  "cat": "thanksgiving",
+  "q": "Que signifie « corn » ?",
+  "c": [
+   "maïs",
+   "blé",
+   "riz",
+   "pomme de terre"
+  ],
+  "why": "Corn = maïs."
+ },
+ {
+  "id": "e130",
+  "t": "m",
+  "cat": "thanksgiving",
+  "q": "Que signifie « parade » ?",
+  "c": [
+   "défilé",
+   "repas",
+   "match",
+   "cadeau"
+  ],
+  "why": "Parade = défilé."
+ },
+ {
+  "id": "e131",
+  "t": "m",
+  "cat": "thanksgiving",
+  "q": "Que fait-on à Thanksgiving ?",
+  "c": [
+   "dîner en famille, dire merci, regarder des défilés et du football",
+   "faire un feu d'artifice",
+   "échanger des cadeaux",
+   "se déguiser"
+  ],
+  "why": "Family dinner, say thank you, watch parades and football games."
+ },
+ {
+  "id": "e132",
+  "t": "t",
+  "cat": "thanksgiving",
+  "q": "Complète : It is celebrated on the ___ Thursday in November.",
+  "a": [
+   "fourth"
+  ],
+  "show": "fourth",
+  "why": "Le quatrième jeudi : the fourth Thursday."
+ },
+ {
+  "id": "e133",
+  "t": "t",
+  "cat": "thanksgiving",
+  "q": "Traduis en anglais : une récolte",
+  "a": [
+   "harvest",
+   "a harvest"
+  ],
+  "show": "harvest",
+  "why": "Harvest = récolte."
+ },
+ {
+  "id": "e134",
+  "t": "t",
+  "cat": "thanksgiving",
+  "q": "Traduis en anglais : une dinde",
+  "a": [
+   "turkey",
+   "a turkey"
+  ],
+  "show": "turkey",
+  "why": "Turkey = dinde."
+ }
+]

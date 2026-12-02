@@ -43,10 +43,23 @@
   </div>
 </div>
 
-<div id="v-new" class="hidden"><div class="card"><h1>Nouveau profil</h1>
+<div id="v-new" class="hidden"><div class="card center"><h1>Nouveau profil</h1>
   <input type="text" id="newName" placeholder="Prénom" maxlength="20">
-  <div class="avs" id="avs"></div>
-  <div class="row"><button class="p" data-action="createProfile">Créer</button><button class="s" data-action="goProfiles">Annuler</button></div></div></div>
+  <div class="big-av" id="newAv"></div>
+  <button class="s" data-action="newRandom">🎲 Un autre personnage</button>
+  <p class="sub small">Tu pourras tout personnaliser juste après : peau, cheveux, yeux, costumes…</p>
+  <div class="row" style="justify-content:center"><button class="p" data-action="createProfile">Créer</button><button class="s" data-action="goProfiles">Annuler</button></div></div></div>
+
+<!-- CRÉATEUR DE PERSONNAGE -->
+<div id="v-avatar" class="hidden">
+  <div class="card center"><h1>✨ Mon personnage</h1>
+    <div class="av-preview" id="avPrev"></div>
+    <div class="row" style="justify-content:center"><button class="s" data-action="avRandom">🎲 Aléatoire</button></div>
+    <h2 class="mt">Tenues complètes</h2><div class="av-presets" id="avPresets"></div>
+  </div>
+  <div class="card"><div class="av-tabs" id="avTabs"></div><div class="av-grid" id="avGrid"></div></div>
+  <div class="row"><button class="p grow" data-action="avDone">✅ Terminé</button><button class="s" data-action="avCancel">Annuler</button></div>
+</div>
 
 <!-- ONGLET PARCOURS -->
 <div id="v-path" class="hidden">
@@ -105,8 +118,9 @@
 
 <!-- PROFIL (ouvert depuis l'avatar de la barre du haut) -->
 <div id="v-profile" class="hidden">
-  <div class="card center"><div class="bigemoji" id="pfAv"></div><h1 id="pfName"></h1><p class="sub flat" id="pfLvl"></p>
+  <div class="card center"><div class="big-av" id="pfAv"></div><h1 id="pfName"></h1><p class="sub flat" id="pfLvl"></p>
     <div class="lvl"><div id="pfBar"></div></div>
+    <button class="p full" data-action="avEdit">✏️ Personnaliser mon personnage</button>
     <div class="stats" id="pfStats"></div></div>
   <div class="card"><h2>📈 Dernières parties</h2><div id="pfHist"></div></div>
   <div class="card"><button class="s full" data-action="goProfiles">🔄 Changer de profil</button>

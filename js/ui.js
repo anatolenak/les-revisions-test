@@ -1,4 +1,4 @@
-// Interface : écrans à onglets (Parcours · S'entraîner · Badges · Cadeaux) + profil (via l'avatar) + leçons + quiz.
+// Interface : écrans à onglets (Parcours · S'entraîner · Badges · Cadeaux) + profil (via l'avatar) + créateur de personnage + leçons + quiz.
 // Types de questions : m (choix multiple) · t (saisie) · w (tracé au doigt, auto-évaluation)
 // Parcours : chaque catégorie d'un cours = une « unité » ; une unité = [leçon à lire] + quiz + révision + coffre (config.json → path)
 import { app, deckQs, catQs } from './config.js';
@@ -8,13 +8,14 @@ import { judge, pick, shuffle, gain } from './engine.js';
 import { checkNew, distinct } from './badges.js';
 import { MASTERY, skillsOf, skillStats, masteryLevel, groupLevels } from './mastery.js';
 import * as audio from './audio.js';
+import { avatarSvg, defaultAvatar, randomAvatar, Editor, AVATAR_CSS } from './avatar.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; };
 const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>');   // **gras** et *italique* dans les leçons
 const lvl = p => store.level(p, app.cfg.scoring.pointsPerLevel);
 const ctx = { deck: null, from: 'path' };
-let S = null, LS = null, selAv = null;
+let S = null, LS = null, AE = null, NEWAV = null, avFrom = 'profile';
 
 const deckOf = id => app.cfg.decks.find(d => d.id === id);
 const levelOf = id => app.cfg.levels.find(l => l.id === id);
@@ -22,6 +23,22 @@ const done = (p, qs) => qs.filter(q => ((p.st[q.id] || {}).ok || 0) >= 1).length
 const decksOfLevel = id => app.cfg.decks.filter(d => d.level === id);
 const progressTxt = (p, qs) => done(p, qs) + ' / ' + qs.length + ' questions réussies';
 const noTrace = qs => qs.filter(q => q.t !== 'w');   // le tracé n'est proposé que dans sa catégorie / ses quiz
+
+/* ---------- personnage (avatar chibi) ---------- */
+const avSvg = p => { if (!p.avatarCfg) p.avatarCfg = defaultAvatar(p.name); return avatarSvg(p.avatarCfg); };
+const unlockAll = () => !!(app.cfg.avatarBuilder && app.cfg.avatarBuilder.unlockAll);
+function openAvatar(from) {
+  const p = me(); if (!p.avatarCfg) p.avatarCfg = defaultAvatar(p.name);
+  avFrom = from;
+  AE = new Editor({ cfg: p.avatarCfg, level: lvl(p), unlockAll: unlockAll(), toast,
+    els: { prev: $('avPrev'), tabs: $('avTabs'), grid: $('avGrid'), presets: $('avPresets') } });
+  show('v-avatar');
+}
+function avDone() {
+  const p = me(); p.avatarCfg = { ...AE.cfg }; save(); AE = null; audio.snd('ok'); toast('Personnage enregistré ✅');
+  avFrom === 'new' ? goPath() : showProfile();
+}
+function avCancel() { AE = null; avFrom === 'new' ? goPath() : showProfile(); }
 
 /* ---------- réglages du parcours ---------- */
 const PC = () => ({ lessonSize: 10, passScore: 0.6, chestBonus: 30, reviewSize: 10, lessonPoints: 10, locked: true, ...(app.cfg.path || {}) });
@@ -122,7 +139,7 @@ const reactAnswer = (good, combo) => say('profQuiz', good ? (combo >= 3 ? 'great
 const TAB_VIEWS = ['v-path', 'v-train', 'v-badges', 'v-rewards', 'v-profile'];   // écrans avec barre du haut et barre d'onglets
 function updTopbar() {
   const p = me(); if (!p) return;
-  $('tbAv').textContent = p.avatar; $('tbPts').textContent = p.points; $('tbLvl').textContent = 'Niveau ' + lvl(p);
+  $('tbAv').innerHTML = avSvg(p); $('tbPts').textContent = p.points; $('tbLvl').textContent = 'Niveau ' + lvl(p);
   $('tbBar').style.width = (p.points % app.cfg.scoring.pointsPerLevel) + '%';
   let st = p.streak; if (p.lastDay && dayDiff(p.lastDay, today()) > 1) st = 0;
   $('tbStreak').textContent = st;
@@ -155,19 +172,19 @@ function goProfiles() {
   l.innerHTML = DB.profiles.length ? '' : '<p class="sub">Aucun profil pour l\'instant. Crée le premier !</p>';
   DB.profiles.forEach(p => {
     l.insertAdjacentHTML('beforeend',
-      `<button class="prof" data-action="pickProfile" data-id="${esc(p.id)}"><span class="av">${p.avatar}</span><span>${esc(p.name)}<br><small>Niveau ${lvl(p)} · ${p.points} pts</small></span></button>`);
+      `<button class="prof" data-action="pickProfile" data-id="${esc(p.id)}"><span class="av">${avSvg(p)}</span><span>${esc(p.name)}<br><small>Niveau ${lvl(p)} · ${p.points} pts</small></span></button>`);
   });
   updSnd(); show('v-profiles');
 }
-function renderAvs() {
-  $('avs').innerHTML = app.cfg.avatars.map(e => `<span class="${e === selAv ? 'sel' : ''}" data-action="pickAvatar" data-arg="${e}">${e}</span>`).join('');
-}
+function showNew() { $('newName').value = ''; NEWAV = randomAvatar(1); $('newAv').innerHTML = avatarSvg(NEWAV); show('v-new'); }
+function newRandom() { NEWAV = randomAvatar(1); $('newAv').innerHTML = avatarSvg(NEWAV); }
 function createProfile() {
   const n = $('newName').value.trim();
   if (!n) return toast('Écris un prénom');
   audio.unlock();
-  store.newProfile(n, selAv, app.cfg.defaultRewards);
-  audio.snd('ok'); goPath();
+  const p = store.newProfile(n, '🙂', app.cfg.defaultRewards);
+  p.avatarCfg = NEWAV || defaultAvatar(n); save();
+  audio.snd('ok'); openAvatar('new');
 }
 
 /* ---------- onglet PARCOURS ---------- */
@@ -461,7 +478,7 @@ function traceDone(ok) {
 }
 
 function finish() {
-  const p = me(), t = today(), sc = app.cfg.scoring;
+  const p = me(), t = today(), sc = app.cfg.scoring, lvBefore = lvl(p);
   let bonus = 0;
   if (S.score === S.n) { bonus = sc.perfectPerQuestion * S.n; p.perfect++; }
   const total = S.pts + bonus;
@@ -481,6 +498,7 @@ function finish() {
     lessonMsg = stars ? '<p>Quiz validé : ' + '⭐'.repeat(stars) + '</p>' : '<p>Il faut au moins ' + Math.round(cfg.passScore * 100) + ' % pour valider le quiz. Réessaie !</p>';
     if (!was && unitComplete(p, S.deck, S.lesson.cat)) lessonMsg += '<p>🎉 Unité terminée ! Un coffre t\'attend dans le parcours.</p>';
   }
+  if (lvl(p) > lvBefore) lessonMsg += '<p>🆙 Niveau ' + lvl(p) + ' ! De nouveaux costumes sont peut-être débloqués dans « Mon personnage » 👕</p>';
   const gained = checkNew(p); save();
   $('eEmoji').textContent = r === 1 ? '🏆' : r >= .7 ? '👏' : r >= .5 ? '💪' : '📚';
   $('eTitle').textContent = r === 1 ? 'Sans faute !' : r >= .7 ? 'Bien joué !' : r >= .5 ? 'Pas mal !' : 'Continue, tu progresses !';
@@ -501,7 +519,7 @@ function showBadges() {
 }
 function showProfile() {
   const p = me();
-  $('pfAv').textContent = p.avatar; $('pfName').textContent = p.name; $('pfLvl').textContent = 'Niveau ' + lvl(p) + ' · ' + p.points + ' points';
+  $('pfAv').innerHTML = avSvg(p); $('pfName').textContent = p.name; $('pfLvl').textContent = 'Niveau ' + lvl(p) + ' · ' + p.points + ' points';
   $('pfBar').style.width = (p.points % app.cfg.scoring.pointsPerLevel) + '%';
   const cell = (v, l) => `<div class="stat"><b>${v}</b><small>${l}</small></div>`;
   $('pfStats').innerHTML = cell(p.sessions, 'parties') + cell(p.totalCorrect, 'bonnes réponses') + cell(p.bestCombo, 'meilleur combo') +
@@ -565,10 +583,13 @@ function importText(t) {
 const TAB_FN = { 'v-path': () => goPath(), 'v-train': () => goTrain(), 'v-badges': () => showBadges(), 'v-rewards': () => showRewards(), 'v-profile': () => showProfile() };
 const actions = {
   toggleSound: () => { audio.toggle(); updSnd(); },
-  goProfiles, goTrain, goPath, showBadges, showRewards, quitQuiz, leaveQuiz, createProfile, addReward, exportFile, exportCopy, startWeak, leaveCourses, closeLesson,
+  goProfiles, goTrain, goPath, showBadges, showRewards, quitQuiz, leaveQuiz, createProfile, addReward, exportFile, exportCopy, startWeak, leaveCourses, closeLesson, showNew, newRandom, avDone, avCancel,
   goTab: el => { audio.snd('click'); TAB_FN[el.dataset.arg](); },
-  showNew: () => { $('newName').value = ''; selAv = app.cfg.avatars[0]; renderAvs(); show('v-new'); },
-  pickAvatar: el => { selAv = el.dataset.arg; renderAvs(); },
+  avEdit: () => openAvatar('profile'),
+  avTab: el => AE && AE.setTab(el.dataset.arg),
+  avPick: el => { if (AE) { AE.pick(el.dataset.arg); audio.snd('click'); } },
+  avPreset: el => { if (AE) { AE.preset(+el.dataset.arg); audio.snd('click'); } },
+  avRandom: () => { if (AE) { AE.randomize(); audio.snd('click'); } },
   pickProfile: el => { audio.unlock(); audio.snd('click'); DB.current = el.dataset.id; save(); goPath(); },
   showCourses: el => { audio.snd('click'); showCourses(el.dataset.arg); },
   pickCourse: el => { audio.snd('click'); pickCourse(el.dataset.arg); },
@@ -586,13 +607,13 @@ const actions = {
   pickFile: () => $('impFile').click(),
   toggleImpBox: () => $('impBox').classList.toggle('hidden'),
   importPasted: () => importText($('impText').value),
-  resetProfile: () => { if (confirm('Remettre ce profil à zéro (points, badges, historique, parcours) ?')) { const p = me(); store.resetProfile(p); p.path = {}; p.course = null; save(); goPath(); } },
+  resetProfile: () => { if (confirm('Remettre ce profil à zéro (points, badges, historique, parcours) ?')) { const p = me(), av = p.avatarCfg; store.resetProfile(p); p.path = {}; p.course = null; p.avatarCfg = av; save(); goPath(); } },
   deleteProfile: () => { if (confirm('Supprimer définitivement ce profil ?')) { store.deleteProfile(DB.current); goProfiles(); } }
 };
 
 export function init() {
-  const st = document.createElement('style');   // styles du tracé et de l'avatar
-  st.textContent = '.trace canvas{display:block;width:100%;max-width:320px;aspect-ratio:1/1;margin:8px auto;border:2px dashed #cfd8dc;border-radius:16px;background:#fff;touch-action:none}.trace .row.center{justify-content:center}.center{text-align:center}' +
+  const st = document.createElement('style');   // styles du tracé, de l'avatar « professeur » et du créateur de personnage
+  st.textContent = AVATAR_CSS + '.trace canvas{display:block;width:100%;max-width:320px;aspect-ratio:1/1;margin:8px auto;border:2px dashed #cfd8dc;border-radius:16px;background:#fff;touch-action:none}.trace .row.center{justify-content:center}.center{text-align:center}' +
     '.prof-box{display:flex;align-items:center;gap:12px;margin-bottom:12px}.prof-box.hidden{display:none}' +
     '.prof-img{flex:none;border-radius:16px;border:2px solid #e5e5e5;background-color:#fff;background-repeat:no-repeat;overflow:hidden}' +
     '.prof-img.pop{animation:profpop .35s ease-out}@keyframes profpop{0%{transform:scale(.85)}60%{transform:scale(1.1)}100%{transform:scale(1)}}' +

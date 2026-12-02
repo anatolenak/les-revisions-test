@@ -1,0 +1,17 @@
+Mise à jour 1.4.0 : créateur de personnage chibi
+
+Fichiers à REMPLACER sur GitHub (mêmes chemins) :
+  index.html
+  js/ui.js
+  sw.js
+  data/config.json
+
+Fichier à AJOUTER :
+  js/avatar.js     (le créateur de personnage : tout est dessiné par le code, aucune image à envoyer)
+
+Ne change rien d'autre.
+
+Réglages dans data/config.json -> "avatarBuilder" :
+  "unlockAll": true   pour débloquer tous les costumes tout de suite (utile pour tester)
+  "unlockAll": false  pour qu'ils se débloquent avec le niveau (réglage actuel)
+Niveaux de déblocage : dans js/avatar.js, champ « lvl » de chaque costume / accessoire.

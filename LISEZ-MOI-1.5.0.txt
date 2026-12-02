@@ -1,0 +1,14 @@
+Mise à jour 1.5.0 : personnage manga en pied + choix des thèmes en Histoire
+
+Fichiers à REMPLACER sur GitHub (mêmes chemins) :
+  index.html
+  js/ui.js
+  js/avatar.js
+  sw.js
+  data/config.json
+
+Ne change rien d'autre. Les profils et la progression sont conservés.
+
+Thèmes : dans data/config.json, la matière « Histoire » est dans "subjects" ; chaque thème est un deck avec "subject": "hist".
+Pour ajouter un thème plus tard : ajouter un deck avec "subject": "hist" et un nom dans "theme".
+Costumes : "avatarBuilder": { "unlockAll": true } débloque tout (test) ; false = déblocage par niveau.

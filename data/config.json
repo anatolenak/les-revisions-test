@@ -1,7 +1,7 @@
 {
- "version": "1.4.0",
+ "version": "1.5.0",
  "name": "Les révisions d'Anatole",
- "news": "Nouveau : crée ton personnage chibi et débloque des costumes !",
+ "news": "Nouveau : personnage manga en pied et choix des thèmes en Histoire !",
  "storageKey": "quizHistoire6e",
  "avatarBuilder": {
   "unlockAll": false
@@ -143,9 +143,19 @@
    "sub": "ភាសាខ្មែរ"
   }
  ],
+ "subjects": [
+  {
+   "id": "hist",
+   "level": "6e",
+   "icon": "📜",
+   "name": "Histoire",
+   "desc": "Choisis un thème du programme"
+  }
+ ],
  "decks": [
   {
    "id": "hist",
+   "subject": "hist",
    "level": "6e",
    "icon": "📜",
    "name": "Histoire",

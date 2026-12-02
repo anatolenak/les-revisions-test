@@ -1,6 +1,7 @@
 // Interface : écrans à onglets (Parcours · S'entraîner · Badges · Cadeaux) + profil (via l'avatar) + créateur de personnage + leçons + quiz.
 // Types de questions : m (choix multiple) · t (saisie) · w (tracé au doigt, auto-évaluation)
 // Parcours : chaque catégorie d'un cours = une « unité » ; une unité = [leçon à lire] + quiz + révision + coffre (config.json → path)
+// Matières et thèmes : config.json → subjects (ex. « Histoire ») ; chaque thème est un « deck » avec "subject": "<id de la matière>".
 import { app, deckQs, catQs } from './config.js';
 import * as store from './store.js';
 import { DB, me, save, today, dayDiff } from './store.js';
@@ -19,13 +20,15 @@ let S = null, LS = null, AE = null, NEWAV = null, avFrom = 'profile';
 
 const deckOf = id => app.cfg.decks.find(d => d.id === id);
 const levelOf = id => app.cfg.levels.find(l => l.id === id);
+const subjectOf = id => (app.cfg.subjects || []).find(s => s.id === id);
 const done = (p, qs) => qs.filter(q => ((p.st[q.id] || {}).ok || 0) >= 1).length;
 const decksOfLevel = id => app.cfg.decks.filter(d => d.level === id);
+const themeName = d => d.subject && d.theme ? d.theme : d.name;      // nom court affiché pour un thème
 const progressTxt = (p, qs) => done(p, qs) + ' / ' + qs.length + ' questions réussies';
 const noTrace = qs => qs.filter(q => q.t !== 'w');   // le tracé n'est proposé que dans sa catégorie / ses quiz
 
 /* ---------- personnage (avatar chibi) ---------- */
-const avSvg = p => { if (!p.avatarCfg) p.avatarCfg = defaultAvatar(p.name); return avatarSvg(p.avatarCfg); };
+const avSvg = (p, mode) => { if (!p.avatarCfg) p.avatarCfg = defaultAvatar(p.name); return avatarSvg(p.avatarCfg, mode || 'head'); };
 const unlockAll = () => !!(app.cfg.avatarBuilder && app.cfg.avatarBuilder.unlockAll);
 function openAvatar(from) {
   const p = me(); if (!p.avatarCfg) p.avatarCfg = defaultAvatar(p.name);
@@ -139,7 +142,7 @@ const reactAnswer = (good, combo) => say('profQuiz', good ? (combo >= 3 ? 'great
 const TAB_VIEWS = ['v-path', 'v-train', 'v-badges', 'v-rewards', 'v-profile'];   // écrans avec barre du haut et barre d'onglets
 function updTopbar() {
   const p = me(); if (!p) return;
-  $('tbAv').innerHTML = avSvg(p); $('tbPts').textContent = p.points; $('tbLvl').textContent = 'Niveau ' + lvl(p);
+  $('tbAv').innerHTML = avSvg(p, 'head'); $('tbPts').textContent = p.points; $('tbLvl').textContent = 'Niveau ' + lvl(p);
   $('tbBar').style.width = (p.points % app.cfg.scoring.pointsPerLevel) + '%';
   let st = p.streak; if (p.lastDay && dayDiff(p.lastDay, today()) > 1) st = 0;
   $('tbStreak').textContent = st;
@@ -172,12 +175,12 @@ function goProfiles() {
   l.innerHTML = DB.profiles.length ? '' : '<p class="sub">Aucun profil pour l\'instant. Crée le premier !</p>';
   DB.profiles.forEach(p => {
     l.insertAdjacentHTML('beforeend',
-      `<button class="prof" data-action="pickProfile" data-id="${esc(p.id)}"><span class="av">${avSvg(p)}</span><span>${esc(p.name)}<br><small>Niveau ${lvl(p)} · ${p.points} pts</small></span></button>`);
+      `<button class="prof" data-action="pickProfile" data-id="${esc(p.id)}"><span class="av">${avSvg(p, 'head')}</span><span>${esc(p.name)}<br><small>Niveau ${lvl(p)} · ${p.points} pts</small></span></button>`);
   });
   updSnd(); show('v-profiles');
 }
-function showNew() { $('newName').value = ''; NEWAV = randomAvatar(1); $('newAv').innerHTML = avatarSvg(NEWAV); show('v-new'); }
-function newRandom() { NEWAV = randomAvatar(1); $('newAv').innerHTML = avatarSvg(NEWAV); }
+function showNew() { $('newName').value = ''; NEWAV = randomAvatar(1); $('newAv').innerHTML = avatarSvg(NEWAV, 'full'); show('v-new'); }
+function newRandom() { NEWAV = randomAvatar(1); $('newAv').innerHTML = avatarSvg(NEWAV, 'full'); }
 function createProfile() {
   const n = $('newName').value.trim();
   if (!n) return toast('Écris un prénom');
@@ -197,10 +200,10 @@ function nodeHtml(kind, state, k, attrs, icon, label, stars, bubbleTxt) {
     `<div class="ncap">${esc(label)}</div>${st}</div></div>`;
 }
 function renderPath() {
-  const p = me(), deckId = curDeckId(), d = deckOf(deckId), units = buildUnits(p, deckId);
+  const p = me(), deckId = curDeckId(), d = deckOf(deckId), units = buildUnits(p, deckId), title = d.subject ? d.name + ' · ' + themeName(d) : d.name;
   let k = 0, html = '';
   units.forEach((u, n) => {
-    html += `<div class="unit-sep" data-unit="UNITÉ ${n + 1} · ${esc(d.name)}" data-name="${esc(u.cat.name)}"><span>${u.cat.icon} ${esc(u.cat.name)}</span></div>`;
+    html += `<div class="unit-sep" data-unit="UNITÉ ${n + 1} · ${esc(title)}" data-name="${esc(u.cat.name)}"><span>${u.cat.icon} ${esc(u.cat.name)}</span></div>`;
     if (u.read) html += nodeHtml('read', u.read.state, k++, `data-cat="${u.cat.id}"`, u.read.state === 'done' ? '✓' : u.read.state === 'lock' ? '🔒' : '📖', 'Leçon', null, 'LEÇON');
     u.lessons.forEach(l => {
       const icon = l.state === 'done' ? '✓' : l.state === 'lock' ? '🔒' : '⭐';
@@ -211,7 +214,7 @@ function renderPath() {
   });
   $('pathBox').innerHTML = html || '<p class="sub">Pas encore de leçon dans ce cours.</p>';
   const first = units[0];
-  $('banUnit').textContent = 'UNITÉ 1 · ' + d.name; $('banName').textContent = first ? first.cat.name : d.name;
+  $('banUnit').textContent = 'UNITÉ 1 · ' + title; $('banName').textContent = first ? first.cat.name : d.name;
 }
 function updBanner() {
   const v = $('v-path'); if (!v || v.classList.contains('hidden')) return;
@@ -276,16 +279,34 @@ function lessonNext() {
 function lessonPrev() { if (LS && LS.i > 0) { LS.i--; renderSlide(); } }
 function closeLesson() { LS = null; goPath(); }
 
-/* ---------- choix du cours ---------- */
+/* ---------- choix du cours, des matières et des thèmes ---------- */
 function showCourses(from) {
   ctx.from = from || 'path';
   const p = me(), cur = curDeckId();
+  $('coTitle').textContent = '📚 Choisis ton cours';
+  $('coBack').dataset.action = 'leaveCourses'; delete $('coBack').dataset.arg;
   $('coList').innerHTML = app.cfg.sections.map(s =>
     `<h2 class="mt">${s.icon} ${esc(s.name)}</h2>` + s.levels.map(lid => {
       const lv = levelOf(lid);
-      return decksOfLevel(lid).map(d => card('pickCourse', `data-arg="${d.id}"`, d.icon, esc(d.name),
+      const decks = decksOfLevel(lid).filter(d => !d.subject).map(d => card('pickCourse', `data-arg="${d.id}"`, d.icon, esc(d.name),
         esc(lv.name) + ' · ' + esc(d.desc || '') + '<br>' + progressTxt(p, deckQs(d.id)), d.id === cur ? 'sel' : '')).join('');
+      const subs = (app.cfg.subjects || []).filter(sj => sj.level === lid).map(sj => {
+        const ds = app.cfg.decks.filter(d => d.subject === sj.id), qs = ds.flatMap(d => deckQs(d.id));
+        return card('openSubject', `data-arg="${sj.id}"`, sj.icon, esc(sj.name),
+          esc(lv.name) + ' · ' + ds.length + ' thème' + (ds.length > 1 ? 's' : '') + ' au choix<br>' + progressTxt(p, qs), ds.some(d => d.id === cur) ? 'sel' : '');
+      }).join('');
+      return subs + decks;
     }).join('')).join('');
+  show('v-courses');
+}
+function showThemes(subjectId) {
+  const p = me(), sj = subjectOf(subjectId), cur = curDeckId();
+  if (!sj) return showCourses(ctx.from);
+  $('coTitle').textContent = sj.icon + ' ' + sj.name + ' : choisis un thème';
+  $('coBack').dataset.action = 'showCourses'; $('coBack').dataset.arg = ctx.from;
+  $('coList').innerHTML = app.cfg.decks.filter(d => d.subject === subjectId).map(d =>
+    card('pickCourse', `data-arg="${d.id}"`, d.icon, esc(themeName(d)), esc(d.desc || '') + '<br>' + progressTxt(p, deckQs(d.id)), d.id === cur ? 'sel' : '')).join('')
+    || '<p class="sub">Aucun thème pour l\'instant.</p>';
   show('v-courses');
 }
 function pickCourse(id) { const p = me(); p.course = id; save(); ctx.deck = id; ctx.from === 'train' ? goTrain() : goPath(); }
@@ -295,7 +316,7 @@ const leaveCourses = () => ctx.from === 'train' ? goTrain() : goPath();
 function goTrain() {
   const p = me(), id = curDeckId(), d = deckOf(id); ctx.deck = id; ctx.from = 'train';
   const qs = deckQs(id), dn = done(p, qs);
-  $('trCourse').textContent = d.icon + ' ' + d.name + ' ▾';
+  $('trCourse').textContent = d.icon + ' ' + themeName(d) + ' ▾';
   $('trBar').style.width = (qs.length ? Math.round(dn / qs.length * 100) : 0) + '%';
   $('trProg').textContent = progressTxt(p, qs);
   $('trDash').innerHTML = d.dashboard ? `<button class="p full" data-action="showDash" data-arg="${d.id}">📊 Tableau de bord</button>` : '';
@@ -519,7 +540,7 @@ function showBadges() {
 }
 function showProfile() {
   const p = me();
-  $('pfAv').innerHTML = avSvg(p); $('pfName').textContent = p.name; $('pfLvl').textContent = 'Niveau ' + lvl(p) + ' · ' + p.points + ' points';
+  $('pfAv').innerHTML = avSvg(p, 'full'); $('pfName').textContent = p.name; $('pfLvl').textContent = 'Niveau ' + lvl(p) + ' · ' + p.points + ' points';
   $('pfBar').style.width = (p.points % app.cfg.scoring.pointsPerLevel) + '%';
   const cell = (v, l) => `<div class="stat"><b>${v}</b><small>${l}</small></div>`;
   $('pfStats').innerHTML = cell(p.sessions, 'parties') + cell(p.totalCorrect, 'bonnes réponses') + cell(p.bestCombo, 'meilleur combo') +
@@ -592,6 +613,7 @@ const actions = {
   avRandom: () => { if (AE) { AE.randomize(); audio.snd('click'); } },
   pickProfile: el => { audio.unlock(); audio.snd('click'); DB.current = el.dataset.id; save(); goPath(); },
   showCourses: el => { audio.snd('click'); showCourses(el.dataset.arg); },
+  openSubject: el => { audio.snd('click'); showThemes(el.dataset.arg); },
   pickCourse: el => { audio.snd('click'); pickCourse(el.dataset.arg); },
   openNode: el => openNode(el),
   showDash: el => { audio.snd('click'); showDash(el.dataset.arg); },

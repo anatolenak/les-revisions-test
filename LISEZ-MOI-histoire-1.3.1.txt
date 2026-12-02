@@ -1,0 +1,13 @@
+Mise à jour 1.3.1 : Histoire complétée + unité Chronologie
+
+Fichiers à REMPLACER sur GitHub (mêmes chemins) :
+  data/lessons/hist.json     (leçons complétées + nouvelle leçon « Chronologie »)
+  data/config.json           (nouvelle catégorie « Chronologie », nouveau fichier de questions)
+  data/ids.lock.json
+  sw.js
+
+Fichier à AJOUTER :
+  data/decks/hist-2.json     (61 nouvelles questions : q102 à q162)
+
+Ne change rien d'autre (js/, css/, index.html, assets/ ne bougent pas).
+Ensuite, si tu as Python : python tools/validate.py  (doit afficher 551 questions et « OK »).

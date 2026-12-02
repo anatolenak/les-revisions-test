@@ -1,7 +1,7 @@
 {
- "version": "1.3.0",
+ "version": "1.3.1",
  "name": "Les révisions d'Anatole",
- "news": "Nouveau : des leçons avant les quiz, et une barre du haut qui reste visible !",
+ "news": "Histoire : leçons complétées, nouvelle unité Chronologie et 61 questions en plus !",
  "storageKey": "quizHistoire6e",
  "avatar": {
   "enabled": true,
@@ -147,9 +147,10 @@
    "icon": "📜",
    "name": "Histoire",
    "theme": "Premiers États, premières écritures",
-   "desc": "Ur, l'Égypte, les pyramides et les premières écritures",
+   "desc": "Ur, l'Égypte, les pyramides, les premières écritures et la chronologie",
    "files": [
-    "hist.json"
+    "hist.json",
+    "hist-2.json"
    ],
    "lessons": "hist.json",
    "typedHint": "Écris ta réponse, avec les accents",
@@ -183,6 +184,11 @@
      "id": "vocab",
      "icon": "📘",
      "name": "Vocabulaire et repères"
+    },
+    {
+     "id": "chrono",
+     "icon": "⏳",
+     "name": "Chronologie"
     }
    ]
   },

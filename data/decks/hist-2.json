@@ -1,0 +1,778 @@
+[
+ {
+  "id": "q102",
+  "t": "m",
+  "cat": "mesopotamie",
+  "q": "Quels éléments voit-on dans la restitution de la cité de Mari ?",
+  "c": [
+   "Un canal, un rempart circulaire et le palais du roi",
+   "Une pyramide et un sphinx",
+   "Une ziggurat et un phare",
+   "Un théâtre et un stade"
+  ],
+  "why": "On y voit un canal, un rempart circulaire et le palais du roi."
+ },
+ {
+  "id": "q103",
+  "t": "m",
+  "cat": "mesopotamie",
+  "q": "Qui habitait la résidence située près de la ziggurat d'Ur ?",
+  "c": [
+   "La grande prêtresse de Nanna",
+   "Le pharaon",
+   "Un marchand égyptien",
+   "Un scribe de Gizeh"
+  ],
+  "why": "Le plan d'Ur montre la résidence de la grande prêtresse de Nanna."
+ },
+ {
+  "id": "q104",
+  "t": "m",
+  "cat": "mesopotamie",
+  "q": "Quel bâtiment d'Ur conserve les richesses des rois ?",
+  "c": [
+   "Le trésor des rois",
+   "Le sphinx",
+   "Le mastaba",
+   "La pyramide"
+  ],
+  "why": "Le plan de la cité d'Ur indique un trésor des rois."
+ },
+ {
+  "id": "q105",
+  "t": "m",
+  "cat": "mesopotamie",
+  "q": "En quel métal sont le casque royal et la coiffe retrouvés à Ur ?",
+  "c": [
+   "L'or",
+   "Le fer",
+   "Le bois",
+   "L'argile"
+  ],
+  "why": "Le casque royal et la coiffe sont en or."
+ },
+ {
+  "id": "q106",
+  "t": "t",
+  "cat": "mesopotamie",
+  "q": "Quelle est la longueur du poignard d'Ur en centimètres ? (nombre seulement)",
+  "a": [
+   "37"
+  ],
+  "show": "37",
+  "why": "Le poignard et son fourreau mesurent 37 cm."
+ },
+ {
+  "id": "q107",
+  "t": "m",
+  "cat": "mesopotamie",
+  "q": "À quelle ville appartient la statue du roi Gudea ?",
+  "c": [
+   "Lagash",
+   "Ur",
+   "Mari",
+   "Memphis"
+  ],
+  "why": "Gudea est roi de Lagash."
+ },
+ {
+  "id": "q108",
+  "t": "m",
+  "cat": "mesopotamie",
+  "q": "Pourquoi la légende du dieu Enki renforce-t-elle la royauté ?",
+  "c": [
+   "Parce qu'Enki donne un roi aux hommes pour les guider",
+   "Parce qu'Enki supprime les rois",
+   "Parce qu'Enki est un roi",
+   "Parce qu'Enki invente l'écriture"
+  ],
+  "why": "Le roi est présenté comme un guide choisi par le dieu."
+ },
+ {
+  "id": "q109",
+  "t": "m",
+  "cat": "etendard",
+  "q": "Quelles sont les dimensions d'un grand panneau de l'Étendard ?",
+  "c": [
+   "48 cm de long et 27 cm de haut",
+   "27 cm de long et 48 cm de haut",
+   "2 m de long et 1 m de haut",
+   "10 cm de long et 5 cm de haut"
+  ],
+  "why": "Deux grands panneaux de 48 cm sur 27 cm."
+ },
+ {
+  "id": "q110",
+  "t": "m",
+  "cat": "etendard",
+  "q": "Qui a fabriqué l'Étendard d'Ur ?",
+  "c": [
+   "Un artisan d'Ur",
+   "Léonard Woolley",
+   "Le pharaon Chéops",
+   "Un scribe égyptien"
+  ],
+  "why": "Son auteur est un artisan d'Ur ; Woolley l'a seulement découvert."
+ },
+ {
+  "id": "q111",
+  "t": "m",
+  "cat": "etendard",
+  "q": "Comment sont vêtus les fantassins du panneau de la guerre ?",
+  "c": [
+   "Avec des capes cloutées",
+   "Avec des casques en or",
+   "Avec un némès",
+   "Nus"
+  ],
+  "why": "Les fantassins portent des capes cloutées."
+ },
+ {
+  "id": "q112",
+  "t": "m",
+  "cat": "etendard",
+  "q": "Que fait le char d'Ur sur le panneau de la guerre ?",
+  "c": [
+   "Il écrase des soldats ennemis",
+   "Il transporte des briques",
+   "Il emmène le roi au temple",
+   "Il livre du blé"
+  ],
+  "why": "Un char d'Ur écrase des soldats ennemis."
+ },
+ {
+  "id": "q113",
+  "t": "m",
+  "cat": "etendard",
+  "q": "Quelle matière rouge est incrustée dans l'Étendard d'Ur ?",
+  "c": [
+   "La cornaline",
+   "Le lapis-lazuli",
+   "Le coquillage",
+   "Le bitume"
+  ],
+  "why": "La cornaline est rouge ; le lapis-lazuli est bleu, le coquillage blanc, le bitume noir."
+ },
+ {
+  "id": "q114",
+  "t": "m",
+  "cat": "etendard",
+  "q": "Comment reconnaît-on le roi sur le panneau de la guerre ?",
+  "c": [
+   "Il est plus grand que les autres personnages",
+   "Il porte une barbe postiche",
+   "Il tient un fléau",
+   "Il est sur un bateau"
+  ],
+  "why": "Le roi est plus grand que les autres."
+ },
+ {
+  "id": "q115",
+  "t": "m",
+  "cat": "egypte",
+  "q": "Que sont le vautour et le cobra (uraeus) sur les insignes du pharaon ?",
+  "c": [
+   "Des animaux protecteurs",
+   "Des animaux sacrifiés",
+   "Des armes",
+   "Des instruments de musique"
+  ],
+  "why": "Le vautour et le cobra protègent le pharaon."
+ },
+ {
+  "id": "q116",
+  "t": "m",
+  "cat": "egypte",
+  "q": "Qu'est-ce que le pschent ?",
+  "c": [
+   "La double couronne de Haute et de Basse-Égypte",
+   "La coiffe royale rayée",
+   "La barbe postiche",
+   "Un bâton de berger"
+  ],
+  "why": "Le pschent réunit les couronnes de Haute et de Basse-Égypte."
+ },
+ {
+  "id": "q117",
+  "t": "m",
+  "cat": "egypte",
+  "q": "En quelle matière est la sculpture du pharaon Montouhotep II ?",
+  "c": [
+   "En grès peint",
+   "En or",
+   "En lapis-lazuli",
+   "En argile non cuite"
+  ],
+  "why": "La sculpture est en grès peint (138 cm)."
+ },
+ {
+  "id": "q118",
+  "t": "m",
+  "cat": "egypte",
+  "q": "Où est conservée la sculpture de Montouhotep II ?",
+  "c": [
+   "Au musée égyptien du Caire",
+   "Au British Museum",
+   "Au musée du Louvre",
+   "Au musée d'Irak"
+  ],
+  "why": "Elle est au musée égyptien du Caire."
+ },
+ {
+  "id": "q119",
+  "t": "t",
+  "cat": "egypte",
+  "q": "Vers quelle date av. J.-C. date la sculpture de Montouhotep II ? (nombre seulement)",
+  "a": [
+   "2020"
+  ],
+  "show": "2020",
+  "why": "Elle date de vers 2020 av. J.-C."
+ },
+ {
+  "id": "q120",
+  "t": "m",
+  "cat": "egypte",
+  "q": "Quelle couronne porte Montouhotep II sur sa sculpture ?",
+  "c": [
+   "La couronne rouge de Basse-Égypte",
+   "La couronne blanche de Haute-Égypte",
+   "Le casque d'Ur",
+   "Le némès jaune"
+  ],
+  "why": "Il porte la couronne rouge de Basse-Égypte."
+ },
+ {
+  "id": "q121",
+  "t": "m",
+  "cat": "gizeh",
+  "q": "Quelle est la largeur approximative de la base de la pyramide de Chéphren ?",
+  "c": [
+   "215 m",
+   "14 m",
+   "144 m",
+   "1 000 m"
+  ],
+  "why": "La pyramide mesure 144 m de haut et environ 215 m de large à la base."
+ },
+ {
+  "id": "q122",
+  "t": "m",
+  "cat": "gizeh",
+  "q": "Où repose le corps du pharaon dans la pyramide ?",
+  "c": [
+   "Dans la chambre funéraire, dans un sarcophage",
+   "Dans le temple haut",
+   "Dans le port",
+   "Dans un mastaba"
+  ],
+  "why": "La chambre funéraire contient le sarcophage."
+ },
+ {
+  "id": "q123",
+  "t": "m",
+  "cat": "gizeh",
+  "q": "À quoi sert le temple funéraire haut ?",
+  "c": [
+   "À recevoir les offrandes",
+   "À préparer le corps",
+   "À loger les ouvriers",
+   "À garder les bateaux"
+  ],
+  "why": "Le temple haut est pour les offrandes ; le temple bas pour préparer le corps."
+ },
+ {
+  "id": "q124",
+  "t": "m",
+  "cat": "gizeh",
+  "q": "Où a été retrouvée la statue de Chéphren ?",
+  "c": [
+   "Dans le temple bas de sa pyramide",
+   "Dans la ziggurat d'Ur",
+   "Dans le temple de Nanna",
+   "Sur l'île de Philae"
+  ],
+  "why": "Elle a été retrouvée dans le temple bas de la pyramide de Chéphren."
+ },
+ {
+  "id": "q125",
+  "t": "t",
+  "cat": "gizeh",
+  "q": "Quelle est la hauteur de la statue de Chéphren en mètres ? (nombre avec une virgule)",
+  "a": [
+   "1,68",
+   "1.68"
+  ],
+  "show": "1,68",
+  "why": "La statue mesure 1,68 m."
+ },
+ {
+  "id": "q126",
+  "t": "m",
+  "cat": "gizeh",
+  "q": "Qui est le successeur de Chéops ?",
+  "c": [
+   "Chéphren",
+   "Narmer",
+   "Gudea",
+   "Shulgi"
+  ],
+  "why": "Chéphren est le frère ou le fils de Chéops et son successeur."
+ },
+ {
+  "id": "q127",
+  "t": "m",
+  "cat": "ecritures",
+  "q": "Qui a découvert la tablette d'argile de Lagash ?",
+  "c": [
+   "Ernest de Sarzec",
+   "Léonard Woolley",
+   "Guy Rachet",
+   "Champollion"
+  ],
+  "why": "Le Français Ernest de Sarzec l'a découverte à la fin du XIXe siècle."
+ },
+ {
+  "id": "q128",
+  "t": "m",
+  "cat": "ecritures",
+  "q": "Sur quel site a été trouvée la tablette de Lagash ?",
+  "c": [
+   "À Girsu, capitale du royaume de Lagash",
+   "À Gizeh",
+   "À Ur",
+   "À Philae"
+  ],
+  "why": "La tablette vient de l'ancienne Girsu."
+ },
+ {
+  "id": "q129",
+  "t": "t",
+  "cat": "ecritures",
+  "q": "En quelle année a été créé le département des Antiquités orientales du Louvre ? (nombre seulement)",
+  "a": [
+   "1881"
+  ],
+  "show": "1881",
+  "why": "La tablette de Lagash a contribué à sa création en 1881."
+ },
+ {
+  "id": "q130",
+  "t": "m",
+  "cat": "ecritures",
+  "q": "Que compte la tablette de Lagash ?",
+  "c": [
+   "Des moutons, des chevreaux et des peaux",
+   "Des soldats",
+   "Des pyramides",
+   "Des jours de fête"
+  ],
+  "why": "C'est un inventaire d'animaux et de peaux."
+ },
+ {
+  "id": "q131",
+  "t": "t",
+  "cat": "ecritures",
+  "q": "Vers quelle date av. J.-C. date la tablette de Lagash ? (nombre seulement)",
+  "a": [
+   "2350"
+  ],
+  "show": "2350",
+  "why": "Elle porte la date « an 5 d'Urukagina », soit 2350 av. J.-C."
+ },
+ {
+  "id": "q132",
+  "t": "m",
+  "cat": "ecritures",
+  "q": "Qui était Méry, dont la stèle est au Louvre ?",
+  "c": [
+   "Un scribe des archives royales",
+   "Un pharaon",
+   "Un roi d'Ur",
+   "Un prêtre de Nanna"
+  ],
+  "why": "Méry était scribe des archives royales."
+ },
+ {
+  "id": "q133",
+  "t": "m",
+  "cat": "ecritures",
+  "q": "Qu'appelle-t-on le « support » d'une écriture ?",
+  "c": [
+   "Le matériau sur lequel elle est tracée",
+   "Le dieu qui l'a donnée",
+   "Le scribe qui l'écrit",
+   "Le roi qui l'ordonne"
+  ],
+  "why": "Le support peut être l'argile, le papyrus, la pierre…"
+ },
+ {
+  "id": "q134",
+  "t": "m",
+  "cat": "ecritures",
+  "q": "Sur quel support sont gravés les hiéroglyphes des stèles de tombeaux ?",
+  "c": [
+   "Sur la pierre",
+   "Sur l'argile crue",
+   "Sur le papyrus seulement",
+   "Sur le bois flotté"
+  ],
+  "why": "Les stèles de tombeaux sont en pierre (le papyrus sert surtout au hiératique)."
+ },
+ {
+  "id": "q135",
+  "t": "m",
+  "cat": "vocab",
+  "q": "Quel pays est divisé en plusieurs cités-États ?",
+  "c": [
+   "La Mésopotamie",
+   "L'Égypte",
+   "Les deux",
+   "Aucun des deux"
+  ],
+  "why": "Au IIIe millénaire, la Mésopotamie est divisée en cités-États ; l'Égypte est un seul royaume."
+ },
+ {
+  "id": "q136",
+  "t": "m",
+  "cat": "vocab",
+  "q": "Quel pays est un seul royaume dirigé par un pharaon ?",
+  "c": [
+   "L'Égypte",
+   "La Mésopotamie",
+   "Ur",
+   "Lagash"
+  ],
+  "why": "L'Égypte est unifiée vers 3100 av. J.-C."
+ },
+ {
+  "id": "q137",
+  "t": "m",
+  "cat": "vocab",
+  "q": "Quelle écriture est utilisée en Mésopotamie ?",
+  "c": [
+   "Le cunéiforme",
+   "Les hiéroglyphes",
+   "Le hiératique",
+   "L'alphabet latin"
+  ],
+  "why": "Les Mésopotamiens écrivent en cunéiforme sur l'argile."
+ },
+ {
+  "id": "q138",
+  "t": "m",
+  "cat": "vocab",
+  "q": "Quelle ville se trouve en Égypte ?",
+  "c": [
+   "Memphis",
+   "Ur",
+   "Mari",
+   "Lagash"
+  ],
+  "why": "Memphis est la capitale de l'Égypte ; Ur, Mari et Lagash sont en Mésopotamie."
+ },
+ {
+  "id": "q139",
+  "t": "m",
+  "cat": "vocab",
+  "q": "Quelle ville se trouve en Mésopotamie ?",
+  "c": [
+   "Ur",
+   "Memphis",
+   "Gizeh",
+   "Thèbes"
+  ],
+  "why": "Ur est sur l'Euphrate, en Mésopotamie."
+ },
+ {
+  "id": "q140",
+  "t": "m",
+  "cat": "vocab",
+  "q": "Où se trouve la Haute-Égypte ?",
+  "c": [
+   "Au sud de l'Égypte",
+   "Au nord de l'Égypte",
+   "En Mésopotamie",
+   "Sur l'île de Philae"
+  ],
+  "why": "La Haute-Égypte est au sud ; la Basse-Égypte au nord, vers la Méditerranée."
+ },
+ {
+  "id": "q141",
+  "t": "m",
+  "cat": "chrono",
+  "q": "Avant J.-C., comment compte-t-on les années ?",
+  "c": [
+   "Plus le nombre est grand, plus l'événement est ancien",
+   "Plus le nombre est grand, plus l'événement est récent",
+   "On les compte comme après J.-C.",
+   "On ne peut pas les comparer"
+  ],
+  "why": "Avant J.-C., on compte à l'envers : -3100 est plus ancien que -2600."
+ },
+ {
+  "id": "q142",
+  "t": "m",
+  "cat": "chrono",
+  "q": "Quel événement est le plus ancien ?",
+  "c": [
+   "L'invention de l'écriture en Mésopotamie (vers -3300)",
+   "Narmer unifie l'Égypte (vers -3100)",
+   "Les pyramides de Gizeh (vers -2600)",
+   "La stèle d'Ur-Nammu (vers -2100)"
+  ],
+  "why": "-3300 est la date la plus ancienne."
+ },
+ {
+  "id": "q143",
+  "t": "m",
+  "cat": "chrono",
+  "q": "Quel événement est le plus récent ?",
+  "c": [
+   "La stèle d'Ur-Nammu (vers -2100)",
+   "Les pyramides de Gizeh (vers -2600)",
+   "Narmer unifie l'Égypte (vers -3100)",
+   "Les hiéroglyphes (vers -3200)"
+  ],
+  "why": "-2100 est la date la plus proche de nous."
+ },
+ {
+  "id": "q144",
+  "t": "m",
+  "cat": "chrono",
+  "q": "Les hiéroglyphes (vers -3200) sont-ils plus anciens ou plus récents que les signes cunéiformes (vers -3000) ?",
+  "c": [
+   "Plus anciens",
+   "Plus récents",
+   "Apparus en même temps",
+   "Impossible à savoir"
+  ],
+  "why": "-3200 est plus ancien que -3000."
+ },
+ {
+  "id": "q145",
+  "t": "m",
+  "cat": "chrono",
+  "q": "Les pictogrammes mésopotamiens (-3300) sont-ils plus anciens ou plus récents que les hiéroglyphes (-3200) ?",
+  "c": [
+   "Plus anciens",
+   "Plus récents",
+   "Apparus en même temps",
+   "Impossible à savoir"
+  ],
+  "why": "-3300 est plus ancien que -3200 : cent ans plus tôt."
+ },
+ {
+  "id": "q146",
+  "t": "t",
+  "cat": "chrono",
+  "q": "Combien d'années séparent l'unification de l'Égypte (-3100) des pyramides de Gizeh (-2600) ? (nombre seulement)",
+  "a": [
+   "500"
+  ],
+  "show": "500",
+  "why": "3100 − 2600 = 500 ans."
+ },
+ {
+  "id": "q147",
+  "t": "t",
+  "cat": "chrono",
+  "q": "Combien d'années séparent les pictogrammes (-3300) des signes cunéiformes (-3000) ? (nombre seulement)",
+  "a": [
+   "300"
+  ],
+  "show": "300",
+  "why": "3300 − 3000 = 300 ans."
+ },
+ {
+  "id": "q148",
+  "t": "t",
+  "cat": "chrono",
+  "q": "Combien d'années séparent l'Étendard d'Ur (-2600) de la stèle d'Ur-Nammu (-2100) ? (nombre seulement)",
+  "a": [
+   "500"
+  ],
+  "show": "500",
+  "why": "2600 − 2100 = 500 ans."
+ },
+ {
+  "id": "q149",
+  "t": "t",
+  "cat": "chrono",
+  "q": "Le roi Shulgi a régné de 2094 à 2047 av. J.-C. Combien d'années a duré son règne ? (nombre seulement)",
+  "a": [
+   "47"
+  ],
+  "show": "47",
+  "why": "2094 − 2047 = 47 ans."
+ },
+ {
+  "id": "q150",
+  "t": "m",
+  "cat": "chrono",
+  "q": "Dans quel millénaire av. J.-C. se situe l'unification de l'Égypte (vers -3100) ?",
+  "c": [
+   "Le IVe millénaire",
+   "Le IIIe millénaire",
+   "Le IIe millénaire",
+   "Le Ve millénaire"
+  ],
+  "why": "Le IVe millénaire va de -4000 à -3001."
+ },
+ {
+  "id": "q151",
+  "t": "m",
+  "cat": "chrono",
+  "q": "Dans quel millénaire av. J.-C. sont construites les pyramides de Gizeh (vers -2600) ?",
+  "c": [
+   "Le IIIe millénaire",
+   "Le IVe millénaire",
+   "Le IIe millénaire",
+   "Le Ier millénaire"
+  ],
+  "why": "Le IIIe millénaire va de -3000 à -2001."
+ },
+ {
+  "id": "q152",
+  "t": "m",
+  "cat": "chrono",
+  "q": "L'Étendard d'Ur a été découvert en 1926. À quel siècle ?",
+  "c": [
+   "Au XXe siècle",
+   "Au XIXe siècle",
+   "Au XXIe siècle",
+   "Au XVIIIe siècle"
+  ],
+  "why": "1926 appartient au XXe siècle (1901-2000)."
+ },
+ {
+  "id": "q153",
+  "t": "m",
+  "cat": "chrono",
+  "q": "Le département des Antiquités orientales du Louvre est créé en 1881. À quel siècle ?",
+  "c": [
+   "Au XIXe siècle",
+   "Au XXe siècle",
+   "Au XVIIIe siècle",
+   "Au XVIe siècle"
+  ],
+  "why": "1881 appartient au XIXe siècle (1801-1900)."
+ },
+ {
+  "id": "q154",
+  "t": "m",
+  "cat": "chrono",
+  "q": "Qu'est-ce qui s'est passé en premier ?",
+  "c": [
+   "La création du département des Antiquités orientales du Louvre (1881)",
+   "La découverte de l'Étendard d'Ur (1926)",
+   "Les deux en même temps",
+   "On ne sait pas"
+  ],
+  "why": "1881 est avant 1926."
+ },
+ {
+  "id": "q155",
+  "t": "m",
+  "cat": "chrono",
+  "q": "Qui règne en premier en Égypte, à Gizeh ?",
+  "c": [
+   "Chéops, puis son successeur Chéphren",
+   "Chéphren, puis Chéops",
+   "Les deux ensemble",
+   "Narmer après Chéphren"
+  ],
+  "why": "Chéphren est le successeur de Chéops."
+ },
+ {
+  "id": "q156",
+  "t": "m",
+  "cat": "chrono",
+  "q": "Laquelle de ces statues est la plus ancienne ?",
+  "c": [
+   "La statue de Gudea (vers -2120)",
+   "La sculpture de Montouhotep II (vers -2020)",
+   "Elles sont du même siècle",
+   "On ne peut pas savoir"
+  ],
+  "why": "-2120 est plus ancien que -2020."
+ },
+ {
+  "id": "q157",
+  "t": "m",
+  "cat": "chrono",
+  "q": "Sur la frise du chapitre, que se passe-t-il en -3100 ?",
+  "c": [
+   "Narmer unifie l'Égypte",
+   "Les pyramides de Gizeh sont construites",
+   "La puissance d'Ur",
+   "La ziggurat d'Ur est bâtie"
+  ],
+  "why": "La frise place l'unification de l'Égypte par Narmer en -3100."
+ },
+ {
+  "id": "q158",
+  "t": "m",
+  "cat": "chrono",
+  "q": "Sur la frise du chapitre, que se passe-t-il vers -2100 ?",
+  "c": [
+   "La puissance d'Ur",
+   "Narmer unifie l'Égypte",
+   "Les pyramides de Gizeh",
+   "Les premières écritures"
+  ],
+  "why": "Vers -2100, c'est la puissance d'Ur (ziggurat d'Ur)."
+ },
+ {
+  "id": "q159",
+  "t": "m",
+  "cat": "chrono",
+  "q": "Quelle liste est dans l'ordre chronologique (du plus ancien au plus récent) ?",
+  "c": [
+   "Écriture en Mésopotamie → Narmer unifie l'Égypte → Chéphren → Stèle d'Ur-Nammu",
+   "Narmer unifie l'Égypte → Écriture en Mésopotamie → Chéphren → Stèle d'Ur-Nammu",
+   "Chéphren → Écriture en Mésopotamie → Narmer unifie l'Égypte → Stèle d'Ur-Nammu",
+   "Stèle d'Ur-Nammu → Chéphren → Narmer unifie l'Égypte → Écriture en Mésopotamie"
+  ],
+  "why": "-3300 (écriture), -3100 (Narmer), -2550 (Chéphren), -2100 (Ur-Nammu)."
+ },
+ {
+  "id": "q160",
+  "t": "m",
+  "cat": "chrono",
+  "q": "Quelle liste est dans l'ordre chronologique (du plus ancien au plus récent) ?",
+  "c": [
+   "Pictogrammes → Signes cunéiformes → Roi de Lagash et ses briques → Statue de Gudea",
+   "Signes cunéiformes → Pictogrammes → Roi de Lagash et ses briques → Statue de Gudea",
+   "Pictogrammes → Roi de Lagash et ses briques → Signes cunéiformes → Statue de Gudea",
+   "Statue de Gudea → Roi de Lagash et ses briques → Signes cunéiformes → Pictogrammes"
+  ],
+  "why": "-3300, -3000, -2500, -2120."
+ },
+ {
+  "id": "q161",
+  "t": "m",
+  "cat": "chrono",
+  "q": "Quelle liste est dans l'ordre chronologique (du plus ancien au plus récent) ?",
+  "c": [
+   "Hiéroglyphes → Pyramides de Gizeh → Tablette des ânes → Règne de Shulgi",
+   "Pyramides de Gizeh → Hiéroglyphes → Tablette des ânes → Règne de Shulgi",
+   "Hiéroglyphes → Tablette des ânes → Pyramides de Gizeh → Règne de Shulgi",
+   "Règne de Shulgi → Tablette des ânes → Pyramides de Gizeh → Hiéroglyphes"
+  ],
+  "why": "-3200, -2600, -2360, -2094."
+ },
+ {
+  "id": "q162",
+  "t": "m",
+  "cat": "chrono",
+  "q": "Quelle liste est dans l'ordre chronologique (du plus ancien au plus récent) ?",
+  "c": [
+   "Tablette de Lagash (-2350) → Création du département du Louvre (1881) → Découverte de l'Étendard (1926)",
+   "Création du département du Louvre (1881) → Tablette de Lagash (-2350) → Découverte de l'Étendard (1926)",
+   "Découverte de l'Étendard (1926) → Création du département du Louvre (1881) → Tablette de Lagash (-2350)",
+   "Tablette de Lagash (-2350) → Découverte de l'Étendard (1926) → Création du département du Louvre (1881)"
+  ],
+  "why": "La tablette date de -2350 ; le département du Louvre est créé en 1881 ; l'Étendard est découvert en 1926."
+ }
+]
